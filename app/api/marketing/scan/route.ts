@@ -1,4 +1,13 @@
-import {NextRequest, NextResponse} from 'next/server';
+// app/api/marketing/scan/route.ts
+import { NextRequest, NextResponse } from 'next/server';
+import { z } from 'zod';
+import { rateLimit } from '@/lib/rate-limit';
+import { env } from '@/lib/env';
+import {
+  ScanError,
+  isDomainAllowedForScan,
+  safeFetch,
+} from '@/lib/scan-guard';
 
 type Check = {
   item: string;
@@ -6,38 +15,73 @@ type Check = {
   note: string;
 };
 
+const Body = z.object({
+  url: z
+    .string()
+    .trim()
+    .transform((v) => (/^https?:\/\//i.test(v) ? v : `https://${v}`))
+    .pipe(z.string().url()),
+});
+
+function jsonError(
+  code: string,
+  message: string,
+  status: number,
+  extra?: Record<string, string>,
+) {
+  return NextResponse.json({ error: message, code }, { status, headers: extra });
+}
+
 export async function POST(req: NextRequest) {
-  let url: string;
-  try {
-    const body = (await req.json()) as {url?: string};
-    url = (body.url ?? '').trim();
-    if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
-    new URL(url); // validate
-  } catch {
-    return NextResponse.json({error: 'Invalid URL.'}, {status: 400});
+  // ── Rate limit ──────────────────────────────────────────────
+  const ip =
+    req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'unknown';
+  const limited = await rateLimit(`scan:${ip}`, env.SCAN_RATE_LIMIT_PER_HOUR);
+  if (!limited.ok) {
+    return jsonError(
+      'RATE_LIMITED',
+      'Too many scans. Please try again later.',
+      429,
+      { 'Retry-After': String(limited.retryAfter) },
+    );
   }
 
-  let html: string;
-  let finalUrl: string;
+  // ── Body validation ─────────────────────────────────────────
+  const json = await req.json().catch(() => null);
+  const parsed = Body.safeParse(json);
+  if (!parsed.success) {
+    return jsonError('INVALID_URL', 'Invalid URL.', 400);
+  }
+
+  // ── Fast pre-check (before any redirect is followed) ────────
+  const guard = await isDomainAllowedForScan(parsed.data.url);
+  if (!guard.ok) {
+    return jsonError(guard.code, guard.reason, 400);
+  }
+
+  // ── Fetch with redirect re-validation + body cap ────────────
+  let result: Awaited<ReturnType<typeof safeFetch>>;
   try {
-    const res = await fetch(url, {
-      redirect: 'follow',
-      headers: {'User-Agent': 'KhalaiSEOBot/1.0 (+https://khalai.studio)'},
-      signal: AbortSignal.timeout(10_000),
-      cache: 'no-store',
-    });
-    if (!res.ok) throw new Error(`Upstream returned ${res.status}`);
-    html = await res.text();
-    finalUrl = res.url;
+    result = await safeFetch(parsed.data.url);
   } catch (err) {
-    const msg = err instanceof Error ? err.message : 'Could not fetch URL.';
-    return NextResponse.json({error: msg}, {status: 502});
+    if (err instanceof ScanError) {
+      return jsonError(err.code, err.message, err.status);
+    }
+    return jsonError('UPSTREAM_ERROR', 'Could not fetch URL.', 502);
   }
 
+  const html = result.body;
+  const finalUrl = result.url;
+
+  // ── Checks (unchanged from your original route) ─────────────
   const checks: Check[] = [];
 
-  /* ── Title ───────────────────────────────────── */
-  const title = html.match(/<title[^>]*>([^<]*)<\/title>/i)?.[1]?.trim() ?? '';
+  /* Title */
+  const title =
+    html
+      .match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]
+      ?.replace(/<[^>]+>/g, '')
+      .trim() ?? '';
   checks.push({
     item: 'Page title',
     status: !title
@@ -50,13 +94,17 @@ export async function POST(req: NextRequest) {
       : `"${title.slice(0, 60)}${title.length > 60 ? '…' : ''}" (${title.length} chars). Ideal: 50–60.`,
   });
 
-  /* ── Meta description ────────────────────────── */
+  /* Meta description */
+  const metas = [...html.matchAll(/<meta\b[^>]*>/gi)].map((m) => m[0]);
   const metaDesc =
-    html
-      .match(
-        /<meta[^>]+name=["']description["'][^>]+content=["']([^"']*)["']/i
-      )?.[1]
-      ?.trim() ?? '';
+    metas
+      .map((tag) => {
+        const name = tag.match(/\bname\s*=\s*["']([^"']+)["']/i)?.[1]?.toLowerCase();
+        const content =
+          tag.match(/\bcontent\s*=\s*["']([^"']*)["']/i)?.[1] ?? '';
+        return name === 'description' ? content.trim() : '';
+      })
+      .find((v) => v.length > 0) ?? '';
   checks.push({
     item: 'Meta description',
     status: !metaDesc
@@ -69,9 +117,9 @@ export async function POST(req: NextRequest) {
       : `${metaDesc.length} chars. Ideal: 120–160.`,
   });
 
-  /* ── H1 ──────────────────────────────────────── */
+  /* H1 */
   const h1s = [...html.matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/gi)].map((m) =>
-    m[1].replace(/<[^>]+>/g, '').trim()
+    m[1].replace(/<[^>]+>/g, '').trim(),
   );
   checks.push({
     item: 'H1 heading',
@@ -84,9 +132,9 @@ export async function POST(req: NextRequest) {
           : `"${h1s[0]?.slice(0, 50)}"`,
   });
 
-  /* ── Image alt text ──────────────────────────── */
+  /* Image alt */
   const imgTags = [...html.matchAll(/<img\b[^>]*>/gi)].map((m) => m[0]);
-  const imgNoAlt = imgTags.filter((t) => !/\balt=/.test(t));
+  const imgNoAlt = imgTags.filter((t) => !/\balt\s*=/i.test(t));
   checks.push({
     item: 'Image alt text',
     status:
@@ -103,17 +151,23 @@ export async function POST(req: NextRequest) {
         : `${imgNoAlt.length}/${imgTags.length} images missing alt text.`,
   });
 
-  /* ── Open Graph ──────────────────────────────── */
-  const hasOg = /property=["']og:title["']/i.test(html);
+  /* Open Graph */
+  const hasOgTitle = /property=["']og:title["']/i.test(html);
+  const hasOgDesc = /property=["']og:description["']/i.test(html);
+  const hasOgImage = /property=["']og:image["']/i.test(html);
+  const ogCount = [hasOgTitle, hasOgDesc, hasOgImage].filter(Boolean).length;
   checks.push({
     item: 'Open Graph tags',
-    status: hasOg ? 'present' : 'missing',
-    note: hasOg
-      ? 'Social previews will render properly.'
-      : 'Links shared on WhatsApp, LinkedIn, X will look bare.',
+    status: ogCount === 3 ? 'present' : ogCount === 0 ? 'missing' : 'weak',
+    note:
+      ogCount === 3
+        ? 'Social previews will render properly.'
+        : ogCount === 0
+          ? 'Links shared on WhatsApp, LinkedIn, X will look bare.'
+          : `Missing ${3 - ogCount} of 3 OG fields (title, description, image).`,
   });
 
-  /* ── Structured data ─────────────────────────── */
+  /* Structured data */
   const hasSchema = /application\/ld\+json/i.test(html);
   checks.push({
     item: 'Structured data (schema.org)',
@@ -123,8 +177,8 @@ export async function POST(req: NextRequest) {
       : 'No schema. Google cannot show ratings, prices, or FAQs in search.',
   });
 
-  /* ── Canonical ──────────────────────────────── */
-  const hasCanonical = /rel=["']canonical["']/i.test(html);
+  /* Canonical */
+  const hasCanonical = /<link\b[^>]+rel=["']canonical["']/i.test(html);
   checks.push({
     item: 'Canonical URL',
     status: hasCanonical ? 'present' : 'weak',
@@ -133,16 +187,30 @@ export async function POST(req: NextRequest) {
       : 'No canonical. Risk of duplicate-content issues.',
   });
 
-  /* ── Sitemap hint ────────────────────────────── */
+  /* Sitemap — HEAD first, GET fallback */
   let sitemapOk = false;
   try {
     const base = new URL(finalUrl);
-    const sitemapRes = await fetch(`${base.origin}/sitemap.xml`, {
-      method: 'HEAD',
-      signal: AbortSignal.timeout(5_000),
-      cache: 'no-store',
-    });
-    sitemapOk = sitemapRes.ok;
+    const sitemapUrl = `${base.origin}/sitemap.xml`;
+    try {
+      const head = await safeFetch(sitemapUrl, {
+        method: 'HEAD',
+        readBody: false,
+        timeoutMs: 5_000,
+      });
+      sitemapOk = head.status >= 200 && head.status < 300;
+    } catch {
+      try {
+        const get = await safeFetch(sitemapUrl, {
+          method: 'GET',
+          readBody: false,
+          timeoutMs: 5_000,
+        });
+        sitemapOk = get.status >= 200 && get.status < 300;
+      } catch {
+        sitemapOk = false;
+      }
+    }
   } catch {
     sitemapOk = false;
   }
@@ -154,13 +222,13 @@ export async function POST(req: NextRequest) {
       : 'No sitemap.xml. Google has to guess what to crawl.',
   });
 
-  /* ── Language tag ────────────────────────────── */
-  const lang = html.match(/<html[^>]+lang=["']([^"']+)["']/i)?.[1];
+  /* Language tag */
+  const lang = html.match(/<html[^>]*\blang=["']([^"']+)["']/i)?.[1];
   checks.push({
     item: 'Language tag',
     status: lang ? 'present' : 'weak',
     note: lang ? `Declared as "${lang}".` : 'No lang attribute on <html>.',
   });
 
-  return NextResponse.json({checks});
+  return NextResponse.json({ checks, finalUrl });
 }

@@ -708,6 +708,71 @@
     "title": "Get found, everywhere your customers look.",
     "body": "SEO, social media, AI answer engines, local search, and paid ads. The craft is real — but you don't need to know the vocabulary to benefit from it. Here's what we do, how long it takes, and what it costs — for SMEs and for brands.",
     "noJargon": "Plain language. No jargon. Ask us anything — we're happy to explain.",
+     "audit": {
+      "meta": {
+        "title": "Deep Technical Audit — JS, Security, Accessibility",
+        "description": "Lighthouse tells you a score. We tell you what's broken, what it's costing you, and the exact fix for your stack — reviewed by a human, delivered in 1–3 days."
+      },
+      "kicker": "Deep Technical Audit",
+      "title": "Lighthouse tells you a score. We tell you what's broken and how to fix it.",
+      "body": "JavaScript, security, and accessibility findings — with the evidence, the business impact, and the exact fix for your stack. Reviewed by a human, delivered in 1–3 working days.",
+      "ctaPrimary": "Book an audit",
+      "ctaSample": "See a sample finding",
+      "misses": {
+        "title": "What Lighthouse misses",
+        "subtitle": "Lighthouse is a great start. It is not an audit.",
+        "lighthouse": { "heading": "Lighthouse sees", "body": "A score for LCP, CLS, INP, and a list of common accessibility issues." },
+        "audit": { "heading": "We see", "body": "Exposed secrets, CSP gaps, hydration errors, keyboard traps, broken checkout flows — with evidence and a fix." },
+        "why": { "heading": "Why it matters", "body": "Each finding is mapped to the cost of the problem, ranked by impact divided by effort." }
+      },
+      "modules": {
+        "title": "Modules, not tiers",
+        "subtitle": "Start with Core. Upgrade a module when you need more. No bundle you can't use."
+      },
+      "sample": {
+        "title": "What a finding looks like",
+        "subtitle": "Redacted from a real audit. Every finding in your report has this level of evidence."
+      },
+      "effort": {
+        "title": "How we rank findings",
+        "subtitle": "Impact multiplied by likelihood, divided by effort. The list you can hand to engineering.",
+        "col": {
+          "finding": "Finding",
+          "impact": "Impact",
+          "effort": "Effort",
+          "cost": "Cost of the problem"
+        }
+      },
+      "reviewer": {
+        "title": "Who reviews your audit",
+        "subtitle": "The 1–3 day window is reviewer throughput, not compute. A human validates every finding before you see it."
+      },
+      "cta": {
+        "title": "Start with a Core audit",
+        "body": "One-time $499. If it doesn't find something you didn't already know, we refund it.",
+        "primary": "Book a Core audit",
+        "whatsapp": "Message us on WhatsApp"
+      },
+      "module": {
+        "back": "All audit modules",
+        "scopeTitle": "What's included",
+        "unlocksTitle": "Typical findings",
+        "unlocksBody": "The classes of finding this module has produced in real audits.",
+        "sampleTitle": "Sample finding",
+        "sampleBody": "One real finding from this module, with the evidence and the fix.",
+        "effortTitle": "How we rank findings",
+        "effortBody": "Impact multiplied by likelihood, divided by effort.",
+        "effortCol": {
+          "finding": "Finding",
+          "impact": "Impact",
+          "effort": "Effort",
+          "cost": "Cost of the problem"
+        },
+        "ctaTitle": "Book this module",
+        "ctaBody": "Reviewed by a human and delivered in 1–3 working days.",
+        "ctaButton": "Book this module"
+      }
+    },
     "cta": {
       "talk": "Talk to us first",
       "read": "Or read what we do",
