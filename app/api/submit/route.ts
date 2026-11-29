@@ -11,7 +11,8 @@ function makeInvoiceNumber() {
   return `KS-${new Date().getFullYear()}-${code}`;
 }
 
-const str = (v: unknown, max: number) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
+const str = (v: unknown, max: number) =>
+  typeof v === 'string' ? v.trim().slice(0, max) : '';
 
 export async function POST(req: Request) {
   let raw: Record<string, unknown>;
@@ -43,14 +44,26 @@ export async function POST(req: Request) {
   };
 
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email);
-  if (!data.name || !data.title || !data.description || !emailOk || raw.consent !== true) {
-    return NextResponse.json({error: 'Please fill in the required fields.'}, {status: 400});
+  if (
+    !data.name ||
+    !data.title ||
+    !data.description ||
+    !emailOk ||
+    raw.consent !== true
+  ) {
+    return NextResponse.json(
+      {error: 'Please fill in the required fields.'},
+      {status: 400}
+    );
   }
 
   // Read at request time, never at import time, so the build does not need it.
   const apiUrl = process.env.API_URL;
   if (!apiUrl) {
-    return NextResponse.json({error: 'Submissions are not available right now.'}, {status: 500});
+    return NextResponse.json(
+      {error: 'Submissions are not available right now.'},
+      {status: 500}
+    );
   }
 
   const invoiceNumber = makeInvoiceNumber();
@@ -67,7 +80,10 @@ export async function POST(req: Request) {
   } catch {
     // Never hand out an invoice number for a project that was not saved.
     return NextResponse.json(
-      {error: 'We could not save your project. Try again, or use the contact page.'},
+      {
+        error:
+          'We could not save your project. Try again, or use the contact page.',
+      },
       {status: 502}
     );
   }

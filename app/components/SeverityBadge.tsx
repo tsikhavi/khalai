@@ -1,5 +1,5 @@
 // components/SeverityBadge.tsx
-import type { Severity } from '@/types/audit';
+import type {Severity} from '@/types/audit';
 
 const STYLES: Record<Severity, string> = {
   critical: 'bg-red-500/15 text-red-300 ring-red-500/30',

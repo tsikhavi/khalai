@@ -56,8 +56,9 @@ export function MethodologyBlock({
         </div>
       </div>
       <p className="mt-4 border-t border-foreground/10 pt-3 text-xs text-foreground/50">
-        Active exploitation (SQLi, XSS, auth bypass) is not included in any tier.
-        Those require a separate signed authorization and a manual engagement.
+        Active exploitation (SQLi, XSS, auth bypass) is not included in any
+        tier. Those require a separate signed authorization and a manual
+        engagement.
       </p>
     </section>
   );

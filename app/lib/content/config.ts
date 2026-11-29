@@ -3,15 +3,15 @@ export const siteConfig = {
    *  across all locales because it's a proper noun. */
   name: 'Khalai Studio',
 
-  url: 'https://khalai.studio',
-  email: 'hello@khalai.studio',
+  url: 'https://khalai.co.ke',
+  email: 'hello@khalai.co.ke',
 
   /** Digits only, no '+' or spaces. Used for wa.me links. */
-  whatsapp: '254700000000',
+  whatsapp: '254727926348',
 
   social: {
-    twitter: 'https://x.com/khalai_studio',
-    github: 'https://github.com/khalai-studio',
-    linkedin: 'https://linkedin.com/company/khalai-studio',
+    twitter: 'https://x.com/tsikhavi',
+    github: 'https://github.com/tsikhavi',
+    linkedin: 'https://linkedin.com/company/tsikhavi',
   },
 } as const;

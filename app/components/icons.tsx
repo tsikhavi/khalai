@@ -187,3 +187,12 @@ export const Payment = (p: SVGProps<SVGSVGElement>) => (
     />
   </svg>
 );
+
+export const WhatsAppIcon = (p: IconProps) => (
+  <svg
+    {...base}
+    {...p}>
+    <path d="M3 21l1.65-4.95A8.5 8.5 0 1 1 8.05 19.35L3 21z" />
+    <path d="M8.5 8.5c0 3.5 3 6.5 6.5 6.5l1-2-2-1.5-1.5 1a6.5 6.5 0 0 1-2.5-2.5l1-1.5L9.5 6.5l-1 2z" />
+  </svg>
+);

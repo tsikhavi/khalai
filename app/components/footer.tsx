@@ -4,10 +4,11 @@ import Link from 'next/link';
 import {motion} from 'motion/react';
 import {useLocale, useTranslations} from 'next-intl';
 import {useAuth} from '@/providers/AuthProvider';
-import {GitHubIcon, ContactUs} from '@/components/ui/ThemeIcon';
-import {InboxIcon} from '@/components/icons';
+import {GitHubIcon, ContactUs, WhatsAppIcon} from '@/components/ui/ThemeIcon';
 import {siteConfig} from '@/lib/content/config';
 import {NewsletterSubscribe} from './ui/NewsletterSubscribe';
+import Image from 'next/image';
+import {audiowide} from '@/fonts';
 
 const socials = [
   {
@@ -20,7 +21,7 @@ const socials = [
   {
     label: 'WhatsApp',
     href: `https://wa.me/${siteConfig.whatsapp}`,
-    icon: InboxIcon,
+    icon: WhatsAppIcon,
     external: true,
   },
   {
@@ -54,8 +55,25 @@ export function Footer() {
           <div>
             <Link
               href={`/${locale}`}
-              className="text-base font-semibold tracking-tight transition-colors hover:text-accent">
-              {siteConfig.name}
+              className="group">
+              <span className="font-sans font-extrabold tracking-wide text-base inline-flex items-center">
+                <motion.span
+                  whileHover={{rotate: 15, scale: 1.1}}
+                  transition={{type: 'spring', stiffness: 300}}>
+                  <Image
+                    src="/images/logo-r.png"
+                    alt="logo"
+                    width={1576}
+                    height={1576}
+                    className="inline-flex mr-2 w-auto h-8"
+                  />
+                </motion.span>
+                <strong
+                  className={`${audiowide.className} text-transparent  bg-clip-text bg-linear-to-r from-laurel-700 to-secondary
+                   group-hover:from-laurel-400 group-hover:to-secondary transition-all duration-300`}>
+                  Khalai Studio
+                </strong>
+              </span>
             </Link>
             <p className="mt-2 max-w-xs text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
               {tSite('tagline')}
@@ -100,14 +118,15 @@ export function Footer() {
             })}
           </p>
 
-          <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <li>
-              <Link
-                href={`/${locale}/blog`}
-                className="underline-offset-4 transition-colors hover:text-accent hover:underline">
-                {tNav('blog')}
-              </Link>
-            </li>
+          <ul className="flex flex-wrap capitalize items-center gap-x-5 gap-y-2
+               [&>li:not(:first-child)]:before:content-['|']
+               [&>li:not(:first-child)]:before:mr-5
+               [&>li:not(:first-child)]:before:text-foreground/30">
+  <li>
+    <Link href={`/${locale}/blog`} className="underline-offset-4 transition-colors hover:text-accent hover:underline">
+      {tNav('blog')}
+    </Link>
+  </li>
             <li>
               <Link
                 href={`/${locale}/start`}
@@ -127,6 +146,13 @@ export function Footer() {
                 href={`/${locale}/credits`}
                 className="underline-offset-4 transition-colors hover:text-accent hover:underline">
                 Photo credits
+              </Link>
+            </li>
+            <li>
+              <Link
+                href={`/${locale}/outsource`}
+                className="underline-offset-4 transition-colors hover:text-accent hover:underline">
+                Outsource
               </Link>
             </li>
             <li>

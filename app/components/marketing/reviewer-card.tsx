@@ -50,7 +50,8 @@ export function ReviewerCard({
         {stackFocus.join(', ')}.
       </p>
       <p className="mt-3 text-xs text-foreground/60">
-        Every audit in the priority tier is reviewed by {firstName} before delivery.
+        Every audit in the priority tier is reviewed by {firstName} before
+        delivery.
       </p>
       {linkedinUrl && (
         <a

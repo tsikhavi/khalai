@@ -34,8 +34,6 @@ export default function Loading() {
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,var(--color-laurel-500)/0.06,transparent_60%)]"
       />
 
-      
-
       {/* Wordmark — draws in from left to right */}
       <div className="relative">
         <svg

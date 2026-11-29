@@ -5,6 +5,7 @@ import {motion, useScroll, useTransform} from 'motion/react';
 import Link from 'next/link';
 import {useLocale, useTranslations} from 'next-intl';
 import {Lens} from './LensToggle';
+import {audiowide} from '@/fonts';
 
 export function Hero() {
   const t = useTranslations('Studio.hero');
@@ -72,7 +73,8 @@ export function Hero() {
             className="relative origin-left"
             aria-label={t('wordmark')}>
             {/* Base layer — faint gray */}
-            <p className="select-none font-serif text-[15vw] my-20 leading-[0.85] font-semibold tracking-[-0.04em] text-foreground/15 md:text-[10vw]">
+            <p
+              className={`${audiowide.className} select-none my-20 text-[15vw] leading-[0.85] font-semibold tracking-[-0.04em] text-foreground/15 md:text-[10vw]`}>
               {t('wordmarkPrimary')}
               <span className="text-foreground/10">
                 {' '}
@@ -84,7 +86,7 @@ export function Hero() {
             <motion.p
               aria-hidden
               style={{clipPath}}
-              className="pointer-events-none absolute inset-0 select-none font-serif text-[15vw] leading-[0.85] font-semibold tracking-[-0.04em] text-laurel-700 md:text-[10vw] dark:text-laurel-300">
+              className={`${audiowide.className} pointer-events-none absolute inset-0 select-none text-[15vw] leading-[0.85] font-semibold tracking-[-0.04em] text-laurel-700 md:text-[10vw] dark:text-laurel-300`}>
               {t('wordmarkPrimary')}
               <span className="text-secondary"> {t('wordmarkSecondary')}</span>
             </motion.p>
@@ -94,7 +96,8 @@ export function Hero() {
             initial={{opacity: 0, y: 20}}
             animate={{opacity: 1, y: 0}}
             transition={{duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1]}}
-            className="mt-8 max-w-4xl text-3xl leading-[1.05] font-semibold tracking-tight text-neutral-900 md:mt-12 md:text-5xl dark:text-neutral-100">
+            className={`${audiowide.className} mt-8 max-w-4xl text-3xl leading-[1.05] font-semibold tracking-tight 
+            text-neutral-900 md:mt-12 md:text-5xl dark:text-neutral-100`}>
             {t('titleLens')
               .split('|')
               .map((part, i, arr) => (

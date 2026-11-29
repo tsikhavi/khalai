@@ -13,6 +13,7 @@ import {UserMenu} from '@/components/dashboard/user-menu';
 import {locales, localeNames, type Locale} from '../../i18n/config';
 import {persistLocale} from '@/lib/cookies';
 import {SplashOverlay} from './splash-gate';
+import {audiowide} from '@/fonts';
 
 /* ---------------------------------- Types --------------------------------- */
 type NavKey = 'home' | 'about' | 'blog' | 'projects' | 'contact' | 'market';
@@ -350,7 +351,9 @@ const Navbar: React.FC = () => {
                       className="inline-flex mr-2 w-auto h-8"
                     />
                   </motion.span>
-                  <strong className="text-transparent bg-clip-text bg-linear-to-r from-laurel-700 to-secondary group-hover:from-laurel-400 group-hover:to-secondary transition-all duration-300">
+                  <strong
+                    className={`${audiowide.className} text-transparent  bg-clip-text bg-linear-to-r from-laurel-700 to-secondary
+                   group-hover:from-laurel-400 group-hover:to-secondary transition-all duration-300`}>
                     {t('brand')}
                   </strong>
                 </span>

@@ -1,6 +1,6 @@
 // components/marketing/ModuleCard.tsx
 import Link from 'next/link';
-import type { AuditModule } from '@/lib/audit-modules';
+import type {AuditModule} from '@/lib/audit-modules';
 
 export function ModuleCard({
   module,
@@ -45,7 +45,9 @@ export function ModuleCard({
             </li>
           ))}
           {module.scope.length > 4 && (
-            <li className="text-foreground/50">+{module.scope.length - 4} more</li>
+            <li className="text-foreground/50">
+              +{module.scope.length - 4} more
+            </li>
           )}
         </ul>
       </div>

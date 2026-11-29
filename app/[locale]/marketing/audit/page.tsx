@@ -1,15 +1,15 @@
 // app/[locale]/marketing/audit/page.tsx
 import Link from 'next/link';
-import type { Metadata } from 'next';
-import { getTranslations, getLocale } from 'next-intl/server';
-import { AUDIT_MODULES, EFFORT_IMPACT } from '@/lib/audit-modules';
-import { ModuleCard } from '@/components/marketing/module-card';
-import { FindingSample } from '@/components/marketing/finding-sample';
-import { ReviewerCard } from '@/components/marketing/reviewer-card';
-import { SlaStrip } from '@/components/marketing/sla-strip';
-import { MethodologyBlock } from '@/components/marketing/methodology-block';
-import { SeverityBadge } from '@/components/SeverityBadge';
-import { env } from '@/lib/env';
+import type {Metadata} from 'next';
+import {getTranslations, getLocale} from 'next-intl/server';
+import {AUDIT_MODULES, EFFORT_IMPACT} from '@/lib/audit-modules';
+import {ModuleCard} from '@/components/marketing/module-card';
+import {FindingSample} from '@/components/marketing/finding-sample';
+import {ReviewerCard} from '@/components/marketing/reviewer-card';
+import {SlaStrip} from '@/components/marketing/sla-strip';
+import {MethodologyBlock} from '@/components/marketing/methodology-block';
+import {SeverityBadge} from '@/components/SeverityBadge';
+import {env} from '@/lib/env';
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('Marketing.audit.meta');
@@ -18,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: t('title'),
     description: t('description'),
-    alternates: { canonical: path },
+    alternates: {canonical: path},
     openGraph: {
       title: t('title'),
       description: t('description'),
@@ -89,9 +89,12 @@ export default async function AuditOverviewPage() {
         </p>
         <div className="mt-8 grid gap-4 md:grid-cols-3">
           {[
-            { heading: t('misses.lighthouse.heading'), body: t('misses.lighthouse.body') },
-            { heading: t('misses.audit.heading'), body: t('misses.audit.body') },
-            { heading: t('misses.why.heading'), body: t('misses.why.body') },
+            {
+              heading: t('misses.lighthouse.heading'),
+              body: t('misses.lighthouse.body'),
+            },
+            {heading: t('misses.audit.heading'), body: t('misses.audit.body')},
+            {heading: t('misses.why.heading'), body: t('misses.why.body')},
           ].map((col) => (
             <div
               key={col.heading}
@@ -165,16 +168,24 @@ export default async function AuditOverviewPage() {
             <caption className="sr-only">{t('effort.title')}</caption>
             <thead>
               <tr className="border-b border-foreground/10 text-left">
-                <th scope="col" className="py-3 pr-4 font-medium text-foreground/60">
+                <th
+                  scope="col"
+                  className="py-3 pr-4 font-medium text-foreground/60">
                   {t('effort.col.finding')}
                 </th>
-                <th scope="col" className="py-3 pr-4 font-medium text-foreground/60">
+                <th
+                  scope="col"
+                  className="py-3 pr-4 font-medium text-foreground/60">
                   {t('effort.col.impact')}
                 </th>
-                <th scope="col" className="py-3 pr-4 font-medium text-foreground/60">
+                <th
+                  scope="col"
+                  className="py-3 pr-4 font-medium text-foreground/60">
                   {t('effort.col.effort')}
                 </th>
-                <th scope="col" className="py-3 pr-4 font-medium text-foreground/60">
+                <th
+                  scope="col"
+                  className="py-3 pr-4 font-medium text-foreground/60">
                   {t('effort.col.cost')}
                 </th>
               </tr>
@@ -247,9 +258,7 @@ export default async function AuditOverviewPage() {
 
       {/* ── Final CTA ────────────────────────────────────────── */}
       <section className="mt-24 rounded-2xl border border-laurel-500/30 bg-laurel-500/5 p-10 text-center">
-        <h2 className="font-serif text-3xl md:text-4xl">
-          {t('cta.title')}
-        </h2>
+        <h2 className="font-serif text-3xl md:text-4xl">{t('cta.title')}</h2>
         <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-foreground/70">
           {t('cta.body')}
         </p>

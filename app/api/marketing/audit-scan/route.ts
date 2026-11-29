@@ -1,13 +1,9 @@
 // app/api/marketing/seo-scan/route.ts
-import { NextRequest, NextResponse } from 'next/server';
-import { z } from 'zod';
-import { rateLimit } from '@/lib/rate-limit';
-import { env } from '@/lib/env';
-import {
-  ScanError,
-  isDomainAllowedForScan,
-  safeFetch,
-} from '@/lib/scan-guard';
+import {NextRequest, NextResponse} from 'next/server';
+import {z} from 'zod';
+import {rateLimit} from '@/lib/rate-limit';
+import {env} from '@/lib/env';
+import {ScanError, isDomainAllowedForScan, safeFetch} from '@/lib/scan-guard';
 
 type Check = {
   item: string;
@@ -23,8 +19,13 @@ const Body = z.object({
     .pipe(z.string().url()),
 });
 
-function jsonError(code: string, message: string, status: number, extra?: Record<string, string>) {
-  return NextResponse.json({ error: message, code }, { status, headers: extra });
+function jsonError(
+  code: string,
+  message: string,
+  status: number,
+  extra?: Record<string, string>
+) {
+  return NextResponse.json({error: message, code}, {status, headers: extra});
 }
 
 export async function POST(req: NextRequest) {
@@ -33,14 +34,14 @@ export async function POST(req: NextRequest) {
     req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'unknown';
   const limited = await rateLimit(
     `seo-scan:${ip}`,
-    env.SCAN_RATE_LIMIT_PER_HOUR,
+    env.SCAN_RATE_LIMIT_PER_HOUR
   );
   if (!limited.ok) {
     return jsonError(
       'RATE_LIMITED',
       'Too many scans. Please try again later.',
       429,
-      { 'Retry-After': String(limited.retryAfter) },
+      {'Retry-After': String(limited.retryAfter)}
     );
   }
 
@@ -94,13 +95,17 @@ export async function POST(req: NextRequest) {
 
   /* ── Meta description (order-independent) ────── */
   const metas = [...html.matchAll(/<meta\b[^>]*>/gi)].map((m) => m[0]);
-  const metaDesc = metas
-    .map((tag) => {
-      const name = tag.match(/\bname\s*=\s*["']([^"']+)["']/i)?.[1]?.toLowerCase();
-      const content = tag.match(/\bcontent\s*=\s*["']([^"']*)["']/i)?.[1] ?? '';
-      return name === 'description' ? content.trim() : '';
-    })
-    .find((v) => v.length > 0) ?? '';
+  const metaDesc =
+    metas
+      .map((tag) => {
+        const name = tag
+          .match(/\bname\s*=\s*["']([^"']+)["']/i)?.[1]
+          ?.toLowerCase();
+        const content =
+          tag.match(/\bcontent\s*=\s*["']([^"']*)["']/i)?.[1] ?? '';
+        return name === 'description' ? content.trim() : '';
+      })
+      .find((v) => v.length > 0) ?? '';
   checks.push({
     item: 'Meta description',
     status: !metaDesc
@@ -115,7 +120,7 @@ export async function POST(req: NextRequest) {
 
   /* ── H1 ──────────────────────────────────────── */
   const h1s = [...html.matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/gi)].map((m) =>
-    m[1].replace(/<[^>]+>/g, '').trim(),
+    m[1].replace(/<[^>]+>/g, '').trim()
   );
   checks.push({
     item: 'H1 heading',
@@ -229,5 +234,5 @@ export async function POST(req: NextRequest) {
     note: lang ? `Declared as "${lang}".` : 'No lang attribute on <html>.',
   });
 
-  return NextResponse.json({ checks, finalUrl });
+  return NextResponse.json({checks, finalUrl});
 }

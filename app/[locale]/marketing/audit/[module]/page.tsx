@@ -1,32 +1,32 @@
 // app/[locale]/marketing/audit/[module]/page.tsx
 import Link from 'next/link';
-import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
-import { getTranslations, getLocale } from 'next-intl/server';
+import type {Metadata} from 'next';
+import {notFound} from 'next/navigation';
+import {getTranslations, getLocale} from 'next-intl/server';
 import {
   auditModuleSlugs,
   getAuditModule,
   EFFORT_IMPACT,
 } from '@/lib/audit-modules';
-import { FindingSample } from '@/components/marketing/finding-sample';
-import { MethodologyBlock } from '@/components/marketing/methodology-block';
-import { SlaStrip } from '@/components/marketing/sla-strip';
-import { ReviewerCard } from '@/components/marketing/reviewer-card';
-import { SeverityBadge } from '@/components/SeverityBadge';
-import { env } from '@/lib/env';
+import {FindingSample} from '@/components/marketing/finding-sample';
+import {MethodologyBlock} from '@/components/marketing/methodology-block';
+import {SlaStrip} from '@/components/marketing/sla-strip';
+import {ReviewerCard} from '@/components/marketing/reviewer-card';
+import {SeverityBadge} from '@/components/SeverityBadge';
+import {env} from '@/lib/env';
 
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
-  return auditModuleSlugs().map((module) => ({ module }));
+  return auditModuleSlugs().map((module) => ({module}));
 }
 
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ module: string }>;
+  params: Promise<{module: string}>;
 }): Promise<Metadata> {
-  const { module } = await params;
+  const {module} = await params;
   const mod = getAuditModule(module);
   const locale = await getLocale();
   if (!mod) return {};
@@ -34,7 +34,7 @@ export async function generateMetadata({
   return {
     title: `${mod.name} — ${mod.price}`,
     description: mod.tagline,
-    alternates: { canonical: path },
+    alternates: {canonical: path},
     openGraph: {
       title: `${mod.name} — ${mod.price}`,
       description: mod.tagline,
@@ -55,9 +55,9 @@ const REVIEWER = {
 export default async function AuditModulePage({
   params,
 }: {
-  params: Promise<{ module: string }>;
+  params: Promise<{module: string}>;
 }) {
-  const { module: slug } = await params;
+  const {module: slug} = await params;
   const mod = getAuditModule(slug);
   if (!mod) notFound();
 
@@ -179,16 +179,24 @@ export default async function AuditModulePage({
             <caption className="sr-only">{t('effortTitle')}</caption>
             <thead>
               <tr className="border-b border-foreground/10 text-left">
-                <th scope="col" className="py-3 pr-4 font-medium text-foreground/60">
+                <th
+                  scope="col"
+                  className="py-3 pr-4 font-medium text-foreground/60">
                   {t('effortCol.finding')}
                 </th>
-                <th scope="col" className="py-3 pr-4 font-medium text-foreground/60">
+                <th
+                  scope="col"
+                  className="py-3 pr-4 font-medium text-foreground/60">
                   {t('effortCol.impact')}
                 </th>
-                <th scope="col" className="py-3 pr-4 font-medium text-foreground/60">
+                <th
+                  scope="col"
+                  className="py-3 pr-4 font-medium text-foreground/60">
                   {t('effortCol.effort')}
                 </th>
-                <th scope="col" className="py-3 pr-4 font-medium text-foreground/60">
+                <th
+                  scope="col"
+                  className="py-3 pr-4 font-medium text-foreground/60">
                   {t('effortCol.cost')}
                 </th>
               </tr>

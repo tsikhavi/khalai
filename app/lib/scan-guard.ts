@@ -1,7 +1,7 @@
 // lib/scan-guard.ts
-import { isIP } from 'node:net';
-import { lookup } from 'node:dns/promises';
-import { env } from '@/lib/env';
+import {isIP} from 'node:net';
+import {lookup} from 'node:dns/promises';
+import {env} from '@/lib/env';
 
 // ---------------------------------------------------------------------------
 // Blocklists
@@ -12,25 +12,25 @@ const BLOCKED_V4 = [
   /^10\./,
   /^100\.(6[4-9]|[7-9]\d|1[0-1]\d|12[0-7])\./, // CGNAT 100.64.0.0/10
   /^127\./,
-  /^169\.254\./,                                // link-local
-  /^172\.(1[6-9]|2\d|3[01])\./,                 // 172.16.0.0/12
-  /^192\.0\.0\./,                               // IETF protocol
-  /^192\.0\.2\./,                               // TEST-NET-1
-  /^192\.168\./,                                // private
-  /^198\.(1[89])\./,                            // benchmarking
-  /^198\.51\.100\./,                            // TEST-NET-2
-  /^203\.0\.113\./,                             // TEST-NET-3
-  /^22[4-9]\./,                                 // multicast
-  /^2[3-5]\d\./,                                // reserved
+  /^169\.254\./, // link-local
+  /^172\.(1[6-9]|2\d|3[01])\./, // 172.16.0.0/12
+  /^192\.0\.0\./, // IETF protocol
+  /^192\.0\.2\./, // TEST-NET-1
+  /^192\.168\./, // private
+  /^198\.(1[89])\./, // benchmarking
+  /^198\.51\.100\./, // TEST-NET-2
+  /^203\.0\.113\./, // TEST-NET-3
+  /^22[4-9]\./, // multicast
+  /^2[3-5]\d\./, // reserved
 ];
 
 const BLOCKED_V6_PREFIXES = [
-  '::',        // unspecified
-  '::1',       // loopback
-  'fe80:',     // link-local
-  'fc',        // unique local (fc00::/7)
+  '::', // unspecified
+  '::1', // loopback
+  'fe80:', // link-local
+  'fc', // unique local (fc00::/7)
   'fd',
-  'ff',        // multicast
+  'ff', // multicast
 ];
 
 const BLOCKED_HOSTNAMES = new Set([
@@ -58,7 +58,7 @@ export class ScanError extends Error {
   constructor(
     public readonly code: ScanErrorCode,
     message: string,
-    public readonly status: number = 400,
+    public readonly status: number = 400
   ) {
     super(message);
     this.name = 'ScanError';
@@ -70,8 +70,8 @@ export class ScanError extends Error {
 // ---------------------------------------------------------------------------
 
 export type ScanGuardResult =
-  | { ok: true; url: URL; resolvedAddresses: string[] }
-  | { ok: false; reason: string; code: ScanErrorCode };
+  | {ok: true; url: URL; resolvedAddresses: string[]}
+  | {ok: false; reason: string; code: ScanErrorCode};
 
 function isBlockedV4(addr: string): boolean {
   return BLOCKED_V4.some((re) => re.test(addr));
@@ -83,13 +83,13 @@ function isBlockedV6(addr: string): boolean {
 }
 
 export async function isDomainAllowedForScan(
-  raw: string,
+  raw: string
 ): Promise<ScanGuardResult> {
   let u: URL;
   try {
     u = new URL(raw);
   } catch {
-    return { ok: false, reason: 'Invalid URL.', code: 'INVALID_URL' };
+    return {ok: false, reason: 'Invalid URL.', code: 'INVALID_URL'};
   }
 
   if (u.protocol !== 'http:' && u.protocol !== 'https:') {
@@ -102,23 +102,35 @@ export async function isDomainAllowedForScan(
 
   const host = u.hostname.toLowerCase();
   if (BLOCKED_HOSTNAMES.has(host)) {
-    return { ok: false, reason: 'That host is not allowed.', code: 'BLOCKED_HOST' };
+    return {
+      ok: false,
+      reason: 'That host is not allowed.',
+      code: 'BLOCKED_HOST',
+    };
   }
 
   // Direct IP address in the URL
   const ipVersion = isIP(host);
   if (ipVersion === 4 && isBlockedV4(host)) {
-    return { ok: false, reason: 'Private addresses are not allowed.', code: 'BLOCKED_HOST' };
+    return {
+      ok: false,
+      reason: 'Private addresses are not allowed.',
+      code: 'BLOCKED_HOST',
+    };
   }
   if (ipVersion === 6 && isBlockedV6(host)) {
-    return { ok: false, reason: 'Private addresses are not allowed.', code: 'BLOCKED_HOST' };
+    return {
+      ok: false,
+      reason: 'Private addresses are not allowed.',
+      code: 'BLOCKED_HOST',
+    };
   }
 
   // Resolve hostname and re-check every returned address.
   // This catches DNS records that point at private ranges.
   let addresses: string[];
   try {
-    const records = await lookup(host, { all: true, verbatim: true });
+    const records = await lookup(host, {all: true, verbatim: true});
     addresses = records.map((r) => r.address);
   } catch {
     return {
@@ -129,7 +141,11 @@ export async function isDomainAllowedForScan(
   }
 
   if (addresses.length === 0) {
-    return { ok: false, reason: 'Hostname did not resolve.', code: 'BLOCKED_HOST' };
+    return {
+      ok: false,
+      reason: 'Hostname did not resolve.',
+      code: 'BLOCKED_HOST',
+    };
   }
 
   for (const addr of addresses) {
@@ -150,7 +166,7 @@ export async function isDomainAllowedForScan(
     }
   }
 
-  return { ok: true, url: u, resolvedAddresses: addresses };
+  return {ok: true, url: u, resolvedAddresses: addresses};
 }
 
 // ---------------------------------------------------------------------------
@@ -169,10 +185,10 @@ export interface SafeFetchOptions {
 }
 
 export interface SafeFetchResult {
-  url: string;              // final URL after redirects
+  url: string; // final URL after redirects
   status: number;
   headers: Headers;
-  body: string;             // '' if readBody === false
+  body: string; // '' if readBody === false
   redirects: number;
 }
 
@@ -186,7 +202,7 @@ async function assertSafe(url: string): Promise<URL> {
 
 export async function safeFetch(
   rawUrl: string,
-  opts: SafeFetchOptions = {},
+  opts: SafeFetchOptions = {}
 ): Promise<SafeFetchResult> {
   const maxRedirects = opts.maxRedirects ?? env.SCAN_MAX_REDIRECTS;
   const maxBodyBytes = opts.maxBodyBytes ?? env.SCAN_MAX_BODY_BYTES;
@@ -222,7 +238,7 @@ export async function safeFetch(
       throw new ScanError(
         'UPSTREAM_ERROR',
         err instanceof Error ? err.message : 'Could not reach that site.',
-        502,
+        502
       );
     }
 
@@ -234,14 +250,14 @@ export async function safeFetch(
         throw new ScanError(
           'UPSTREAM_ERROR',
           'Upstream returned a redirect without a Location header.',
-          502,
+          502
         );
       }
       if (redirects >= maxRedirects) {
         throw new ScanError(
           'TOO_MANY_REDIRECTS',
           `Too many redirects (max ${maxRedirects}).`,
-          502,
+          502
         );
       }
       const next = new URL(location, currentUrl).toString();
@@ -257,7 +273,7 @@ export async function safeFetch(
       throw new ScanError(
         'UPSTREAM_ERROR',
         `Upstream returned ${res.status}.`,
-        502,
+        502
       );
     }
 
@@ -268,7 +284,7 @@ export async function safeFetch(
       throw new ScanError(
         'BODY_TOO_LARGE',
         `Upstream content-length exceeds ${maxBodyBytes} bytes.`,
-        502,
+        502
       );
     }
 
@@ -282,7 +298,7 @@ export async function safeFetch(
         throw new ScanError(
           'UPSTREAM_ERROR',
           err instanceof Error ? err.message : 'Could not read response body.',
-          502,
+          502
         );
       }
     }
@@ -299,14 +315,17 @@ export async function safeFetch(
 }
 
 /** Read the response body in chunks, aborting past `maxBytes`. */
-async function readBodyCapped(res: Response, maxBytes: number): Promise<string> {
+async function readBodyCapped(
+  res: Response,
+  maxBytes: number
+): Promise<string> {
   if (!res.body) return '';
   const reader = res.body.getReader();
   const chunks: Uint8Array[] = [];
   let total = 0;
   try {
     while (true) {
-      const { done, value } = await reader.read();
+      const {done, value} = await reader.read();
       if (done) break;
       if (!value) continue;
       total += value.byteLength;
@@ -314,7 +333,7 @@ async function readBodyCapped(res: Response, maxBytes: number): Promise<string> 
         throw new ScanError(
           'BODY_TOO_LARGE',
           `Upstream body exceeds ${maxBytes} bytes.`,
-          502,
+          502
         );
       }
       chunks.push(value);
@@ -328,5 +347,5 @@ async function readBodyCapped(res: Response, maxBytes: number): Promise<string> 
     combined.set(c, offset);
     offset += c.byteLength;
   }
-  return new TextDecoder('utf-8', { fatal: false }).decode(combined);
+  return new TextDecoder('utf-8', {fatal: false}).decode(combined);
 }

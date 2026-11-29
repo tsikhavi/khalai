@@ -1,8 +1,8 @@
 // components/marketing/FindingSample.tsx
-import { SeverityBadge } from '@/components/SeverityBadge';
-import type { SampleFinding } from '@/lib/audit-modules';
+import {SeverityBadge} from '@/components/SeverityBadge';
+import type {SampleFinding} from '@/lib/audit-modules';
 
-export function FindingSample({ finding }: { finding: SampleFinding }) {
+export function FindingSample({finding}: {finding: SampleFinding}) {
   return (
     <article className="overflow-hidden rounded-2xl border border-foreground/10">
       <header className="flex items-start justify-between gap-3 border-b border-foreground/10 px-6 py-4">

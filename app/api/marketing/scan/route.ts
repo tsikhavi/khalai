@@ -1,13 +1,9 @@
 // app/api/marketing/scan/route.ts
-import { NextRequest, NextResponse } from 'next/server';
-import { z } from 'zod';
-import { rateLimit } from '@/lib/rate-limit';
-import { env } from '@/lib/env';
-import {
-  ScanError,
-  isDomainAllowedForScan,
-  safeFetch,
-} from '@/lib/scan-guard';
+import {NextRequest, NextResponse} from 'next/server';
+import {z} from 'zod';
+import {rateLimit} from '@/lib/rate-limit';
+import {env} from '@/lib/env';
+import {ScanError, isDomainAllowedForScan, safeFetch} from '@/lib/scan-guard';
 
 type Check = {
   item: string;
@@ -27,9 +23,9 @@ function jsonError(
   code: string,
   message: string,
   status: number,
-  extra?: Record<string, string>,
+  extra?: Record<string, string>
 ) {
-  return NextResponse.json({ error: message, code }, { status, headers: extra });
+  return NextResponse.json({error: message, code}, {status, headers: extra});
 }
 
 export async function POST(req: NextRequest) {
@@ -42,7 +38,7 @@ export async function POST(req: NextRequest) {
       'RATE_LIMITED',
       'Too many scans. Please try again later.',
       429,
-      { 'Retry-After': String(limited.retryAfter) },
+      {'Retry-After': String(limited.retryAfter)}
     );
   }
 
@@ -99,7 +95,9 @@ export async function POST(req: NextRequest) {
   const metaDesc =
     metas
       .map((tag) => {
-        const name = tag.match(/\bname\s*=\s*["']([^"']+)["']/i)?.[1]?.toLowerCase();
+        const name = tag
+          .match(/\bname\s*=\s*["']([^"']+)["']/i)?.[1]
+          ?.toLowerCase();
         const content =
           tag.match(/\bcontent\s*=\s*["']([^"']*)["']/i)?.[1] ?? '';
         return name === 'description' ? content.trim() : '';
@@ -119,7 +117,7 @@ export async function POST(req: NextRequest) {
 
   /* H1 */
   const h1s = [...html.matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/gi)].map((m) =>
-    m[1].replace(/<[^>]+>/g, '').trim(),
+    m[1].replace(/<[^>]+>/g, '').trim()
   );
   checks.push({
     item: 'H1 heading',
@@ -230,5 +228,5 @@ export async function POST(req: NextRequest) {
     note: lang ? `Declared as "${lang}".` : 'No lang attribute on <html>.',
   });
 
-  return NextResponse.json({ checks, finalUrl });
+  return NextResponse.json({checks, finalUrl});
 }

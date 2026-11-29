@@ -14,13 +14,13 @@ export type SampleFinding = {
     domPath?: string;
   };
   whyItMatters: string;
-  impactRange: string;   // "≈ $50k–$500k if exploited"
+  impactRange: string; // "≈ $50k–$500k if exploited"
   fix: {
     summary: string;
     codeExample?: string;
     docsUrl?: string;
   };
-  reviewNote: string;    // "Confirmed by [reviewer] on [date]"
+  reviewNote: string; // "Confirmed by [reviewer] on [date]"
 };
 
 export type AuditModule = {
@@ -28,10 +28,10 @@ export type AuditModule = {
   tier: ModuleTier;
   name: string;
   tagline: string;
-  price: string;         // display string, e.g. "$499"
-  priceNote?: string;    // "one-time" / "per month"
-  scope: string[];       // "What's included" — verbatim from §2/§6
-  unlocks: string[];     // "Typical findings" — the scare list
+  price: string; // display string, e.g. "$499"
+  priceNote?: string; // "one-time" / "per month"
+  scope: string[]; // "What's included" — verbatim from §2/§6
+  unlocks: string[]; // "Typical findings" — the scare list
   sampleFinding: SampleFinding;
   /** Shown on the module page as "What we test / what we don't" (§7) */
   methodology: {
@@ -92,7 +92,8 @@ export const AUDIT_MODULES: AuditModule[] = [
           'Rotate the key in Firebase console, restrict it to your production domain, and enforce security rules. Do not ship service keys to the client — use Firebase callable functions or your own backend.',
         docsUrl: 'https://firebase.google.com/docs/projects/api-keys',
       },
-      reviewNote: 'Confirmed by reviewer on 2025-11-12 · false-positive check passed',
+      reviewNote:
+        'Confirmed by reviewer on 2025-11-12 · false-positive check passed',
     },
     methodology: {
       tested: [
@@ -150,15 +151,17 @@ export const AUDIT_MODULES: AuditModule[] = [
       },
       whyItMatters:
         'On mobile, the buyer cannot complete checkout. Depending on traffic mix, this is a direct revenue loss per session.',
-      impactRange: '≈ $1,000–$5,000 per month in lost revenue per 100 mobile sessions',
+      impactRange:
+        '≈ $1,000–$5,000 per month in lost revenue per 100 mobile sessions',
       fix: {
         summary:
-          'Remove the min-width constraint, use Stripe\'s responsive layout option, and add an E2E test at 390px viewport to prevent regression.',
+          "Remove the min-width constraint, use Stripe's responsive layout option, and add an E2E test at 390px viewport to prevent regression.",
         codeExample:
           "// stripe payment element mount\nconst elements = stripe.elements({ clientSecret });\nconst paymentElement = elements.create('payment', {\n  layout: { type: 'tabs' }, // responsive\n});",
         docsUrl: 'https://stripe.com/docs/payments/payment-element',
       },
-      reviewNote: 'Reproduced on iPhone 13 · confirmed by reviewer on 2025-11-12',
+      reviewNote:
+        'Reproduced on iPhone 13 · confirmed by reviewer on 2025-11-12',
     },
     methodology: {
       tested: [
@@ -214,11 +217,13 @@ export const AUDIT_MODULES: AuditModule[] = [
       },
       whyItMatters:
         'A silent config change can silently undo a fix. Without regression tracking, you only find out when a pen-test does.',
-      impactRange: 'Low direct cost — but each regression cycle costs ~2 engineer-hours to re-fix',
+      impactRange:
+        'Low direct cost — but each regression cycle costs ~2 engineer-hours to re-fix',
       fix: {
         summary:
           'Restore the HSTS header at the CDN edge, and add it to your deploy checklist. Consider enforcing it via IaC so a UI change cannot remove it.',
-        docsUrl: 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Strict-Transport-Security',
+        docsUrl:
+          'https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Strict-Transport-Security',
       },
       reviewNote:
         'Regression confirmed by automated re-audit · reviewer notified by email within 1 hour',
@@ -278,7 +283,8 @@ export const AUDIT_MODULES: AuditModule[] = [
           'Enable white-label in workspace settings, upload logo, choose accent color, and every future report will carry your brand.',
         docsUrl: 'https://example.com/docs/agency/white-label',
       },
-      reviewNote: 'Generated per workspace · reviewable before sending to client',
+      reviewNote:
+        'Generated per workspace · reviewable before sending to client',
     },
     methodology: {
       tested: [

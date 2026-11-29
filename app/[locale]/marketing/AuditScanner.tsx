@@ -1,18 +1,18 @@
 // components/marketing/AuditScanner.tsx
 'use client';
 
-import { useId, useRef, useState } from 'react';
-import { StatusPill, type PillStatus } from '@/components/StatusPill';
+import {useId, useRef, useState} from 'react';
+import {StatusPill, type PillStatus} from '@/components/StatusPill';
 
-type Check = { item: string; status: PillStatus; note: string };
+type Check = {item: string; status: PillStatus; note: string};
 type CheckKind = 'csp' | 'secrets' | 'keyboard';
 
 const TIMEOUT_MS = 15_000;
 
-const CHECKS: { kind: CheckKind; label: string }[] = [
-  { kind: 'csp', label: 'CSP evaluator' },
-  { kind: 'secrets', label: 'Secret scan' },
-  { kind: 'keyboard', label: 'Keyboard path' },
+const CHECKS: {kind: CheckKind; label: string}[] = [
+  {kind: 'csp', label: 'CSP evaluator'},
+  {kind: 'secrets', label: 'Secret scan'},
+  {kind: 'keyboard', label: 'Keyboard path'},
 ];
 
 function isCheck(x: unknown): x is Check {
@@ -54,8 +54,8 @@ export function AuditScanner({
     try {
       const res = await fetch('/api/marketing/scan', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ url, check }),
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({url, check}),
         signal: ctrl.signal,
       });
       const data = (await res.json().catch(() => ({}))) as {
@@ -82,8 +82,12 @@ export function AuditScanner({
 
   return (
     <div className="mt-6 rounded-xl border border-laurel-500/30 bg-laurel-500/5 p-6">
-      <form onSubmit={run} className="flex flex-col gap-3 sm:flex-row">
-        <label htmlFor={inputId} className="sr-only">
+      <form
+        onSubmit={run}
+        className="flex flex-col gap-3 sm:flex-row">
+        <label
+          htmlFor={inputId}
+          className="sr-only">
           URL to scan
         </label>
         <input
@@ -105,7 +109,9 @@ export function AuditScanner({
           aria-label="Check to run"
           className="h-11 rounded-lg border border-foreground/15 bg-background px-3 text-sm focus:border-laurel-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-laurel-500">
           {CHECKS.map((c) => (
-            <option key={c.kind} value={c.kind}>
+            <option
+              key={c.kind}
+              value={c.kind}>
               {c.label}
             </option>
           ))}
@@ -118,11 +124,15 @@ export function AuditScanner({
           {loading ? '…' : 'Try one free check'}
         </button>
       </form>
-      <p id={helperId} className="mt-2 text-xs text-foreground/50">
+      <p
+        id={helperId}
+        className="mt-2 text-xs text-foreground/50">
         Runs one passive check. No login, no exploitation, no server access.
       </p>
 
-      <div aria-live="polite" aria-atomic="true">
+      <div
+        aria-live="polite"
+        aria-atomic="true">
         {error && (
           <div
             id={errorId}

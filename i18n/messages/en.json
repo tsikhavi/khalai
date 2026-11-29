@@ -708,7 +708,7 @@
     "title": "Get found, everywhere your customers look.",
     "body": "SEO, social media, AI answer engines, local search, and paid ads. The craft is real — but you don't need to know the vocabulary to benefit from it. Here's what we do, how long it takes, and what it costs — for SMEs and for brands.",
     "noJargon": "Plain language. No jargon. Ask us anything — we're happy to explain.",
-     "audit": {
+    "audit": {
       "meta": {
         "title": "Deep Technical Audit — JS, Security, Accessibility",
         "description": "Lighthouse tells you a score. We tell you what's broken, what it's costing you, and the exact fix for your stack — reviewed by a human, delivered in 1–3 days."
@@ -721,9 +721,18 @@
       "misses": {
         "title": "What Lighthouse misses",
         "subtitle": "Lighthouse is a great start. It is not an audit.",
-        "lighthouse": { "heading": "Lighthouse sees", "body": "A score for LCP, CLS, INP, and a list of common accessibility issues." },
-        "audit": { "heading": "We see", "body": "Exposed secrets, CSP gaps, hydration errors, keyboard traps, broken checkout flows — with evidence and a fix." },
-        "why": { "heading": "Why it matters", "body": "Each finding is mapped to the cost of the problem, ranked by impact divided by effort." }
+        "lighthouse": {
+          "heading": "Lighthouse sees",
+          "body": "A score for LCP, CLS, INP, and a list of common accessibility issues."
+        },
+        "audit": {
+          "heading": "We see",
+          "body": "Exposed secrets, CSP gaps, hydration errors, keyboard traps, broken checkout flows — with evidence and a fix."
+        },
+        "why": {
+          "heading": "Why it matters",
+          "body": "Each finding is mapped to the cost of the problem, ranked by impact divided by effort."
+        }
       },
       "modules": {
         "title": "Modules, not tiers",

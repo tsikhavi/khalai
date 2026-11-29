@@ -1,5 +1,5 @@
 // lib/env.ts
-import { z } from 'zod';
+import {z} from 'zod';
 
 const Schema = z.object({
   /** Public site URL, used for canonical + OG tags */
@@ -15,7 +15,11 @@ const Schema = z.object({
   SCAN_RATE_LIMIT_PER_HOUR: z.coerce.number().int().positive().default(20),
 
   /** Max response body size we will read from a scanned URL (bytes) */
-  SCAN_MAX_BODY_BYTES: z.coerce.number().int().positive().default(5 * 1024 * 1024), // 5 MB
+  SCAN_MAX_BODY_BYTES: z.coerce
+    .number()
+    .int()
+    .positive()
+    .default(5 * 1024 * 1024), // 5 MB
 
   /** Max redirect hops when following a scanned URL */
   SCAN_MAX_REDIRECTS: z.coerce.number().int().min(0).max(10).default(3),

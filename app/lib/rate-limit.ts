@@ -1,6 +1,6 @@
 // lib/rate-limit.ts
-import { Ratelimit } from '@upstash/ratelimit';
-import { Redis } from '@upstash/redis';
+import {Ratelimit} from '@upstash/ratelimit';
+import {Redis} from '@upstash/redis';
 
 // ---------------------------------------------------------------------------
 // Public types
@@ -51,7 +51,7 @@ class UpstashBackend implements Backend {
       max === 20
         ? this.ratelimit
         : new Ratelimit({
-            redis: (this.ratelimit as unknown as { redis: Redis }).redis,
+            redis: (this.ratelimit as unknown as {redis: Redis}).redis,
             limiter: Ratelimit.slidingWindow(max, '1 h'),
             analytics: false,
             prefix: 'rl',
@@ -79,7 +79,7 @@ interface Entry {
 }
 
 const MEMORY_WINDOW_MS = 60 * 60 * 1000; // 1 hour, matches env default
-const MEMORY_MAX_ENTRIES = 10_000;       // LRU cap so a leak doesn't OOM
+const MEMORY_MAX_ENTRIES = 10_000; // LRU cap so a leak doesn't OOM
 
 class MemoryBackend implements Backend {
   private readonly store = new Map<string, Entry>();
@@ -89,7 +89,7 @@ class MemoryBackend implements Backend {
     let entry = this.store.get(key);
 
     if (!entry || entry.resetAt <= now) {
-      entry = { count: 0, resetAt: now + MEMORY_WINDOW_MS };
+      entry = {count: 0, resetAt: now + MEMORY_WINDOW_MS};
       this.store.set(key, entry);
     }
 
@@ -138,7 +138,7 @@ function getBackend(): Backend {
   const token = process.env.UPSTASH_REDIS_REST_TOKEN;
 
   if (url && token) {
-    const redis = new Redis({ url, token });
+    const redis = new Redis({url, token});
     backend = new UpstashBackend(redis, 3600);
   } else {
     if (process.env.NODE_ENV === 'production') {
@@ -146,7 +146,7 @@ function getBackend(): Backend {
       // silently disabling rate limiting across multiple instances.
       console.warn(
         '[rate-limit] UPSTASH_REDIS_REST_URL/TOKEN not set — falling back to in-memory limiter. ' +
-          'This is NOT safe for multi-instance deployments.',
+          'This is NOT safe for multi-instance deployments.'
       );
     }
     backend = new MemoryBackend();
@@ -167,7 +167,7 @@ function getBackend(): Backend {
  */
 export async function rateLimit(
   key: string,
-  max: number,
+  max: number
 ): Promise<RateLimitResult> {
   if (max <= 0) {
     return {
