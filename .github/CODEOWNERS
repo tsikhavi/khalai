@@ -1,0 +1,13 @@
+# Default owners for everything in the repo
+*                       @tsikhavi
+
+# Frontend / app code
+/app/                   @tsikhavi
+/components/            @tsikhavi
+
+# CI / workflows
+/.github/               @tsikhavi
+
+# Config
+next.config.ts          @tsikhavi
+open-next.config.ts     @tsikhavi
