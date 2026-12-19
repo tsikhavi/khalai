@@ -1,112 +1,105 @@
 'use client';
 
-import {cn} from '@/lib/utils';
-import type {Option} from '@/[locale]/start/steps';
-
-type GridProps = {
-  multiple: boolean;
-  options?: Option[];
-  groups?: {label: string; options: Option[]}[];
-  value: string[] | string | undefined;
-  onChange: (next: string[] | string) => void;
-  error?: string;
-};
+import {useTranslations} from 'next-intl';
+import type {Option, OptionGroup} from '@/[locale]/start/steps';
 
 export function ChoiceGrid({
   multiple,
+  stepId,
   options,
-  groups,
+  optionGroups,
   value,
   onChange,
   error,
-}: GridProps) {
-  const selected = Array.isArray(value) ? value : value ? [value] : [];
+}: {
+  multiple: boolean;
+  stepId: string;
+  options?: Option[];
+  optionGroups?: OptionGroup[];
+  value: string | string[];
+  onChange: (v: string | string[]) => void;
+  error?: string;
+}) {
+  const t = useTranslations('Start.steps');
+
+  const groupTitle = (key: string) =>
+    stepId === 'projectType'
+      ? t(`projectType.groups.${key}` as never)
+      : key;
+
+  const optionLabel = (v: string) =>
+    t(`${stepId}.options.${v}.label` as never);
+
+  const optionHint = (v: string): string | undefined => {
+    const key = `${stepId}.options.${v}.hint`;
+    try {
+      return t(key as never);
+    } catch {
+      return undefined;
+    }
+  };
+
+  const isSelected = (v: string) =>
+    multiple
+      ? Array.isArray(value) && value.includes(v)
+      : value === v;
 
   const toggle = (v: string) => {
     if (multiple) {
-      const set = new Set(selected);
-      if (set.has(v)) {
-        set.delete(v);
-      } else {
-        set.add(v);
-      }
-      onChange(Array.from(set));
+      const arr = Array.isArray(value) ? value : [];
+      onChange(arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v]);
     } else {
       onChange(v);
     }
   };
 
-  const renderGroup = (label: string | undefined, opts: Option[]) => (
-    <div key={label ?? '_'}>
-      {label && (
-        <p className="mb-2 mt-6 text-xs font-medium uppercase tracking-wider text-gray-400 first:mt-0">
-          {label}
-        </p>
-      )}
-      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-        {opts.map((opt) => {
-          const isOn = selected.includes(opt.value);
-          return (
-            <button
-              key={opt.value}
-              type="button"
-              onClick={() => toggle(opt.value)}
-              aria-pressed={isOn}
-              className={cn(
-                'group relative flex w-full items-start gap-3 rounded-xl border p-3.5 text-left transition-all',
-                'hover:border-gray-400 dark:hover:border-gray-500',
-                isOn
-                  ? 'border-gray-900 bg-gray-900/3 dark:border-gray-100 dark:bg-gray-100/6'
-                  : 'border-gray-200 dark:border-gray-800'
-              )}>
-              <span
-                aria-hidden
-                className={cn(
-                  'mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center border transition-colors',
-                  multiple ? 'rounded' : 'rounded-full',
-                  isOn
-                    ? 'border-gray-900 bg-gray-900 text-white dark:border-gray-100 dark:bg-gray-100 dark:text-gray-900'
-                    : 'border-gray-300 dark:border-gray-600'
-                )}>
-                {isOn && (
-                  <svg
-                    viewBox="0 0 16 16"
-                    className="h-2.5 w-2.5"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="3"
-                    strokeLinecap="round"
-                    strokeLinejoin="round">
-                    <path d="M3 8.5l3 3 7-7" />
-                  </svg>
-                )}
-              </span>
-
-              <span className="min-w-0">
-                <span className="block text-sm font-medium leading-snug">
-                  {opt.label}
-                </span>
-                {opt.hint && (
-                  <span className="mt-0.5 block text-xs leading-snug text-gray-500">
-                    {opt.hint}
-                  </span>
-                )}
-              </span>
-            </button>
-          );
-        })}
-      </div>
-    </div>
-  );
+  const renderOption = (o: Option) => {
+    const hint = optionHint(o.value);
+    const selected = isSelected(o.value);
+    return (
+      <button
+        key={o.value}
+        type="button"
+        onClick={() => toggle(o.value)}
+        aria-pressed={selected}
+        className={
+          'w-full rounded-lg border p-4 text-left transition-colors ' +
+          (selected
+            ? 'border-gray-900 bg-gray-50 dark:border-gray-100 dark:bg-neutral-800'
+            : 'border-gray-300 hover:border-gray-500 dark:border-gray-700')
+        }>
+        <span className="block text-sm font-medium">
+          {optionLabel(o.value)}
+        </span>
+        {hint && (
+          <span className="mt-1 block text-xs text-gray-500">{hint}</span>
+        )}
+      </button>
+    );
+  };
 
   return (
     <div>
-      {groups
-        ? groups.map((g) => renderGroup(g.label, g.options))
-        : renderGroup(undefined, options ?? [])}
-
+      {optionGroups ? (
+        <div className="space-y-6">
+          {optionGroups.map((g) => (
+            <div key={g.groupKey}>
+              <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                {groupTitle(g.groupKey)}
+              </h3>
+              <div className="grid gap-2 sm:grid-cols-2">
+                {g.options.map(renderOption)}
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div className="grid gap-2 sm:grid-cols-2">
+          {(options ?? []).map(renderOption)}
+        </div>
+      )}
       {error && (
-        <p className="mt-3 text-xs text-red-600 dark:text-red-400">{error}</p>
+        <p className="mt-2 text-xs text-red-600 dark:text-red-400">{error}</p>
       )}
     </div>
   );

@@ -2,7 +2,8 @@
 
 import {useMemo, useState, useTransition} from 'react';
 import {useRouter} from 'next/navigation';
-import {resolveHint, resolveQuestion, visibleSteps} from './steps';
+import {useTranslations} from 'next-intl';
+import {visibleSteps} from './steps';
 import {StepShell} from '@/components/start/StepShell';
 import {ChoiceGrid} from '@/components/start/ChoiceGrid';
 import {ContactFields} from '@/components/start/ContactFields';
@@ -14,6 +15,7 @@ import {UrlField} from '@/components/start/UrlField';
 
 export function ProjectWizard() {
   const router = useRouter();
+  const t = useTranslations('Start');
   const [stepIndex, setStepIndex] = useState(0);
   const [answers, setAnswers] = useState<ProjectAnswers>({});
   const [errors, setErrors] = useState<StepErrors>({});
@@ -23,6 +25,23 @@ export function ProjectWizard() {
   const step = steps[stepIndex];
   const isReview = stepIndex >= steps.length;
   const total = steps.length + 1;
+
+  const level = answers.techLevel;
+
+  const question = (s: typeof step) => {
+    const prefix = `steps.${s.id}.question`;
+    return level
+      ? t(`${prefix}.${level}` as never)
+      : t(`${prefix}.beginner` as never);
+  };
+
+  const hint = (s: typeof step) => {
+    const prefix = `steps.${s.id}.hint`;
+    const base = level
+      ? t(`${prefix}.${level}` as never)
+      : t(`${prefix}.beginner` as never);
+    return base;
+  };
 
   const setField = <K extends keyof ProjectAnswers>(
     key: K,
@@ -68,7 +87,8 @@ export function ProjectWizard() {
         router.push('/start/success');
       } catch (err) {
         setErrors({
-          email: err instanceof Error ? err.message : 'Submission failed',
+          email:
+            err instanceof Error ? err.message : t('errors.submissionFailed'),
         });
       }
     });
@@ -78,12 +98,12 @@ export function ProjectWizard() {
     <StepShell
       index={stepIndex}
       total={total}
-      title={isReview ? 'Review' : step.title}
-      question={isReview ? 'Ready to send?' : resolveQuestion(step, answers)}
-      hint={isReview ? 'Check the details below.' : resolveHint(step, answers)}
+      title={isReview ? t('review.title') : t(`steps.${step.id}.title` as never)}
+      question={isReview ? t('review.question') : question(step)}
+      hint={isReview ? t('review.hint') : hint(step)}
       onBack={stepIndex > 0 ? back : undefined}
       onNext={next}
-      nextLabel={isReview ? 'Submit project' : 'Continue'}
+      nextLabel={isReview ? t('nav.submit') : t('nav.continue')}
       loading={pending}>
       {isReview ? (
         <ReviewStep answers={answers} />
@@ -116,14 +136,15 @@ export function ProjectWizard() {
           rows={4}
           value={answers.projectTypeOther ?? ''}
           onChange={(e) => setField('projectTypeOther', e.target.value)}
-          placeholder={step.placeholder}
+          placeholder={t('steps.projectTypeOther.placeholder')}
           className="w-full resize-y rounded-lg border border-gray-300 bg-transparent px-3 py-2 text-sm outline-none focus:border-gray-900 dark:border-gray-700 dark:focus:border-gray-100"
         />
       ) : (
         <ChoiceGrid
           multiple={step.type === 'multi'}
+          stepId={step.id}
+          optionGroups={step.optionGroups}
           options={step.options}
-          groups={step.optionGroups}
           value={
             step.type === 'multi'
               ? ((answers[step.answerKey] as string[]) ?? [])

@@ -8,6 +8,7 @@ import {
   useMotionValueEvent,
 } from 'motion/react';
 import Image from 'next/image';
+import type {StoryDict} from '@/types/story';
 
 /* ────────────────────────────────────────────────────────────────
    Shared chapter card
@@ -78,19 +79,14 @@ function ChapterCard({
    Block 1 — Reveal
    ──────────────────────────────────────────────────────────────── */
 
-const COPY_1: ChapterCopy = {
-  index: '01',
-  title: 'Lines first.',
-  body: 'Before anything is styled, I lay out the guides. Where content sits, where whitespace sits. The skeleton is decided on paper.',
-  meta: 'Structure · Whitespace · Intent',
-};
-
 export function RevealBlock({
   progress,
   color,
+  dict,
 }: {
   progress: MotionValue<number>;
   color: string;
+  dict: StoryDict;
 }) {
   const opacity = useTransform(progress, [0, 0.12, 0.86, 1], [0, 1, 1, 0], {
     clamp: true,
@@ -135,9 +131,7 @@ export function RevealBlock({
         className="pointer-events-none absolute left-0 top-1/2 hidden h-px w-full origin-left bg-laurel-700/20 md:block dark:bg-laurel-300/20"
       />
 
-      <motion.div
-        style={{opacity, y, scale, filter}}
-        className="text-center">
+      <motion.div style={{opacity, y, scale, filter}} className="text-center">
         <motion.h2
           style={{clipPath, color}}
           className="text-[18vw] leading-none font-black tracking-tighter md:text-[14vw]">
@@ -146,15 +140,11 @@ export function RevealBlock({
         <motion.p
           style={{opacity: subtitleOpacity, y: subtitleY}}
           className="mt-8 text-base text-foreground/70 md:text-lg">
-          Design and code, from one person, in Nairobi.
+          {dict.reveal.subtitle}
         </motion.p>
       </motion.div>
 
-      <ChapterCard
-        copy={COPY_1}
-        progress={progress}
-        align="left"
-      />
+      <ChapterCard copy={dict.reveal} progress={progress} align="left" />
     </>
   );
 }
@@ -163,19 +153,14 @@ export function RevealBlock({
    Block 2 — Rotate
    ──────────────────────────────────────────────────────────────── */
 
-const COPY_2: ChapterCopy = {
-  index: '02',
-  title: 'A grid to hold it.',
-  body: 'Columns, gaps, a container width. The grid is the reason the site feels calm at every screen size.',
-  meta: '8pt rhythm · Fluid container',
-};
-
 export function RotateBlock({
   progress,
   color,
+  dict,
 }: {
   progress: MotionValue<number>;
   color: string;
+  dict: StoryDict;
 }) {
   const opacity = useTransform(progress, [0, 0.12, 0.86, 1], [0, 1, 1, 0], {
     clamp: true,
@@ -206,21 +191,12 @@ export function RotateBlock({
       <motion.div style={{opacity, rotate, scale, filter}}>
         <div className="grid grid-cols-3 gap-4 md:gap-6">
           {Array.from({length: 9}).map((_, i) => (
-            <Tile
-              key={i}
-              progress={progress}
-              index={i}
-              color={color}
-            />
+            <Tile key={i} progress={progress} index={i} color={color} />
           ))}
         </div>
       </motion.div>
 
-      <ChapterCard
-        copy={COPY_2}
-        progress={progress}
-        align="left"
-      />
+      <ChapterCard copy={dict.rotate} progress={progress} align="left" />
     </>
   );
 }
@@ -267,13 +243,6 @@ function Tile({
    Block 3 — Draw
    ──────────────────────────────────────────────────────────────── */
 
-const COPY_3: ChapterCopy = {
-  index: '03',
-  title: 'Type, chosen for the job.',
-  body: 'One typeface, maybe two. Sizes and line breaks tuned line-by-line. Type is the tone of voice.',
-  meta: 'Inter · Tuned rhythm',
-};
-
 const WAVE_VERTICES = [
   {x: 40, y: 100},
   {x: 140, y: 40},
@@ -288,9 +257,11 @@ const TYPE_LINE = 'AaBbCc — 0123 · Nairobi';
 export function DrawBlock({
   progress,
   color,
+  dict,
 }: {
   progress: MotionValue<number>;
   color: string;
+  dict: StoryDict;
 }) {
   const opacity = useTransform(progress, [0, 0.12, 0.86, 1], [0, 1, 1, 0], {
     clamp: true,
@@ -323,12 +294,8 @@ export function DrawBlock({
 
   return (
     <>
-      <motion.div
-        style={{opacity, x, scale}}
-        className="w-full max-w-2xl px-4">
-        <svg
-          viewBox="0 0 580 200"
-          className="w-full overflow-visible">
+      <motion.div style={{opacity, x, scale}} className="w-full max-w-2xl px-4">
+        <svg viewBox="0 0 580 200" className="w-full overflow-visible">
           <motion.path
             d={d}
             fill="none"
@@ -367,11 +334,7 @@ export function DrawBlock({
         </div>
       </motion.div>
 
-      <ChapterCard
-        copy={COPY_3}
-        progress={progress}
-        align="left"
-      />
+      <ChapterCard copy={dict.draw} progress={progress} align="left" />
     </>
   );
 }
@@ -392,35 +355,21 @@ function WaveDot({
   const start = 0.1 + index * 0.1;
   const end = start + 0.15;
   const r = useTransform(progress, [start, end], [0, 6], {clamp: true});
-  return (
-    <motion.circle
-      cx={x}
-      cy={y}
-      r={r}
-      fill={color}
-    />
-  );
+  return <motion.circle cx={x} cy={y} r={r} fill={color} />;
 }
 
 /* ────────────────────────────────────────────────────────────────
    Block 4 — Type
    ──────────────────────────────────────────────────────────────── */
 
-const COPY_4: ChapterCopy = {
-  index: '04',
-  title: 'One colour that earns its place.',
-  body: "Paper, ink, one accent. In Khalai's case, a terracotta borrowed from Kenyan sunsets. It appears rarely and means something each time.",
-  meta: 'Paper · Ink · Terracotta #C8531C',
-};
-
-const SENTENCE = 'We build by hand, for the long run.';
-
 export function TypeBlock({
   progress,
   color,
+  dict,
 }: {
   progress: MotionValue<number>;
   color: string;
+  dict: StoryDict;
 }) {
   const opacity = useTransform(progress, [0, 0.12, 0.9, 1], [0, 1, 1, 0], {
     clamp: true,
@@ -432,8 +381,9 @@ export function TypeBlock({
     clamp: true,
   });
 
+  const sentence = dict.type.sentence;
   const [count, setCount] = useState(0);
-  const charCount = useTransform(progress, [0.15, 0.8], [0, SENTENCE.length], {
+  const charCount = useTransform(progress, [0.15, 0.8], [0, sentence.length], {
     clamp: true,
   });
 
@@ -453,7 +403,7 @@ export function TypeBlock({
         <p
           className="text-2xl leading-tight font-semibold tracking-tight md:text-5xl"
           style={{color}}>
-          {SENTENCE.slice(0, count)}
+          {sentence.slice(0, count)}
           <motion.span
             animate={{opacity: [1, 1, 0, 0]}}
             transition={{
@@ -472,21 +422,14 @@ export function TypeBlock({
           className="mx-auto mt-10 flex h-6 w-40 origin-left overflow-hidden rounded-full md:mt-14">
           <div className="h-full flex-1 bg-laurel-950" />
           <div className="h-full flex-1 bg-paper" />
-          <div
-            className="h-full flex-1"
-            style={{backgroundColor: color}}
-          />
+          <div className="h-full flex-1" style={{backgroundColor: color}} />
         </motion.div>
         <p className="mt-3 text-[10px] font-medium uppercase tracking-[0.3em] text-foreground/50">
-          Ink · Paper · Terracotta
+          {dict.type.swatch}
         </p>
       </motion.div>
 
-      <ChapterCard
-        copy={COPY_4}
-        progress={progress}
-        align="left"
-      />
+      <ChapterCard copy={dict.type} progress={progress} align="left" />
     </>
   );
 }
@@ -512,11 +455,6 @@ export default function Page() {
   );
 }`;
 
-/**
- * Minimal tokenizer for the editor panel.
- * Covers comments, strings, keywords, JSX tags, numbers, punctuation.
- * Same approach as the typography page's "14 · Editor".
- */
 type Token = {
   start: number;
   end: number;
@@ -590,9 +528,11 @@ function tokenize(src: string): Token[] {
 export function DriftBlockA({
   progress,
   color,
+  dict,
 }: {
   progress: MotionValue<number>;
   color: string;
+  dict: StoryDict;
 }) {
   const x = useTransform(progress, [0, 1], ['38vw', '-38vw']);
   const y = useTransform(progress, [0, 1], ['38vh', '-38vh']);
@@ -612,10 +552,8 @@ export function DriftBlockA({
     ['blur(6px)', 'blur(0px)']
   );
 
-  /* ── Editor reveal driven by the same progress ── */
   const totalChars = COPY_5_CODE.length;
   const visibleCharsMotion = useTransform(progress, (v) => {
-    // Delay the start until the panel is visible, finish at 85%.
     const clamped = Math.max(0, Math.min(1, (v - 0.15) / 0.7));
     return Math.round(clamped * totalChars);
   });
@@ -644,12 +582,10 @@ export function DriftBlockA({
       />
 
       {/* Drifting logo */}
-      <motion.div
-        style={{x, y, rotate, scale}}
-        className="relative z-10">
+      <motion.div style={{x, y, rotate, scale}} className="relative z-10">
         <Image
           src="/images/logo-r.png"
-          alt="Khalai Studio"
+          alt={dict.a11y.logo}
           width={80}
           height={80}
           priority={false}
@@ -663,24 +599,20 @@ export function DriftBlockA({
         className="absolute left-0 top-1/2 z-20 max-w-sm -translate-y-1/2 px-6 text-left md:left-16 md:px-0">
         <div className="flex items-center gap-3">
           <span className="text-[10px] font-semibold uppercase tracking-[0.35em] text-laurel-700 dark:text-laurel-300">
-            05
+            {dict.driftA.index}
           </span>
-          <span
-            aria-hidden
-            className="h-px w-10 bg-laurel-500/60"
-          />
+          <span aria-hidden className="h-px w-10 bg-laurel-500/60" />
         </div>
         <motion.h3
           style={{filter: headingBlur}}
           className="mt-5 text-2xl font-semibold leading-snug tracking-tight text-foreground md:text-4xl">
-          Hand-written code.
+          {dict.driftA.title}
         </motion.h3>
         <p className="mt-4 text-sm leading-relaxed text-foreground/70 md:text-base">
-          What I draw, I build. No page builders, no plugin stacks. Readable
-          code that compiles in five years and does not need an upgrade.
+          {dict.driftA.body}
         </p>
         <p className="mt-4 text-[10px] font-medium uppercase tracking-[0.3em] text-foreground/50">
-          Next.js · TypeScript · CSS
+          {dict.driftA.meta}
         </p>
       </motion.div>
 
@@ -695,7 +627,7 @@ export function DriftBlockA({
             <span className="h-2 w-2 rounded-full bg-laurel-500/70" />
             <span className="h-2 w-2 rounded-full bg-laurel-700/70" />
             <span className="ml-2 text-[10px] uppercase tracking-[0.2em] text-foreground/50">
-              editorial.tsx
+              {dict.driftA.filename}
             </span>
             <span className="ml-auto font-mono text-[10px] tabular-nums text-foreground/30">
               {Math.min(visibleChars, totalChars)} / {totalChars}
@@ -717,15 +649,12 @@ export function DriftBlockA({
                   const sliceEnd = Math.min(tok.end, visibleChars);
                   const visibleText = COPY_5_CODE.slice(tok.start, sliceEnd);
                   return (
-                    <span
-                      key={i}
-                      className={tok.className}>
+                    <span key={i} className={tok.className}>
                       {visibleText}
                     </span>
                   );
                 })}
 
-                {/* Blinking cursor */}
                 <span
                   className={`inline-block w-[0.55ch] bg-foreground align-baseline ${
                     doneTyping ? 'animate-pulse' : ''
@@ -749,9 +678,11 @@ export function DriftBlockA({
 export function DriftBlockB({
   progress,
   color,
+  dict,
 }: {
   progress: MotionValue<number>;
   color: string;
+  dict: StoryDict;
 }) {
   const x = useTransform(progress, [0, 1], ['-38vw', '38vw']);
   const y = useTransform(progress, [0, 1], ['-38vh', '38vh']);
@@ -771,17 +702,14 @@ export function DriftBlockB({
     ['blur(6px)', 'blur(0px)']
   );
 
-  /* ── Right panel reveal ── */
   const panelOpacity = useTransform(progress, [0, 0.2, 0.8, 1], [0, 1, 1, 0]);
   const panelY = useTransform(progress, [0, 1], ['6vh', '-6vh']);
 
-  /* ── Water waves ── */
   const waveShift = useTransform(progress, [0, 1], [0, 200]);
   const waveShift2 = useTransform(progress, [0, 1], [0, -160]);
   const waveShift3 = useTransform(progress, [0, 1], [0, 280]);
   const waveAmplitude = useTransform(progress, [0, 0.5, 1], [4, 12, 6]);
 
-  /* ── Ripples ── */
   const rippleScale = useTransform(progress, [0.35, 0.9], [0.2, 3.5]);
   const rippleOpacity = useTransform(progress, [0.35, 0.45, 0.9], [0, 0.6, 0]);
   const ripple2Scale = useTransform(progress, [0.45, 1], [0.2, 2.8]);
@@ -793,7 +721,6 @@ export function DriftBlockB({
 
   return (
     <div className="relative flex h-full w-full items-center justify-center text-foreground">
-      {/* Drifting glow */}
       <motion.div
         style={{
           x,
@@ -804,115 +731,74 @@ export function DriftBlockB({
         className="pointer-events-none absolute h-105 w-105 blur-3xl"
       />
 
-      {/* Drifting logo */}
-      <motion.div
-        style={{x, y, rotate, scale}}
-        className="relative z-10">
+      <motion.div style={{x, y, rotate, scale}} className="relative z-10">
         <Image
           src="/images/logo-r.png"
-          alt="Khalai Studio"
+          alt={dict.a11y.logo}
           width={80}
           height={80}
           className="h-20 select-none drop-shadow-2xl"
         />
       </motion.div>
 
-      {/* Left column — chapter copy */}
       <motion.div
         style={{y: contentY, opacity: contentOpacity}}
         className="absolute left-0 top-1/2 z-20 max-w-sm -translate-y-1/2 px-6 text-left md:left-16 md:px-0">
         <div className="flex items-center gap-3">
           <span className="text-[10px] font-semibold uppercase tracking-[0.35em] text-laurel-700 dark:text-laurel-300">
-            06
+            {dict.driftB.index}
           </span>
-          <span
-            aria-hidden
-            className="h-px w-10 bg-laurel-500/60"
-          />
+          <span aria-hidden className="h-px w-10 bg-laurel-500/60" />
         </div>
         <motion.h3
           style={{filter: headingBlur, color}}
           className="mt-5 text-2xl font-semibold leading-snug tracking-tight md:text-4xl">
-          The site is the work.
+          {dict.driftB.title}
         </motion.h3>
         <p className="mt-4 text-sm leading-relaxed text-foreground/70 md:text-base">
-          Every project is its own artefact — a small, honest statement about
-          what a website can be when it is made by hand.
+          {dict.driftB.body}
         </p>
         <p className="mt-4 text-[10px] font-medium uppercase tracking-[0.3em] text-foreground/50">
-          Khalai Studio · Nairobi
+          {dict.driftB.meta}
         </p>
       </motion.div>
 
-      {/* Right column — water surface panel */}
       <motion.div
         style={{y: panelY, opacity: panelOpacity}}
         className="absolute right-6 top-1/2 hidden w-96 -translate-y-1/2 md:right-16 md:block">
         <div className="overflow-hidden rounded-xl bg-foreground/5 ring-1 ring-foreground/10 backdrop-blur">
-          {/* Content — water surface */}
           <div className="relative flex h-96 flex-col items-center justify-center overflow-hidden">
-            {/* Above water — wordmark */}
             <div className="relative z-20 -mb-8 flex flex-col items-center">
               <p
                 className="font-serif text-3xl leading-tight font-semibold tracking-tight"
                 style={{color}}>
                 Khalai
-                <span className="text-foreground/40"> Studio</span>
+                <span className="text-foreground/40">
+                  {dict.driftB.wordmarkSuffix}
+                </span>
               </p>
               <p className="mt-2 text-[10px] font-medium uppercase tracking-[0.35em] text-foreground/50">
-                Nairobi · Kenya
+                {dict.driftB.location}
               </p>
             </div>
 
-            {/* Water surface SVG */}
             <svg
               viewBox="0 0 400 240"
               className="absolute inset-0 h-full w-full"
               preserveAspectRatio="none"
               aria-hidden>
               <defs>
-                <linearGradient
-                  id="waterGrad"
-                  x1="0"
-                  y1="0"
-                  x2="0"
-                  y2="1">
-                  <stop
-                    offset="0%"
-                    stopColor={color}
-                    stopOpacity="0.04"
-                  />
-                  <stop
-                    offset="100%"
-                    stopColor={color}
-                    stopOpacity="0.12"
-                  />
+                <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor={color} stopOpacity="0.04" />
+                  <stop offset="100%" stopColor={color} stopOpacity="0.12" />
                 </linearGradient>
-                <linearGradient
-                  id="waveGrad1"
-                  x1="0"
-                  y1="0"
-                  x2="1"
-                  y2="0">
-                  <stop
-                    offset="0%"
-                    stopColor={color}
-                    stopOpacity="0"
-                  />
-                  <stop
-                    offset="50%"
-                    stopColor={color}
-                    stopOpacity="0.6"
-                  />
-                  <stop
-                    offset="100%"
-                    stopColor={color}
-                    stopOpacity="0"
-                  />
+                <linearGradient id="waveGrad1" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stopColor={color} stopOpacity="0" />
+                  <stop offset="50%" stopColor={color} stopOpacity="0.6" />
+                  <stop offset="100%" stopColor={color} stopOpacity="0" />
                 </linearGradient>
               </defs>
 
-              {/* Water body fill below the line */}
               <motion.rect
                 x="0"
                 y="132"
@@ -922,7 +808,6 @@ export function DriftBlockB({
                 style={{opacity: panelOpacity}}
               />
 
-              {/* Wave 1 — back */}
               <motion.path
                 d="M 0 132 Q 50 128 100 132 T 200 132 T 300 132 T 400 132"
                 fill="none"
@@ -930,8 +815,6 @@ export function DriftBlockB({
                 strokeWidth="1.5"
                 style={{x: waveShift}}
               />
-
-              {/* Wave 2 — mid */}
               <motion.path
                 d="M 0 136 Q 50 132 100 136 T 200 136 T 300 136 T 400 136"
                 fill="none"
@@ -940,8 +823,6 @@ export function DriftBlockB({
                 opacity="0.7"
                 style={{x: waveShift2}}
               />
-
-              {/* Wave 3 — front */}
               <motion.path
                 d="M 0 140 Q 50 136 100 140 T 200 140 T 300 140 T 400 140"
                 fill="none"
@@ -950,8 +831,6 @@ export function DriftBlockB({
                 opacity="0.4"
                 style={{x: waveShift3}}
               />
-
-              {/* Amplitude-driven secondary waves (top edge wobble) */}
               <motion.path
                 d="M 0 132 Q 30 128 60 132 T 120 132 T 180 132 T 240 132 T 300 132 T 360 132 T 400 132"
                 fill="none"
@@ -962,7 +841,6 @@ export function DriftBlockB({
               />
             </svg>
 
-            {/* Waterline */}
             <div
               className="pointer-events-none absolute left-0 right-0 z-10 h-px"
               style={{top: waterLineY}}
@@ -975,36 +853,22 @@ export function DriftBlockB({
               />
             </div>
 
-            {/* Ripples */}
             <motion.div
               aria-hidden
-              style={{
-                scale: rippleScale,
-                opacity: rippleOpacity,
-                top: waterLineY,
-              }}
+              style={{scale: rippleScale, opacity: rippleOpacity, top: waterLineY}}
               className="pointer-events-none absolute left-1/2 z-10 h-24 w-24 -translate-x-1/2 -translate-y-1/2 rounded-full border border-laurel-500/50"
             />
             <motion.div
               aria-hidden
-              style={{
-                scale: ripple2Scale,
-                opacity: ripple2Opacity,
-                top: waterLineY,
-              }}
+              style={{scale: ripple2Scale, opacity: ripple2Opacity, top: waterLineY}}
               className="pointer-events-none absolute left-1/2 z-10 h-24 w-24 -translate-x-1/2 -translate-y-1/2 rounded-full border border-laurel-500/30"
             />
             <motion.div
               aria-hidden
-              style={{
-                scale: ripple3Scale,
-                opacity: ripple3Opacity,
-                top: waterLineY,
-              }}
+              style={{scale: ripple3Scale, opacity: ripple3Opacity, top: waterLineY}}
               className="pointer-events-none absolute left-1/2 z-10 h-24 w-24 -translate-x-1/2 -translate-y-1/2 rounded-full border border-laurel-500/20"
             />
 
-            {/* Below water — reflective wordmark */}
             <div
               className="absolute bottom-10 left-1/2 z-0 -translate-x-1/2 select-none text-center"
               aria-hidden
@@ -1019,14 +883,13 @@ export function DriftBlockB({
               <p
                 className="font-serif text-3xl leading-tight font-semibold tracking-tight"
                 style={{color}}>
-                Khalai Studio
+                Khalai{dict.driftB.wordmarkSuffix}
               </p>
             </div>
 
-            {/* Bottom label */}
             <div className="absolute bottom-4 left-0 right-0 z-20 text-center">
               <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-foreground/40">
-                Made by hand
+                {dict.driftB.madeByHand}
               </p>
             </div>
           </div>

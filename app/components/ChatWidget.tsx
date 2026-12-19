@@ -3,22 +3,17 @@
 import {useState, useRef, useEffect, FormEvent} from 'react';
 import {motion, AnimatePresence, type Variants} from 'framer-motion';
 import clsx from 'clsx';
+import {useTranslations, useLocale} from 'next-intl';
 import {submitContact} from '@/lib/actions/contact';
 import {WhatsAppIcon} from '@/components/ui/ThemeIcon';
 import Link from 'next/link';
 
-/* ------------------------------- Config ------------------------------ */
 const WHATSAPP_NUMBER = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? '').replace(
   /[^\d]/g,
   ''
-); // strip "+", spaces, dashes
-
-const WHATSAPP_MESSAGE =
-  process.env.NEXT_PUBLIC_WHATSAPP_MESSAGE ??
-  "Hi! I'd like to chat about a project.";
-
+);
 const WHATSAPP_ENABLED = WHATSAPP_NUMBER.length > 0;
-/* --------------------------- Animation variants ---------------------- */
+
 const panelVariants: Variants = {
   hidden: {opacity: 0, y: 20, scale: 0.96},
   visible: {
@@ -39,29 +34,26 @@ const bubbleVariants: Variants = {
   }),
 };
 
-/* ------------------------------- Types ------------------------------- */
 type Message = {id: string; from: 'bot' | 'user'; text: string};
 type Stage = 'chat' | 'form' | 'done';
 
-const quickReplies = [
-  "I'd like to start a project",
-  'I need support',
-  'Pricing question',
-  'Something else',
+const QUICK_REPLY_KEYS = [
+  'startProject',
+  'support',
+  'pricing',
+  'somethingElse',
 ] as const;
 
-/* ----------------------------- Component ----------------------------- */
 export function ChatWidget() {
+  const t = useTranslations('Chat');
+  const locale = useLocale();
+
   const [open, setOpen] = useState(false);
   const [stage, setStage] = useState<Stage>('chat');
   const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
-    {id: '0', from: 'bot', text: "Hi 👋 I'm Khalai Assistant."},
-    {
-      id: '1',
-      from: 'bot',
-      text: 'Are you looking to start a project or get support?',
-    },
+    {id: '0', from: 'bot', text: t('messages.greeting')},
+    {id: '1', from: 'bot', text: t('messages.intro')},
   ]);
   const [input, setInput] = useState('');
   const [form, setForm] = useState({
@@ -75,7 +67,6 @@ export function ChatWidget() {
 
   const scrollRef = useRef<HTMLDivElement>(null);
 
-  // Auto-scroll to newest message
   useEffect(() => {
     scrollRef.current?.scrollTo({
       top: scrollRef.current.scrollHeight,
@@ -93,23 +84,16 @@ export function ChatWidget() {
     pushMessage('user', text);
     setInput('');
 
-    // Simulated bot reply → prompts the form
     setTimeout(() => {
-      pushMessage(
-        'bot',
-        "Thanks! I'll pass this to the team. If you'd like a reply, drop your email below — otherwise reach us instantly on WhatsApp."
-      );
+      pushMessage('bot', t('messages.afterUserMessage'));
       setStage('form');
     }, 400);
   };
 
-  const handleQuickReply = (text: string) => {
-    pushMessage('user', text);
+  const handleQuickReply = (key: (typeof QUICK_REPLY_KEYS)[number]) => {
+    pushMessage('user', t(`quickReplies.${key}`));
     setTimeout(() => {
-      pushMessage(
-        'bot',
-        "Got it. Leave your email and message below and we'll reply within 24h."
-      );
+      pushMessage('bot', t('messages.afterQuickReply'));
       setStage('form');
     }, 350);
   };
@@ -122,23 +106,25 @@ export function ChatWidget() {
       await submitContact({
         name: form.name,
         email: form.email,
-        subject: form.subject || 'Chat widget enquiry',
+        subject: form.subject || t('form.defaultSubject'),
         message: form.message,
         acceptedTerms,
       });
       setStage('done');
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Something went wrong');
+      setError(err instanceof Error ? err.message : t('form.errors.generic'));
     } finally {
       setLoading(false);
     }
   };
 
-  //const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
+  const whatsappMessage = t('whatsapp.message');
+  const whatsappHref = WHATSAPP_ENABLED
+    ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`
+    : '#';
 
   return (
     <>
-      {/* ----------------------------- Panel ----------------------------- */}
       <AnimatePresence>
         {open && (
           <motion.div
@@ -147,7 +133,7 @@ export function ChatWidget() {
             animate="visible"
             exit="exit"
             role="dialog"
-            aria-label="Chat with us"
+            aria-label={t('aria.dialogLabel')}
             className={clsx(
               'fixed z-60 bottom-24 right-4 sm:right-6',
               'w-[calc(100vw-2rem)] sm:w-95 max-h-[70vh]',
@@ -162,16 +148,16 @@ export function ChatWidget() {
               </div>
               <div className="flex-1">
                 <div className="text-sm font-semibold leading-tight">
-                  Khalai Support
+                  {t('header.title')}
                 </div>
                 <div className="text-[11px] opacity-90 leading-tight">
-                  Typically replies in minutes
+                  {t('header.subtitle')}
                 </div>
               </div>
               <button
                 onClick={() => setOpen(false)}
                 className="rounded-md p-1 hover:bg-white/20 transition-colors"
-                aria-label="Close chat">
+                aria-label={t('aria.close')}>
                 <svg
                   viewBox="0 0 24 24"
                   className="h-4 w-4"
@@ -217,12 +203,12 @@ export function ChatWidget() {
               {/* Quick replies */}
               {stage === 'chat' && messages.length <= 2 && (
                 <div className="flex flex-wrap gap-2 pt-1">
-                  {quickReplies.map((qr) => (
+                  {QUICK_REPLY_KEYS.map((key) => (
                     <button
-                      key={qr}
-                      onClick={() => handleQuickReply(qr)}
+                      key={key}
+                      onClick={() => handleQuickReply(key)}
                       className="rounded-full border border-green-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-1.5 text-xs text-neutral-700 dark:text-neutral-200 hover:bg-green-50 dark:hover:bg-neutral-700 transition-colors">
-                      {qr}
+                      {t(`quickReplies.${key}`)}
                     </button>
                   ))}
                 </div>
@@ -236,7 +222,7 @@ export function ChatWidget() {
                   <input
                     type="email"
                     required
-                    placeholder="Your email *"
+                    placeholder={t('form.emailPlaceholder')}
                     value={form.email}
                     onChange={(e) =>
                       setForm((p) => ({...p, email: e.target.value}))
@@ -246,7 +232,7 @@ export function ChatWidget() {
                   />
                   <input
                     type="text"
-                    placeholder="Your name"
+                    placeholder={t('form.namePlaceholder')}
                     value={form.name}
                     onChange={(e) =>
                       setForm((p) => ({...p, name: e.target.value}))
@@ -257,7 +243,7 @@ export function ChatWidget() {
                   <textarea
                     required
                     rows={3}
-                    placeholder="Message *"
+                    placeholder={t('form.messagePlaceholder')}
                     value={form.message}
                     onChange={(e) =>
                       setForm((p) => ({...p, message: e.target.value}))
@@ -279,29 +265,33 @@ export function ChatWidget() {
                       className="mt-0.5 h-3.5 w-3.5 shrink-0 rounded border-neutral-300 accent-green-600 dark:border-neutral-600"
                     />
                     <span className="text-[11px] leading-relaxed text-neutral-500 dark:text-neutral-400">
-                      I agree to the{' '}
-                      <Link
-                        href="/en/terms"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="underline underline-offset-2 hover:text-green-600">
-                        Terms
-                      </Link>{' '}
-                      and{' '}
-                      <Link
-                        href="/en/privacy"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="underline underline-offset-2 hover:text-green-600">
-                        Privacy Policy
-                      </Link>
+                      {t.rich('form.consent', {
+                        terms: (chunks) => (
+                          <Link
+                            href={`/${locale}/terms`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="underline underline-offset-2 hover:text-green-600">
+                            {chunks}
+                          </Link>
+                        ),
+                        privacy: (chunks) => (
+                          <Link
+                            href={`/${locale}/privacy`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="underline underline-offset-2 hover:text-green-600">
+                            {chunks}
+                          </Link>
+                        ),
+                      })}
                     </span>
                   </label>
                   <button
                     type="submit"
                     disabled={loading || !acceptedTerms}
                     className="w-full rounded-md bg-neutral-900 dark:bg-white dark:text-neutral-900 py-2 text-sm font-medium text-white hover:bg-neutral-800 dark:hover:bg-neutral-100 disabled:opacity-60">
-                    {loading ? 'Sending…' : 'Send message'}
+                    {loading ? t('form.sending') : t('form.send')}
                   </button>
                 </form>
               )}
@@ -312,28 +302,29 @@ export function ChatWidget() {
                   initial={{opacity: 0, scale: 0.95}}
                   animate={{opacity: 1, scale: 1}}
                   className="rounded-xl border border-green-200 dark:border-green-800 bg-green-50 dark:bg-green-900/30 p-3 text-sm text-green-800 dark:text-green-300">
-                  Thanks! Your message is on its way. We&apos;ll reply to{' '}
-                  <strong>{form.email || 'your email'}</strong> shortly.
+                  {t.rich('form.success', {
+                    email: () => (
+                      <strong>{form.email || t('form.yourEmail')}</strong>
+                    ),
+                  })}
                 </motion.div>
               )}
             </div>
 
-            {/* Footer: input OR whatsapp shortcut */}
+            {/* Footer */}
             <div className="border-t border-neutral-200 dark:border-neutral-800 px-3 py-3 bg-white dark:bg-neutral-900">
               {stage === 'chat' && (
-                <form
-                  onSubmit={handleSend}
-                  className="flex items-center gap-2">
+                <form onSubmit={handleSend} className="flex items-center gap-2">
                   <input
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
-                    placeholder="Type a message…"
+                    placeholder={t('input.placeholder')}
                     className="flex-1 rounded-full border border-neutral-300 dark:border-neutral-600 bg-transparent px-3 py-2 text-sm outline-none focus:border-green-500"
                   />
                   <button
                     type="submit"
                     className="rounded-full bg-green-500 hover:bg-green-600 text-white p-2 transition-colors"
-                    aria-label="Send">
+                    aria-label={t('aria.send')}>
                     <svg
                       viewBox="0 0 24 24"
                       className="h-4 w-4"
@@ -350,15 +341,14 @@ export function ChatWidget() {
                 </form>
               )}
 
-              {/* WhatsApp shortcut — always visible */}
               {WHATSAPP_ENABLED && (
                 <Link
-                  href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`}
+                  href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-2 flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] hover:bg-[#1fb955] text-white py-2 text-sm font-medium transition-colors">
                   <WhatsAppIcon className="h-4 w-4" />
-                  Chat on WhatsApp
+                  {t('whatsapp.button')}
                 </Link>
               )}
             </div>
@@ -366,12 +356,12 @@ export function ChatWidget() {
         )}
       </AnimatePresence>
 
-      {/* ------------------------------ FAB ------------------------------ */}
+      {/* FAB */}
       <motion.button
         onClick={() => setOpen((v) => !v)}
         whileHover={{scale: 1.05}}
         whileTap={{scale: 0.92}}
-        aria-label={open ? 'Close chat' : 'Open chat'}
+        aria-label={open ? t('aria.close') : t('aria.open')}
         aria-expanded={open}
         className={clsx(
           'fixed z-61 bottom-16 right-4 sm:right-6',
@@ -379,9 +369,7 @@ export function ChatWidget() {
           'bg-linear-to-br from-green-500 to-green-600 hover:from-green-400 hover:to-green-500',
           'text-white flex items-center justify-center transition-colors'
         )}>
-        <AnimatePresence
-          mode="wait"
-          initial={false}>
+        <AnimatePresence mode="wait" initial={false}>
           {open ? (
             <motion.svg
               key="close"

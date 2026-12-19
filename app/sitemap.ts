@@ -1,8 +1,8 @@
 import type {MetadataRoute} from 'next';
-import {locales} from './i18n/config';
+import {locales} from '../i18n/config';
 import {loadAllReports} from '@/lib/reports-list';
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://khalai.studio';
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://khalai.co.ke';
 
 type Route = {
   path: string;

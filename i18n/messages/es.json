@@ -1,7 +1,714 @@
 {
   "Meta": {
-    "title": "Khalai",
-    "description": "Creado por sautis app"
+  "title": "Khalai | Estudio de Diseño y Desarrollo Web en Nairobi, Kenia",
+  "description": "Khalai es un estudio de diseño y desarrollo en Nairobi que crea sitios web modernos y rápidos, así como marcas para empresas keniatas. Obtén una cotización gratuita hoy."
+},
+"Chat": {
+  "header": {
+    "title": "Soporte de Khalai",
+    "subtitle": "Suele responder en minutos"
+  },
+  "messages": {
+    "greeting": "Hola 👋 Soy el asistente de Khalai.",
+    "intro": "¿Quieres empezar un proyecto o recibir soporte?",
+    "afterUserMessage": "¡Gracias! Se lo paso al equipo. Si quieres una respuesta, deja tu correo abajo — o contáctanos al instante por WhatsApp.",
+    "afterQuickReply": "Entendido. Deja tu correo y mensaje abajo y te respondemos en 24 h."
+  },
+  "quickReplies": {
+    "startProject": "Quiero empezar un proyecto",
+    "support": "Necesito soporte",
+    "pricing": "Pregunta sobre precios",
+    "somethingElse": "Algo más"
+  },
+  "form": {
+    "emailPlaceholder": "Tu correo electrónico *",
+    "namePlaceholder": "Tu nombre",
+    "messagePlaceholder": "Mensaje *",
+    "defaultSubject": "Consulta desde el chat",
+    "consent": "Acepto los <terms>Términos</terms> y la <privacy>Política de privacidad</privacy>",
+    "send": "Enviar mensaje",
+    "sending": "Enviando…",
+    "yourEmail": "tu correo",
+    "success": "¡Gracias! Tu mensaje está en camino. Te responderemos a <email/> en breve.",
+    "errors": {
+      "generic": "Algo salió mal"
+    }
+  },
+  "input": {
+    "placeholder": "Escribe un mensaje…"
+  },
+  "whatsapp": {
+    "button": "Chatear por WhatsApp",
+    "message": "¡Hola! Me gustaría hablar sobre un proyecto."
+  },
+  "aria": {
+    "open": "Abrir chat",
+    "close": "Cerrar chat",
+    "send": "Enviar",
+    "dialogLabel": "Chatea con nosotros"
+  }
+},
+"Start": {
+  "meta": {
+    "title": "Empezar un proyecto"
+  },
+  "Chat": {
+  "header": {
+    "title": "Soporte de Khalai",
+    "subtitle": "Suele responder en minutos"
+  },
+  "messages": {
+    "greeting": "Hola 👋 Soy el asistente de Khalai.",
+    "intro": "¿Quieres empezar un proyecto o recibir soporte?",
+    "afterUserMessage": "¡Gracias! Se lo paso al equipo. Si quieres una respuesta, deja tu correo abajo — o contáctanos al instante por WhatsApp.",
+    "afterQuickReply": "Entendido. Deja tu correo y mensaje abajo y te respondemos en 24 h."
+  },
+  "quickReplies": {
+    "startProject": "Quiero empezar un proyecto",
+    "support": "Necesito soporte",
+    "pricing": "Pregunta sobre precios",
+    "somethingElse": "Algo más"
+  },
+  "form": {
+    "emailPlaceholder": "Tu correo electrónico *",
+    "namePlaceholder": "Tu nombre",
+    "messagePlaceholder": "Mensaje *",
+    "defaultSubject": "Consulta desde el chat",
+    "consent": "Acepto los <terms>Términos</terms> y la <privacy>Política de privacidad</privacy>",
+    "send": "Enviar mensaje",
+    "sending": "Enviando…",
+    "yourEmail": "tu correo",
+    "success": "¡Gracias! Tu mensaje está en camino. Te responderemos a <email/> en breve.",
+    "errors": {
+      "generic": "Algo salió mal"
+    }
+  },
+  "input": {
+    "placeholder": "Escribe un mensaje…"
+  },
+  "whatsapp": {
+    "button": "Chatear por WhatsApp",
+    "message": "¡Hola! Me gustaría hablar sobre un proyecto."
+  },
+  "aria": {
+    "open": "Abrir chat",
+    "close": "Cerrar chat",
+    "send": "Enviar",
+    "dialogLabel": "Chatea con nosotros"
+  }
+},
+  "header": {
+    "title": "Empezar un proyecto",
+    "subtitle": "Seis preguntas rápidas. Unos dos minutos."
+  },
+  "nav": {
+    "back": "Atrás",
+    "continue": "Continuar",
+    "submit": "Enviar proyecto",
+    "sending": "Enviando…",
+    "progress": "{current} / {total}"
+  },
+  "review": {
+    "title": "Revisión",
+    "question": "¿Listo para enviar?",
+    "hint": "Comprueba los detalles abajo.",
+    "contact": "Contacto",
+    "empty": "—"
+  },
+  "audienceValues": {
+    "beginner": "Nuevo en tecnología",
+    "some": "Algunos básicos",
+    "confident": "Con soltura técnica"
+  },
+  "errors": {
+    "submissionFailed": "Error al enviar",
+    "required": "Este campo es obligatorio.",
+    "invalidEmail": "Introduce un correo electrónico válido.",
+    "invalidUrl": "Introduce una URL válida o déjala en blanco.",
+    "invalidPhone": "Introduce un número de teléfono válido."
+  },
+  "url": {
+    "placeholder": "example.co.ke",
+    "hint": "Déjalo en blanco si aún no tienes uno."
+  },
+  "steps": {
+    "audience": {
+      "title": "Sobre ti",
+      "question": {
+        "beginner": "¿Qué tan cómodo te sientes con la tecnología?",
+        "some": "¿Qué tan cómodo te sientes con la tecnología?",
+        "confident": "¿Qué tan cómodo te sientes con la tecnología?"
+      },
+      "hint": {
+        "beginner": "No hay respuesta incorrecta — solo nos ayuda a explicar las cosas de la forma adecuada.",
+        "some": "No hay respuesta incorrecta — solo nos ayuda a explicar las cosas de la forma adecuada.",
+        "confident": "No hay respuesta incorrecta — solo nos ayuda a explicar las cosas de la forma adecuada."
+      },
+      "options": {
+        "beginner": {
+          "label": "Soy nuevo en esto",
+          "hint": "Lenguaje sencillo, sin jerga, guía paso a paso"
+        },
+        "some": {
+          "label": "Sé algunos conceptos básicos",
+          "hint": "Uso apps y webs a diario pero no soy técnico"
+        },
+        "confident": {
+          "label": "Tengo soltura técnica",
+          "hint": "Cómodo con términos y detalles técnicos"
+        }
+      }
+    },
+    "projectType": {
+      "title": "Proyecto",
+      "question": {
+        "beginner": "¿Qué quieres construir?",
+        "some": "¿Qué tipo de proyecto es?",
+        "confident": "¿Qué tipo de solución estás construyendo?"
+      },
+      "hint": {
+        "beginner": "Elige lo que más se parezca. Puedes describirlo con tus palabras en el siguiente paso.",
+        "some": "Elige lo más parecido. Añade más detalle en el siguiente paso.",
+        "confident": "Elige la categoría principal. Puedes matizar más adelante."
+      },
+      "groups": {
+        "business": "Negocios y comercio",
+        "money": "Dinero y pagos",
+        "education": "Educación",
+        "farming": "Agricultura y medio ambiente",
+        "community": "Comunidad y servicios",
+        "other": "Algo más"
+      },
+      "options": {
+        "local-shop": {
+          "label": "Tienda online para mi negocio",
+          "hint": "Vende productos online, recibe pedidos, pago por M-Pesa"
+        },
+        "booking": {
+          "label": "Reservas y citas",
+          "hint": "Deja que los clientes reserven tiempo contigo"
+        },
+        "invoicing": {
+          "label": "Facturas y recibos",
+          "hint": "Envía facturas y controla quién ha pagado"
+        },
+        "loyalty": {
+          "label": "Programa de fidelización",
+          "hint": "Premia a los clientes recurrentes"
+        },
+        "fintech": {
+          "label": "Solución fintech",
+          "hint": "Pagos, monederos, préstamos, grupos de ahorro (chama)"
+        },
+        "mpesa": {
+          "label": "M-Pesa o dinero móvil",
+          "hint": "Recibe o envía dinero por teléfono"
+        },
+        "sacco": {
+          "label": "Gestión de SACCO o chama",
+          "hint": "Controla las aportaciones de socios y los préstamos"
+        },
+        "payroll": {
+          "label": "Nóminas y pagos a empleados",
+          "hint": "Paga a tiempo y calcula las deducciones"
+        },
+        "school-portal": {
+          "label": "Portal escolar",
+          "hint": "Para alumnos, padres y profesores"
+        },
+        "lms": {
+          "label": "Plataforma de aprendizaje online",
+          "hint": "Cursos, vídeos, cuestionarios, certificados"
+        },
+        "school-fees": {
+          "label": "Seguimiento de tasas escolares",
+          "hint": "Registra pagos por alumno, envía recordatorios"
+        },
+        "exam-bank": {
+          "label": "Banco de exámenes",
+          "hint": "Almacena y reutiliza exámenes anteriores"
+        },
+        "agritech": {
+          "label": "Solución agritech",
+          "hint": "Ayuda a los agricultores a seguir cultivos, clima o precios"
+        },
+        "farm-market": {
+          "label": "Plataforma del campo al mercado",
+          "hint": "Conecta agricultores directamente con compradores"
+        },
+        "livestock": {
+          "label": "Gestión de ganado",
+          "hint": "Controla animales, cría y registros sanitarios"
+        },
+        "solar": {
+          "label": "Solución solar",
+          "hint": "Ventas, seguimiento de instalaciones, monitorización"
+        },
+        "water": {
+          "label": "Agua y riego",
+          "hint": "Monitoriza depósitos y turnos de riego"
+        },
+        "health": {
+          "label": "Sistema para clínica o farmacia",
+          "hint": "Historial de pacientes, recetas, stock"
+        },
+        "transport": {
+          "label": "Transporte y logística",
+          "hint": "Controla vehículos, entregas, conductores"
+        },
+        "property": {
+          "label": "Inmuebles y alquileres",
+          "hint": "Publica casas, cobra alquiler, controla inquilinos"
+        },
+        "events": {
+          "label": "Eventos y entradas",
+          "hint": "Vende entradas, registra invitados"
+        },
+        "ngo": {
+          "label": "Proyecto de ONG o comunitario",
+          "hint": "Sigue beneficiarios, donaciones e informes"
+        },
+        "other": {
+          "label": "Otro — lo describiré",
+          "hint": "Te pediremos una breve descripción"
+        }
+      }
+    },
+    "projectTypeOther": {
+      "title": "Descríbelo",
+      "question": {
+        "beginner": "Dinos con tus palabras qué quieres",
+        "some": "Describe tu proyecto",
+        "confident": "Describe la solución en una o dos frases"
+      },
+      "hint": {
+        "beginner": "Ejemplo: \"Quiero una web donde mis clientes puedan pedir y pagar con M-Pesa.\"",
+        "some": "Una descripción breve basta.",
+        "confident": "Incluye la propuesta de valor si puedes."
+      },
+      "placeholder": "Descríbelo con tus palabras…"
+    },
+    "goal": {
+      "title": "Objetivo",
+      "question": {
+        "beginner": "¿Qué quieres que haga por ti?",
+        "some": "¿Cuál es el objetivo principal?",
+        "confident": "¿Objetivo principal?"
+      },
+      "hint": {
+        "beginner": "Piensa en el problema que quieres resolver, no en las funciones.",
+        "some": "¿Qué resultado importa más?",
+        "confident": "Métrica o resultado principal."
+      },
+      "options": {
+        "new-product": {
+          "label": "Empezar algo nuevo",
+          "hint": "Lanzar un producto o servicio"
+        },
+        "grow": {
+          "label": "Hacer crecer mi negocio",
+          "hint": "Más clientes, más ventas"
+        },
+        "save-time": {
+          "label": "Ahorrar tiempo en trabajo manual",
+          "hint": "Sustituir papel, hojas de cálculo, WhatsApp"
+        },
+        "reach": {
+          "label": "Llegar a más gente",
+          "hint": "Ir más allá de mi ubicación actual"
+        },
+        "organize": {
+          "label": "Organizar mis registros",
+          "hint": "Dejar de perder datos en cuadernos"
+        },
+        "other-goal": {
+          "label": "Algo más",
+          "hint": ""
+        }
+      }
+    },
+    "scope": {
+      "title": "Alcance",
+      "question": {
+        "beginner": "¿En qué partes necesitas ayuda?",
+        "some": "¿Qué partes necesitas?",
+        "confident": "¿Capacidades necesarias?"
+      },
+      "hint": {
+        "beginner": "Elige todas las que creas necesitar — te ayudaremos a decidir.",
+        "some": "Elige todas las que apliquen.",
+        "confident": "Selecciona todo lo que aplique."
+      },
+      "options": {
+        "design": {
+          "label": "Diseño",
+          "hint": "Cómo se ve y se siente"
+        },
+        "frontend": {
+          "label": "App de cara al cliente",
+          "hint": "Lo que tus usuarios ven y usan"
+        },
+        "backend": {
+          "label": "Sistema backend",
+          "hint": "Datos, cuentas, lógica de negocio"
+        },
+        "mobile": {
+          "label": "App móvil",
+          "hint": "Android y/o iOS"
+        },
+        "payments": {
+          "label": "Pagos",
+          "hint": "M-Pesa, tarjeta, banco"
+        },
+        "data": {
+          "label": "Informes y analítica",
+          "hint": "Paneles e insights"
+        },
+        "hosting": {
+          "label": "Alojamiento y despliegue",
+          "hint": "Servidores, dominios, SSL"
+        },
+        "support": {
+          "label": "Formación y soporte",
+          "hint": "Enseña a tu equipo a usarlo"
+        }
+      }
+    },
+    "platform": {
+      "title": "Plataforma",
+      "question": {
+        "beginner": "¿Dónde lo usará la gente?",
+        "some": "¿Dónde debería funcionar?",
+        "confident": "¿Plataformas objetivo?"
+      },
+      "hint": {
+        "beginner": "La mayoría de proyectos empiezan con una web — es lo más barato y rápido de lanzar.",
+        "some": "Elige todas las que apliquen.",
+        "confident": "Selecciona todas las plataformas objetivo."
+      },
+      "options": {
+        "web": {
+          "label": "Sitio web",
+          "hint": "Funciona en cualquier navegador"
+        },
+        "android": {
+          "label": "App Android",
+          "hint": "Play Store"
+        },
+        "ios": {
+          "label": "App iPhone",
+          "hint": "App Store"
+        },
+        "ussd": {
+          "label": "USSD / SMS",
+          "hint": "Funciona en cualquier teléfono"
+        },
+        "whatsapp": {
+          "label": "Bot de WhatsApp",
+          "hint": "Charla con los clientes"
+        },
+        "offline": {
+          "label": "Funciona sin internet",
+          "hint": "Zonas rurales, pocos datos"
+        }
+      }
+    },
+    "budget": {
+      "title": "Presupuesto",
+      "question": {
+        "beginner": "¿Cuánto piensas gastar?",
+        "some": "¿Cuál es tu rango de presupuesto?",
+        "confident": "¿Franja de presupuesto?"
+      },
+      "hint": {
+        "beginner": "Está bien decir que no estás seguro — te ayudaremos a calcularlo.",
+        "some": "Una estimación aproximada basta.",
+        "confident": "Presupuesto total del encargo."
+      },
+      "options": {
+        "lt-50k": { "label": "Menos de 50.000 KES", "hint": "" },
+        "50-200k": { "label": "50.000 – 200.000 KES", "hint": "" },
+        "200-500k": { "label": "200.000 – 500.000 KES", "hint": "" },
+        "gt-500k": { "label": "Más de 500.000 KES", "hint": "" },
+        "unsure": { "label": "Aún no estoy seguro", "hint": "" }
+      }
+    },
+    "timeline": {
+      "title": "Plazo",
+      "question": {
+        "beginner": "¿Para cuándo lo necesitas listo?",
+        "some": "¿Para cuándo lo necesitas?",
+        "confident": "¿Ventana de entrega objetivo?"
+      },
+      "hint": {
+        "beginner": "",
+        "some": "",
+        "confident": ""
+      },
+      "options": {
+        "asap": { "label": "Lo antes posible", "hint": "" },
+        "1-3mo": { "label": "En 1–3 meses", "hint": "" },
+        "3-6mo": { "label": "En 3–6 meses", "hint": "" },
+        "flex": { "label": "Flexible", "hint": "" }
+      }
+    },
+    "website": {
+      "title": "Sitio actual",
+      "question": {
+        "beginner": "¿Ya tienes una web?",
+        "some": "¿Tienes un sitio web existente?",
+        "confident": "¿URL del sitio actual?"
+      },
+      "hint": {
+        "beginner": "Si no estás seguro, déjalo en blanco — te ayudaremos a comprobarlo.",
+        "some": "Opcional. Incluye el enlace completo (https://…).",
+        "confident": "Opcional. URL completa con protocolo."
+      }
+    },
+    "contact": {
+      "title": "Contacto",
+      "question": {
+        "beginner": "¿Cómo podemos contactarte?",
+        "some": "¿Dónde podemos encontrarte?",
+        "confident": "¿Datos de contacto?"
+      },
+      "hint": {
+        "beginner": "",
+        "some": "",
+        "confident": ""
+      },
+      "fields": {
+        "name": "Nombre",
+        "email": "Correo electrónico",
+        "phone": "Teléfono (opcional)"
+      }
+    }
+  }
+},
+"Outsource": {
+  "hero": {
+    "headline": ["Danos", "el", "trabajo,", "aunque", "esté", "a", "medias."],
+    "body": "Colabora con nosotros como equipo, agencia u organización: integrados en tu sprint, en un proyecto de alcance fijo o para rescatar un producto que se atascó. Paga por M-Pesa o con tarjeta, sea cual sea el estado del producto.",
+    "ctaSubmit": "Enviar un proyecto",
+    "ctaPay": "Pagar una factura"
+  },
+  "audience": "Trabajamos con agencias, startups, ONG, organismos públicos, equipos de ingeniería internos y estudios independientes, en Kenia y en el extranjero.",
+  "models": {
+    "title": "Cuatro formas de trabajar con nosotros",
+    "intro": "Elige la forma que encaje con tu equipo. Podemos cambiarla a medida que cambia el trabajo.",
+    "items": [
+      {
+        "title": "Equipo integrado",
+        "summary": "Nuestra gente trabaja dentro de tu equipo, en tu tablero, en tus standups.",
+        "body": "Diseñadores e ingenieros se suman a tu ciclo de sprint durante un periodo fijo. Tú marcas las prioridades y nosotros las cumplimos. Va bien para agencias con falta de capacidad y equipos de producto con un hueco de contratación."
+      },
+      {
+        "title": "Entrega de proyecto",
+        "summary": "El brief es tuyo. La construcción es nuestra.",
+        "body": "Acordamos alcance, hitos y precio. Entregamos cada hito para revisión y solo pagas lo entregado. Funciona para organizaciones, ONG y startups sin equipo interno."
+      },
+      {
+        "title": "Rescate y reparación",
+        "summary": "Un producto que se atascó, se rompió o nunca se lanzó.",
+        "body": "Auditamos lo que existe, te decimos con claridad qué es recuperable y lo arreglamos por etapas. Una construcción fallida o parcial es aquí un punto de partida, no un descarte."
+      },
+      {
+        "title": "Retainer",
+        "summary": "Un número fijo de horas al mes, reservadas para ti.",
+        "body": "Para mantenimiento, funciones pequeñas y arreglos rápidos. Las horas no usadas se reportan con transparencia, y el acuerdo puede pausarse o terminarse con aviso."
+      }
+    ]
+  },
+  "steps": {
+    "title": "Cómo se desarrolla un encargo",
+    "intro": "Cuatro pasos, cada uno acordado por escrito antes de que empiece el siguiente.",
+    "items": [
+      {
+        "title": "Envía tu proyecto",
+        "body": "Rellena el formulario y recibe tu número de factura al instante. Los productos fallidos o a medias son bienvenidos."
+      },
+      {
+        "title": "Definimos el alcance por escrito",
+        "body": "Te enviamos por correo un alcance, hitos y un precio en KES o USD, citando tu número de factura, antes de empezar cualquier trabajo."
+      },
+      {
+        "title": "Firma y empieza",
+        "body": "Los acuerdos se firman electrónicamente. Empezamos por el primer hito."
+      },
+      {
+        "title": "Revisa y paga por hito",
+        "body": "Cada entrega la revisas tú. Las facturas siguen al trabajo entregado y se pagan abajo."
+      }
+    ]
+  },
+  "terms": {
+    "title": "Términos, en lenguaje claro",
+    "intro": "Pensados para la ley keniana y para socios en otros lugares. Tu acuerdo firmado es la última palabra.",
+    "items": [
+      {
+        "title": "El pago va ligado al trabajo, no al lanzamiento",
+        "body": "Pagas por los hitos que hemos entregado. Da igual si el producto está en producción, en pruebas o ha fallado parcial o totalmente por causas ajenas a lo que entregamos. Nunca se te factura un hito no entregado, y los defectos en lo entregado se corrigen dentro del plazo de garantía indicado en tu acuerdo."
+      },
+      {
+        "title": "Acuerdos por escrito",
+        "body": "Todo encargo empieza con un contrato de servicios y un documento de alcance, más un acuerdo de confidencialidad si hace falta. Se firman electrónicamente e indican las partes, los honorarios, los hitos y cómo se resuelven las disputas."
+      },
+      {
+        "title": "Propiedad del trabajo",
+        "body": "La propiedad intelectual del trabajo entregado pasa a ti cuando se pagan los honorarios de ese alcance. Nuestras herramientas previas y los componentes de código abierto conservan sus propias licencias, que te listamos."
+      },
+      {
+        "title": "Protección de datos",
+        "body": "Tratamos los datos personales conforme a la Ley de Protección de Datos de Kenia de 2019 y firmamos contigo condiciones de tratamiento de datos. Para socios en la UE o el Reino Unido también cumplimos el RGPD."
+      },
+      {
+        "title": "Trabajar a través de fronteras",
+        "body": "Por defecto rige la ley keniana. Los socios internacionales pueden acordar otra ley aplicable o arbitraje. Los honorarios se cotizan en KES o USD, con los impuestos aplicables en cada factura. Evaluamos a los socios por riesgo de sanciones y blanqueo de capitales."
+      }
+    ]
+  },
+  "submitSection": {
+    "title": "Envía tu proyecto",
+    "intro": "Cuéntanos qué tienes. Recibes un número de factura al instante y respondemos con un presupuesto con alcance que lo cita."
+  },
+  "paySection": {
+    "title": "Pagar una factura",
+    "intro": "Usa el número de factura de tu envío. Elige M-Pesa o tarjeta y termina en la página segura de Pesapal."
+  },
+  "closing": {
+    "title": "¿Necesitas algo construido desde cero?",
+    "cards": [
+      {
+        "href": "start",
+        "title": "Empezar un proyecto nuevo",
+        "body": "Responde unas preguntas y recibe un plan con alcance."
+      },
+      {
+        "href": "contact",
+        "title": "Hablar con nosotros primero",
+        "body": "¿No sabes qué necesitas? Envíanos un mensaje."
+      }
+    ]
+  },
+  "pay": {
+    "title": "Pagar una factura",
+    "intro": "Pago seguro con Pesapal. Nunca vemos ni guardamos los datos de tu tarjeta.",
+    "methodLabel": "Método de pago",
+    "mpesa": "M-Pesa",
+    "card": "Tarjeta",
+    "fields": {
+      "name": "Nombre completo",
+      "email": "Correo electrónico",
+      "reference": "Número de factura",
+      "referencePlaceholder": "KS-2026-XXXXXX",
+      "phone": "Teléfono de M-Pesa",
+      "phonePlaceholder": "07XX XXX XXX",
+      "amount": "Importe",
+      "currency": "Moneda"
+    },
+    "submit": "Pagar con {method}",
+    "submitting": "Abriendo Pesapal…",
+    "errors": {
+      "amount": "Introduce el importe de tu factura.",
+      "payment": "No pudimos abrir la página de pago. Inténtalo de nuevo.",
+      "generic": "Algo salió mal. Inténtalo de nuevo."
+    }
+  },
+  "submit": {
+    "fields": {
+      "name": "Nombre completo",
+      "email": "Correo electrónico",
+      "organisation": "Organización (opcional)",
+      "phone": "Teléfono (opcional)",
+      "title": "Título del proyecto",
+      "state": "¿En qué punto está el proyecto hoy?",
+      "engagement": "¿Cómo te gustaría trabajar con nosotros?",
+      "description": "¿Qué hay que hacer?",
+      "descriptionPlaceholder": "Qué es el producto, qué funciona, qué no, y qué esperas de nosotros.",
+      "link": "Repositorio o web (opcional)",
+      "budget": "Presupuesto (opcional)",
+      "currency": "Moneda",
+      "deadline": "Fecha objetivo (opcional)",
+      "chooseOne": "Elige una"
+    },
+    "states": [
+      "Aún no ha empezado",
+      "En desarrollo",
+      "En producción",
+      "Fallido en parte",
+      "Fallido del todo o abandonado"
+    ],
+    "engagements": [
+      "Equipo integrado",
+      "Entrega de proyecto",
+      "Rescate y reparación",
+      "Retainer",
+      "Aún no lo sé"
+    ],
+    "consent": "Acepto los términos anteriores y que Khalai Studio procese esta información para definir el alcance de mi proyecto, conforme a la Ley de Protección de Datos de Kenia de 2019.",
+    "errors": {
+      "consent": "Acepta los términos para continuar.",
+      "submit": "No pudimos enviar tu proyecto. Inténtalo de nuevo.",
+      "generic": "Algo salió mal. Inténtalo de nuevo."
+    },
+    "submit": "Enviar proyecto y recibir mi número de factura",
+    "submitting": "Enviando…",
+    "done": {
+      "received": "Proyecto recibido. Tu número de factura es",
+      "keep": "Guarda este número. Te enviaremos un presupuesto con alcance a la dirección que diste, citándolo. Cuando tengas el importe, paga con este número abajo.",
+      "continueToPayment": "Continuar al pago",
+      "copy": "Copiar número",
+      "copied": "Copiado",
+      "reset": "Enviar otro proyecto"
+    }
+  }
+},
+
+  "Story": {
+    "a11y": { "logo": "Khalai Studio" },
+    "reveal": {
+      "index": "01",
+      "title": "Primero, las líneas.",
+      "body": "Antes de estilizar nada, trazo las guías. Dónde va el contenido, dónde va el espacio en blanco. El esqueleto se decide en papel.",
+      "meta": "Estructura · Espacio en blanco · Intención",
+      "subtitle": "Diseño y código, de una sola persona, en Nairobi."
+    },
+    "rotate": {
+      "index": "02",
+      "title": "Una retícula que lo sostiene.",
+      "body": "Columnas, márgenes, un ancho de contenedor. La retícula es la razón de que el sitio se sienta sereno en cualquier tamaño de pantalla.",
+      "meta": "Ritmo de 8pt · Contenedor fluido"
+    },
+    "draw": {
+      "index": "03",
+      "title": "Tipografía elegida para la tarea.",
+      "body": "Una familia, quizá dos. Tamaños y saltos de línea ajustados línea a línea. La tipografía es el tono de voz.",
+      "meta": "Inter · Ritmo ajustado"
+    },
+    "type": {
+      "index": "04",
+      "title": "Un color que se gana su lugar.",
+      "body": "Papel, tinta, un acento. En el caso de Khalai, una terracota prestada de los atardeceres kenianos. Aparece pocas veces y significa algo cada vez.",
+      "meta": "Papel · Tinta · Terracota #C8531C",
+      "sentence": "Construimos a mano, para el largo plazo.",
+      "swatch": "Tinta · Papel · Terracota"
+    },
+    "driftA": {
+      "index": "05",
+      "title": "Código escrito a mano.",
+      "body": "Lo que dibujo, lo construyo. Sin constructores de páginas ni pilas de plugins. Código legible que compila dentro de cinco años y no necesita actualizarse.",
+      "meta": "Next.js · TypeScript · CSS",
+      "filename": "editorial.tsx"
+    },
+    "driftB": {
+      "index": "06",
+      "title": "El sitio es la obra.",
+      "body": "Cada proyecto es su propio artefacto: una declaración pequeña y honesta sobre lo que puede ser un sitio web cuando se hace a mano.",
+      "meta": "Khalai Studio · Nairobi",
+      "wordmarkSuffix": " Studio",
+      "location": "Nairobi · Kenia",
+      "madeByHand": "Hecho a mano"
+    }
   },
   "Profile": {
     "metaTitle": "Tu perfil — Khalai",

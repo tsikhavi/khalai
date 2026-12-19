@@ -1,6 +1,37 @@
 'use client';
 
-import {RevealSection, RevealChild} from '../studio//RevealSection';
+import {motion, useTransform, type MotionValue} from 'motion/react';
+import {ScrollBookSection} from './ScrollBookSection';
+import { StatsIllustration } from './illustrations/StatsIllustration';
+import { SectionIllustration } from './SectionIllustration';
+
+function StatItem({
+  index,
+  value,
+  label,
+  progress,
+}: {
+  index: number;
+  value: string;
+  label: string;
+  progress: MotionValue<number>;
+}) {
+  const start = 0.2 + index * 0.1;
+  const end = start + 0.15;
+  const opacity = useTransform(progress, [start, end], [0, 1]);
+  const y = useTransform(progress, [start, end], [30, 0]);
+
+  return (
+    <motion.div style={{opacity, y}} className="text-center">
+      <div className="text-4xl font-extrabold tracking-tight text-accent md:text-5xl">
+        {value}
+      </div>
+      <div className="mt-1 text-xs tracking-widest text-neutral-500 uppercase dark:text-neutral-400">
+        {label}
+      </div>
+    </motion.div>
+  );
+}
 
 export function AboutStats({
   stats,
@@ -8,32 +39,37 @@ export function AboutStats({
   stats: {key: string; value: string; label: string}[];
 }) {
   return (
-    <RevealSection
-      as="section"
-      direction="up"
-      amount={0.3}
-      className="py-20">
-      <div className="mx-auto max-w-5xl px-6">
-        <RevealChild
-          as="p"
-          className="mb-10 text-sm tracking-widest text-neutral-500 uppercase">
-          By the numbers
-        </RevealChild>
-        <div className="grid grid-cols-2 gap-6 sm:grid-cols-4">
-          {stats.map(({key, value, label}) => (
-            <RevealChild key={key}>
-              <div className="text-center">
-                <div className="text-3xl font-extrabold tracking-tight text-accent">
-                  {value}
-                </div>
-                <div className="mt-1 text-xs tracking-widest text-neutral-500 uppercase dark:text-neutral-400">
-                  {label}
-                </div>
-              </div>
-            </RevealChild>
-          ))}
-        </div>
-      </div>
-    </RevealSection>
+    <ScrollBookSection length={1.5}>
+      {(progress) => {
+        const headingOpacity = useTransform(progress, [0.05, 0.2], [0, 1]);
+
+        return (
+          <>
+          <SectionIllustration progress={progress} position="background">
+  <div className="flex h-full items-center justify-center text-neutral-200/60 dark:text-neutral-800/60">
+    <StatsIllustration />
+  </div>
+</SectionIllustration>
+          <div className="mx-auto flex h-full max-w-5xl flex-col justify-center px-6">
+            <motion.p
+              style={{opacity: headingOpacity}}
+              className="mb-10 text-sm tracking-widest text-neutral-500 uppercase">
+              By the numbers
+            </motion.p>
+            <div className="grid grid-cols-2 gap-6 sm:grid-cols-4">
+              {stats.map(({key, value, label}, i) => (
+                <StatItem
+                  key={key}
+                  index={i}
+                  value={value}
+                  label={label}
+                  progress={progress}
+                />
+              ))}
+            </div>
+          </div></>
+        );
+      }}
+    </ScrollBookSection>
   );
 }

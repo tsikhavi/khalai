@@ -1,15 +1,12 @@
 'use client';
 
-import {useState, type FormEvent, type ReactNode} from 'react';
+import {useState, type FormEvent} from 'react';
 import Link from 'next/link';
-import {useLocale} from 'next-intl';
+import {useLocale, useTranslations} from 'next-intl';
 import {AnimatePresence, MotionConfig, motion} from 'motion/react';
 import SubmitProject from './submit/submit-project';
+import {Row, Section} from './outsource-ui';
 
-/**
- * Your backend must expose this route. It should create a Pesapal order
- * (SubmitOrderRequest) and respond with { redirect_url: string }.
- */
 const PAY_ENDPOINT = '/api/outsource/pay';
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -18,173 +15,7 @@ const rule = 'border-foreground/15';
 const wrap = 'mx-auto w-full max-w-6xl px-5 sm:px-8';
 const focus =
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
-// Dark text stays legible on primary in both themes (#059f00 light, #15ff00 dark).
 const onPrimary = 'text-neutral-950';
-
-const headline = [
-  'Hand',
-  'us',
-  'the',
-  'work,',
-  'even',
-  'the',
-  'half-built',
-  'kind.',
-];
-
-const models = [
-  {
-    title: 'Embedded team',
-    summary:
-      'Our people work inside your team, on your board, in your standups.',
-    body: 'Designers and engineers join your sprint cycle for a fixed period. You set priorities, we deliver against them. Good for agencies short on capacity and product teams with a hiring gap.',
-  },
-  {
-    title: 'Project handover',
-    summary: 'You own the brief. We own the build.',
-    body: 'Agree a scope, milestones and a price. We deliver each milestone for review, and you only pay for what has been delivered. Works for organisations, NGOs and startups without an in-house team.',
-  },
-  {
-    title: 'Rescue and repair',
-    summary: 'A product that stalled, broke, or never launched.',
-    body: 'We audit what exists, tell you plainly what is salvageable, and fix it in stages. A failed or partial build is a starting point here, not a disqualifier.',
-  },
-  {
-    title: 'Retainer',
-    summary: 'A set number of hours each month, reserved for you.',
-    body: 'For maintenance, small features and fast fixes. Unused hours are reported openly, and the arrangement can be paused or ended with notice.',
-  },
-];
-
-const steps = [
-  [
-    'Submit your project',
-    'Fill in the form and get your invoice number straight away. Failed or half-built products are welcome.',
-  ],
-  [
-    'We scope it in writing',
-    'We email a scope, milestones and a price in KES or USD, quoting your invoice number, before any work starts.',
-  ],
-  [
-    'Sign and start',
-    'Agreements are signed electronically. We begin on the first milestone.',
-  ],
-  [
-    'Review and pay per milestone',
-    'Each delivery is reviewed by you. Invoices follow the work delivered, paid below.',
-  ],
-] as const;
-
-const terms = [
-  {
-    title: 'Payment is tied to work, not to launch',
-    body: 'You pay for milestones we have delivered. It does not matter whether the product is live, in staging, or has partly or fully failed for reasons outside our delivered scope. You are never billed for a milestone we have not delivered, and defects in delivered work are fixed within the warranty window stated in your agreement.',
-  },
-  {
-    title: 'Written agreements',
-    body: 'Every engagement starts with a services agreement and a scope document, plus a confidentiality agreement where needed. They are signed electronically and name the parties, fees, milestones and how disputes are handled.',
-  },
-  {
-    title: 'Ownership of the work',
-    body: 'Intellectual property in delivered work transfers to you once the fees for that scope are paid. Our pre-existing tools and open-source components keep their own licences, which we list for you.',
-  },
-  {
-    title: 'Data protection',
-    body: 'We handle personal data in line with Kenya’s Data Protection Act, 2019, and sign data processing terms with you. For partners in the EU or UK we also work to GDPR requirements.',
-  },
-  {
-    title: 'Working across borders',
-    body: 'Kenyan law governs by default. International partners can agree a different governing law or arbitration. Fees are quoted in KES or USD, with applicable taxes shown on each invoice. We screen partners for sanctions and money-laundering risk.',
-  },
-];
-
-function Row({
-  title,
-  summary,
-  children,
-  defaultOpen = false,
-}: {
-  title: string;
-  summary?: string;
-  children: ReactNode;
-  defaultOpen?: boolean;
-}) {
-  const [open, setOpen] = useState(defaultOpen);
-  return (
-    <div className={`border-t ${rule}`}>
-      <button
-        type="button"
-        aria-expanded={open}
-        onClick={() => setOpen(!open)}
-        className={`flex w-full items-start justify-between gap-6 py-6 text-left ${focus}`}>
-        <span>
-          <span className="block text-xl font-semibold tracking-tight sm:text-2xl">
-            {title}
-          </span>
-          {summary && (
-            <span className={`mt-1 block text-sm ${muted}`}>{summary}</span>
-          )}
-        </span>
-        <motion.span
-          aria-hidden
-          animate={{rotate: open ? 45 : 0}}
-          transition={{duration: 0.25, ease}}
-          className="mt-0.5 text-3xl leading-none text-primary">
-          +
-        </motion.span>
-      </button>
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.div
-            initial={{height: 0, opacity: 0}}
-            animate={{height: 'auto', opacity: 1}}
-            exit={{height: 0, opacity: 0}}
-            transition={{duration: 0.3, ease}}
-            className="overflow-hidden">
-            <p
-              className={`max-w-2xl pb-6 text-[15px] leading-relaxed ${muted}`}>
-              {children}
-            </p>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
-  );
-}
-
-function Section({
-  id,
-  title,
-  intro,
-  children,
-}: {
-  id?: string;
-  title: string;
-  intro?: string;
-  children: ReactNode;
-}) {
-  return (
-    <section
-      id={id}
-      className="py-16 sm:py-24">
-      <div className={wrap}>
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] lg:gap-16">
-          <div>
-            <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-              {title}
-            </h2>
-            {intro && (
-              <p className={`mt-4 max-w-sm leading-relaxed ${muted}`}>
-                {intro}
-              </p>
-            )}
-          </div>
-          <div>{children}</div>
-        </div>
-      </div>
-    </section>
-  );
-}
 
 type Currency = 'KES' | 'USD';
 
@@ -200,6 +31,7 @@ function PaymentPanel({
   setCurrency: (v: Currency) => void;
 }) {
   const locale = useLocale();
+  const t = useTranslations('Outsource.pay');
   const [method, setMethod] = useState<'mpesa' | 'card'>('mpesa');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -216,7 +48,7 @@ function PaymentPanel({
     setError(null);
     const value = Number(amount);
     if (!Number.isFinite(value) || value <= 0) {
-      setError('Enter the amount from your invoice.');
+      setError(t('errors.amount'));
       return;
     }
     setLoading(true);
@@ -237,15 +69,11 @@ function PaymentPanel({
       });
       const data = await res.json().catch(() => null);
       if (!res.ok || !data?.redirect_url) {
-        throw new Error(
-          data?.error ?? 'We could not open the payment page. Try again.'
-        );
+        throw new Error(data?.error ?? t('errors.payment'));
       }
       window.location.href = data.redirect_url;
     } catch (err) {
-      setError(
-        err instanceof Error ? err.message : 'Something went wrong. Try again.'
-      );
+      setError(err instanceof Error ? err.message : t('errors.generic'));
       setLoading(false);
     }
   }
@@ -255,15 +83,13 @@ function PaymentPanel({
       onSubmit={onSubmit}
       className="rounded-2xl border border-foreground/10 bg-paper p-6 sm:p-8"
       noValidate>
-      <h3 className="text-xl font-semibold tracking-tight">Pay an invoice</h3>
-      <p className={`mt-1 text-sm ${muted}`}>
-        Secure checkout by Pesapal. We never see or store your card details.
-      </p>
+      <h3 className="text-xl font-semibold tracking-tight">{t('title')}</h3>
+      <p className={`mt-1 text-sm ${muted}`}>{t('intro')}</p>
 
       <div
         className="relative mt-6 grid grid-cols-2 rounded-lg bg-foreground/10 p-1"
         role="group"
-        aria-label="Payment method">
+        aria-label={t('methodLabel')}>
         {(['mpesa', 'card'] as const).map((m) => (
           <button
             key={m}
@@ -279,7 +105,7 @@ function PaymentPanel({
               />
             )}
             <span className={method === m ? onPrimary : 'text-foreground/80'}>
-              {m === 'mpesa' ? 'M-Pesa' : 'Card'}
+              {m === 'mpesa' ? t('mpesa') : t('card')}
             </span>
           </button>
         ))}
@@ -287,7 +113,7 @@ function PaymentPanel({
 
       <div className="mt-5 grid gap-4 sm:grid-cols-2">
         <label className="grid gap-1.5 text-sm">
-          Full name
+          {t('fields.name')}
           <input
             className={field}
             value={name}
@@ -297,7 +123,7 @@ function PaymentPanel({
           />
         </label>
         <label className="grid gap-1.5 text-sm">
-          Email
+          {t('fields.email')}
           <input
             className={field}
             type="email"
@@ -308,12 +134,12 @@ function PaymentPanel({
           />
         </label>
         <label className="grid gap-1.5 text-sm sm:col-span-2">
-          Invoice number
+          {t('fields.reference')}
           <input
             className={field}
             value={reference}
             onChange={(e) => setReference(e.target.value)}
-            placeholder="KS-2026-XXXXXX"
+            placeholder={t('fields.referencePlaceholder')}
             required
           />
         </label>
@@ -327,14 +153,14 @@ function PaymentPanel({
               exit={{height: 0, opacity: 0}}
               transition={{duration: 0.25, ease}}
               className="grid gap-1.5 overflow-hidden text-sm sm:col-span-2">
-              M-Pesa phone number
+              {t('fields.phone')}
               <input
                 className={field}
                 type="tel"
                 inputMode="tel"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                placeholder="07XX XXX XXX"
+                placeholder={t('fields.phonePlaceholder')}
                 required
                 autoComplete="tel"
               />
@@ -343,7 +169,7 @@ function PaymentPanel({
         </AnimatePresence>
 
         <label className="grid gap-1.5 text-sm">
-          Amount
+          {t('fields.amount')}
           <input
             className={field}
             type="number"
@@ -356,7 +182,7 @@ function PaymentPanel({
           />
         </label>
         <label className="grid gap-1.5 text-sm">
-          Currency
+          {t('fields.currency')}
           <select
             className={field}
             value={currency}
@@ -386,8 +212,8 @@ function PaymentPanel({
         whileTap={{scale: 0.98}}
         className={`mt-6 w-full rounded-lg bg-primary px-6 py-3.5 text-sm font-semibold transition-colors hover:bg-accent disabled:opacity-60 ${onPrimary} ${focus}`}>
         {loading
-          ? 'Opening Pesapal…'
-          : `Pay with ${method === 'mpesa' ? 'M-Pesa' : 'card'}`}
+          ? t('submitting')
+          : t('submit', {method: method === 'mpesa' ? t('mpesa') : t('card')})}
       </motion.button>
     </form>
   );
@@ -395,8 +221,23 @@ function PaymentPanel({
 
 export default function OutsourcePage() {
   const locale = useLocale();
+  const t = useTranslations('Outsource');
   const [payRef, setPayRef] = useState('');
   const [payCurrency, setPayCurrency] = useState<Currency>('KES');
+
+  const headline = t.raw('hero.headline') as string[];
+  const models = t.raw('models.items') as {
+    title: string;
+    summary: string;
+    body: string;
+  }[];
+  const steps = t.raw('steps.items') as {title: string; body: string}[];
+  const terms = t.raw('terms.items') as {title: string; body: string}[];
+  const closingCards = t.raw('closing.cards') as {
+    href: string;
+    title: string;
+    body: string;
+  }[];
 
   function goToPay(ref: string, cur: Currency) {
     setPayRef(ref);
@@ -410,7 +251,6 @@ export default function OutsourcePage() {
   return (
     <MotionConfig reducedMotion="user">
       <main className="bg-background text-foreground">
-        {/* Hero: the one orchestrated moment */}
         <section className="relative overflow-hidden pb-16 pt-28 sm:pb-24 sm:pt-40">
           <motion.div
             aria-hidden
@@ -445,9 +285,7 @@ export default function OutsourcePage() {
               animate={{opacity: 1}}
               transition={{duration: 0.6, delay: 1.1}}
               className={`mt-8 max-w-xl text-lg leading-relaxed ${muted}`}>
-              Collaborate with us as a team, agency or organisation: embedded in
-              your sprint, on a fixed-scope project, or to rescue a product that
-              stalled. Pay by M-Pesa or card, whatever state the product is in.
+              {t('hero.body')}
             </motion.p>
             <motion.div
               initial={{opacity: 0, y: 12}}
@@ -457,12 +295,12 @@ export default function OutsourcePage() {
               <a
                 href="#submit"
                 className={`rounded-lg bg-primary px-6 py-3.5 text-sm font-semibold transition-colors hover:bg-accent ${onPrimary} ${focus}`}>
-                Submit a project
+                {t('hero.ctaSubmit')}
               </a>
               <a
                 href="#pay"
                 className={`rounded-lg border px-6 py-3.5 text-sm font-semibold transition-colors hover:border-primary ${rule} ${focus}`}>
-                Pay an invoice
+                {t('hero.ctaPay')}
               </a>
             </motion.div>
           </div>
@@ -471,15 +309,14 @@ export default function OutsourcePage() {
         <div className={wrap}>
           <p
             className={`max-w-3xl border-t py-8 text-xl leading-snug sm:text-2xl ${rule}`}>
-            We work with agencies, startups, NGOs, public bodies, in-house
-            engineering teams and independent studios, in Kenya and abroad.
+            {t('audience')}
           </p>
         </div>
 
         <Section
           id="models"
-          title="Four ways to work with us"
-          intro="Pick the shape that fits your team. We can change it as the work changes.">
+          title={t('models.title')}
+          intro={t('models.intro')}>
           <div className={`border-b ${rule}`}>
             {models.map((m, i) => (
               <Row
@@ -493,9 +330,7 @@ export default function OutsourcePage() {
           </div>
         </Section>
 
-        <Section
-          title="How an engagement runs"
-          intro="Four steps, each one agreed in writing before the next begins.">
+        <Section title={t('steps.title')} intro={t('steps.intro')}>
           <ol className="relative space-y-10 pl-10">
             <motion.span
               aria-hidden
@@ -503,38 +338,31 @@ export default function OutsourcePage() {
               whileInView={{scaleY: 1}}
               viewport={{once: true, margin: '-100px'}}
               transition={{duration: 1.2, ease}}
-              className="absolute bottom-2 left-[11px] top-2 w-px origin-top bg-primary"
+              className="absolute bottom-2 left-2.75 top-2 w-px origin-top bg-primary"
             />
-            {steps.map(([title, body], i) => (
-              <li
-                key={title}
-                className="relative">
+            {steps.map((s, i) => (
+              <li key={s.title} className="relative">
                 <span
                   className={`absolute -left-10 top-0.5 grid h-6 w-6 place-items-center rounded-full bg-primary text-xs font-semibold ${onPrimary}`}>
                   {i + 1}
                 </span>
                 <h3 className="text-lg font-semibold tracking-tight">
-                  {title}
+                  {s.title}
                 </h3>
                 <p
                   className={`mt-1 max-w-lg text-[15px] leading-relaxed ${muted}`}>
-                  {body}
+                  {s.body}
                 </p>
               </li>
             ))}
           </ol>
         </Section>
 
-        <Section
-          title="Terms, in plain language"
-          intro="Built for Kenyan law and for partners elsewhere. Your signed agreement is the final word.">
+        <Section title={t('terms.title')} intro={t('terms.intro')}>
           <div className={`border-b ${rule}`}>
-            {terms.map((t, i) => (
-              <Row
-                key={t.title}
-                title={t.title}
-                defaultOpen={i === 0}>
-                {t.body}
+            {terms.map((item, i) => (
+              <Row key={item.title} title={item.title} defaultOpen={i === 0}>
+                {item.body}
               </Row>
             ))}
           </div>
@@ -542,15 +370,15 @@ export default function OutsourcePage() {
 
         <Section
           id="submit"
-          title="Submit your project"
-          intro="Tell us what you have. You get an invoice number straight away, and we reply with a scoped quote that quotes it.">
+          title={t('submitSection.title')}
+          intro={t('submitSection.intro')}>
           <SubmitProject onPay={goToPay} />
         </Section>
 
         <Section
           id="pay"
-          title="Pay an invoice"
-          intro="Use the invoice number from your submission. Choose M-Pesa or card and finish on Pesapal’s secure page.">
+          title={t('paySection.title')}
+          intro={t('paySection.intro')}>
           <PaymentPanel
             reference={payRef}
             setReference={setPayRef}
@@ -559,32 +387,20 @@ export default function OutsourcePage() {
           />
         </Section>
 
-        {/* Closing paths */}
         <section className="bg-paper py-20 sm:py-24">
           <div className={wrap}>
             <h2 className="max-w-xl text-3xl font-semibold tracking-tight sm:text-4xl">
-              Need something built from scratch instead?
+              {t('closing.title')}
             </h2>
             <div className="mt-10 grid gap-4 sm:grid-cols-2">
-              {[
-                {
-                  href: `/${locale}/start`,
-                  title: 'Start a new project',
-                  body: 'Answer a few questions and get a scoped plan.',
-                },
-                {
-                  href: `/${locale}/contact`,
-                  title: 'Talk to us first',
-                  body: 'Not sure what you need? Send us a message.',
-                },
-              ].map((c) => (
+              {closingCards.map((c) => (
                 <motion.div
                   key={c.href}
                   whileHover={{y: -4}}
                   whileTap={{scale: 0.99}}
                   transition={{duration: 0.2}}>
                   <Link
-                    href={c.href}
+                    href={`/${locale}/${c.href}`}
                     className={`block h-full rounded-2xl border bg-background p-7 transition-colors hover:border-primary ${rule} ${focus}`}>
                     <span className="block text-xl font-semibold tracking-tight">
                       {c.title}

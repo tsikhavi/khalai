@@ -1,9 +1,669 @@
 {
   "Meta": {
-    "title": "Khalai",
-    "description": "Imeundwa na sautis app"
+  "title": "Khalai | Studio ya Ubunifu wa Tovuti na Ukuzaji huko Nairobi, Kenya",
+  "description": "Khalai ni studio ya ubunifu na ukuzaji ya Nairobi inayounda tovuti za kisasa na za haraka pamoja na chapa kwa biashara za Kenya. Pata nukuu ya bure leo."
+},
+"Chat": {
+  "header": {
+    "title": "Usaidizi wa Khalai",
+    "subtitle": "Kawaida hujibu ndani ya dakika chache"
   },
-
+  "messages": {
+    "greeting": "Habari 👋 Mimi ni msaidizi wa Khalai.",
+    "intro": "Je, unataka kuanzisha mradi au kupata msaada?",
+    "afterUserMessage": "Asante! Nitalipeleka kwa timu. Kama unataka jibu, acha barua pepe yako hapa chini — vinginevyo wasiliana nasi mara moja kupitia WhatsApp.",
+    "afterQuickReply": "Sawa. Acha barua pepe na ujumbe wako hapa chini, tutajibu ndani ya saa 24."
+  },
+  "quickReplies": {
+    "startProject": "Ningependa kuanzisha mradi",
+    "support": "Nahitaji msaada",
+    "pricing": "Swali la bei",
+    "somethingElse": "Kitu kingine"
+  },
+  "form": {
+    "emailPlaceholder": "Barua pepe yako *",
+    "namePlaceholder": "Jina lako",
+    "messagePlaceholder": "Ujumbe *",
+    "defaultSubject": "Swali kutoka kwa gumzo",
+    "consent": "Ninakubali <terms>Masharti</terms> na <privacy>Sera ya Faragha</privacy>",
+    "send": "Tuma ujumbe",
+    "sending": "Inatuma…",
+    "yourEmail": "barua pepe yako",
+    "success": "Asante! Ujumbe wako unaelekea. Tutajibu kwa <email/> hivi karibuni.",
+    "errors": {
+      "generic": "Kitu kimeenda kombo"
+    }
+  },
+  "input": {
+    "placeholder": "Andika ujumbe…"
+  },
+  "whatsapp": {
+    "button": "Zungumza kupitia WhatsApp",
+    "message": "Habari! Ningependa kuzungumza kuhusu mradi."
+  },
+  "aria": {
+    "open": "Fungua gumzo",
+    "close": "Funga gumzo",
+    "send": "Tuma",
+    "dialogLabel": "Zungumza nasi"
+  }
+},
+"Start": {
+  "meta": {
+    "title": "Anza mradi"
+  },
+  "header": {
+    "title": "Anza mradi",
+    "subtitle": "Maswali sita ya haraka. Takriban dakika mbili."
+  },
+  "nav": {
+    "back": "Nyuma",
+    "continue": "Endelea",
+    "submit": "Wasilisha mradi",
+    "sending": "Inawasilisha…",
+    "progress": "{current} / {total}"
+  },
+  "review": {
+    "title": "Ukaguzi",
+    "question": "Tayari kutuma?",
+    "hint": "Angalia maelezo hapa chini.",
+    "contact": "Mawasiliano",
+    "empty": "—"
+  },
+  "audienceValues": {
+    "beginner": "Mgeni kwenye teknolojia",
+    "some": "Misingi michache",
+    "confident": "Mzoefu wa teknolojia"
+  },
+  "errors": {
+    "submissionFailed": "Uwasilishaji umeshindikana",
+    "required": "Sehemu hii inahitajika.",
+    "invalidEmail": "Weka barua pepe sahihi.",
+    "invalidUrl": "Weka URL sahihi, au iachie wazi.",
+    "invalidPhone": "Weka namba ya simu sahihi."
+  },
+  "url": {
+    "placeholder": "example.co.ke",
+    "hint": "Acha wazi kama bado huna."
+  },
+  "steps": {
+    "audience": {
+      "title": "Kuhusu wewe",
+      "question": {
+        "beginner": "Una uhakika kiasi gani na teknolojia?",
+        "some": "Una uhakika kiasi gani na teknolojia?",
+        "confident": "Una uhakika kiasi gani na teknolojia?"
+      },
+      "hint": {
+        "beginner": "Hakuna jibu lisilo sahihi — hii inatusaidia kueleza mambo ipasavyo.",
+        "some": "Hakuna jibu lisilo sahihi — hii inatusaidia kueleza mambo ipasavyo.",
+        "confident": "Hakuna jibu lisilo sahihi — hii inatusaidia kueleza mambo ipasavyo."
+      },
+      "options": {
+        "beginner": {
+          "label": "Mimi ni mgeni",
+          "hint": "Lugha rahisi, bila maneno magumu, mwongozo hatua kwa hatua"
+        },
+        "some": {
+          "label": "Najua misingi michache",
+          "hint": "Natumia apps na tovuti kila siku lakini si mtaalamu"
+        },
+        "confident": {
+          "label": "Nina uzoefu wa teknolojia",
+          "hint": "Niko sawa na maneno na maelezo ya kiufundi"
+        }
+      }
+    },
+    "projectType": {
+      "title": "Mradi",
+      "question": {
+        "beginner": "Unataka kujenga nini?",
+        "some": "Huu ni mradi wa aina gani?",
+        "confident": "Unajenga suluhisho la aina gani?"
+      },
+      "hint": {
+        "beginner": "Chagua linalosikika karibu zaidi. Unaweza kulieleza kwa maneno yako hatua ijayo.",
+        "some": "Chagua linalokaribiana zaidi. Ongeza maelezo hatua ijayo.",
+        "confident": "Chagua kundi kuu. Unaweza kuongeza maelezo baadaye."
+      },
+      "groups": {
+        "business": "Biashara na uchumi",
+        "money": "Pesa na malipo",
+        "education": "Elimu",
+        "farming": "Kilimo na mazingira",
+        "community": "Jamii na huduma",
+        "other": "Kitu kingine"
+      },
+      "options": {
+        "local-shop": {
+          "label": "Duka la mtandaoni kwa biashara yangu",
+          "hint": "Uza bidhaa mtandaoni, pokea oda, malipo ya M-Pesa"
+        },
+        "booking": {
+          "label": "Uhifadhi na miadi",
+          "hint": "Ruhusu wateja kuweka muda nawe"
+        },
+        "invoicing": {
+          "label": "Ankara na risiti",
+          "hint": "Tuma ankara na fuatilia aliyelipa"
+        },
+        "loyalty": {
+          "label": "Programu ya uaminifu wa wateja",
+          "hint": "Zawadi wateja wanaorudia"
+        },
+        "fintech": {
+          "label": "Suluhisho la fintech",
+          "hint": "Malipo, pochi, mikopo, vikundi vya kuweka akiba (chama)"
+        },
+        "mpesa": {
+          "label": "M-Pesa au pesa za simu",
+          "hint": "Pokea au tuma pesa kwa simu"
+        },
+        "sacco": {
+          "label": "Usimamizi wa SACCO au chama",
+          "hint": "Fuatilia michango ya wanachama na mikopo"
+        },
+        "payroll": {
+          "label": "Mishahara na malipo ya wafanyakazi",
+          "hint": "Walipe wafanyakazi kwa wakati, kokotoa makato"
+        },
+        "school-portal": {
+          "label": "Tovuti ya shule",
+          "hint": "Kwa wanafunzi, wazazi, na walimu"
+        },
+        "lms": {
+          "label": "Jukwaa la kujifunza mtandaoni",
+          "hint": "Kozi, video, maswali, vyeti"
+        },
+        "school-fees": {
+          "label": "Ufuatiliaji wa ada za shule",
+          "hint": "Rekodi malipo kwa kila mwanafunzi, tuma vikumbusho"
+        },
+        "exam-bank": {
+          "label": "Benki ya maswali ya mitihani",
+          "hint": "Hifadhi na tumia tena mitihani iliyopita"
+        },
+        "agritech": {
+          "label": "Suluhisho la agritech",
+          "hint": "Saidia wakulima kufuatilia mazao, hali ya hewa, au bei"
+        },
+        "farm-market": {
+          "label": "Jukwaa la shamba hadi soko",
+          "hint": "Unganisha wakulima moja kwa moja na wanunuzi"
+        },
+        "livestock": {
+          "label": "Usimamizi wa mifugo",
+          "hint": "Fuatilia wanyama, uzazi, kumbukumbu za afya"
+        },
+        "solar": {
+          "label": "Suluhisho la nishati ya jua",
+          "hint": "Mauzo, ufuatiliaji wa usanikishaji, uangalizi"
+        },
+        "water": {
+          "label": "Maji na umwagiliaji",
+          "hint": "Fuatilia matangi, ratiba za umwagiliaji"
+        },
+        "health": {
+          "label": "Mfumo wa kliniki au duka la dawa",
+          "hint": "Kumbukumbu za wagonjwa, maagizo, akiba"
+        },
+        "transport": {
+          "label": "Usafiri na lojistiki",
+          "hint": "Fuatilia magari, usafirishaji, madereva"
+        },
+        "property": {
+          "label": "Majengo na upangishaji",
+          "hint": "Orodhesha nyumba, kusanya kodi, fuatilia wapangaji"
+        },
+        "events": {
+          "label": "Matukio na tiketi",
+          "hint": "Uza tiketi, rekodi wageni"
+        },
+        "ngo": {
+          "label": "Mradi wa NGO au jamii",
+          "hint": "Fuatilia wanufaika, michango, ripoti"
+        },
+        "other": {
+          "label": "Nyingine — nitaeleza",
+          "hint": "Tutakuomba maelezo mafupi"
+        }
+      }
+    },
+    "projectTypeOther": {
+      "title": "Eleza",
+      "question": {
+        "beginner": "Tuambie kwa maneno yako unataka nini",
+        "some": "Eleza mradi wako",
+        "confident": "Eleza suluhisho kwa sentensi moja au mbili"
+      },
+      "hint": {
+        "beginner": "Mfano: \"Nataka tovuti ambapo wateja wangu wanaweza kuagiza na kulipa kwa M-Pesa.\"",
+        "some": "Maelezo mafupi yanatosha.",
+        "confident": "Jumuisha thamani kuu ikiwezekana."
+      },
+      "placeholder": "Eleza kwa maneno yako…"
+    },
+    "goal": {
+      "title": "Lengo",
+      "question": {
+        "beginner": "Unataka hii ikufanyie nini?",
+        "some": "Lengo kuu ni lipi?",
+        "confident": "Lengo la msingi?"
+      },
+      "hint": {
+        "beginner": "Fikiria tatizo unalotaka kutatuliwa, si vipengele.",
+        "some": "Matokeo yapi ni muhimu zaidi?",
+        "confident": "Kipimo au matokeo makuu."
+      },
+      "options": {
+        "new-product": {
+          "label": "Anzisha kitu kipya",
+          "hint": "Zindua bidhaa au huduma"
+        },
+        "grow": {
+          "label": "Kuza biashara yangu ya sasa",
+          "hint": "Wateja zaidi, mauzo zaidi"
+        },
+        "save-time": {
+          "label": "Okoa muda kwenye kazi ya mkono",
+          "hint": "Badilisha karatasi, spreadsheets, WhatsApp"
+        },
+        "reach": {
+          "label": "Fikia watu zaidi",
+          "hint": "Toka nje ya eneo langu la sasa"
+        },
+        "organize": {
+          "label": "Panga kumbukumbu zangu",
+          "hint": "Acha kupoteza data kwenye madaftari"
+        },
+        "other-goal": {
+          "label": "Kitu kingine",
+          "hint": ""
+        }
+      }
+    },
+    "scope": {
+      "title": "Wigo",
+      "question": {
+        "beginner": "Sehemu zipi unahitaji msaada?",
+        "some": "Sehemu zipi unazihitaji?",
+        "confident": "Uwezo unaohitajika?"
+      },
+      "hint": {
+        "beginner": "Chagua unavyoona unahitaji — tutakusaidia kuamua.",
+        "some": "Chagua zote zinazohusika.",
+        "confident": "Chagua zote zinazohusika."
+      },
+      "options": {
+        "design": {
+          "label": "Ubunifu",
+          "hint": "Inaonekanaje na inahisikaje"
+        },
+        "frontend": {
+          "label": "Programu ya mteja",
+          "hint": "Kile watumiaji wako wanaona na kutumia"
+        },
+        "backend": {
+          "label": "Mfumo wa nyuma",
+          "hint": "Data, akaunti, mantiki ya biashara"
+        },
+        "mobile": {
+          "label": "Programu ya simu",
+          "hint": "Android na/au iOS"
+        },
+        "payments": {
+          "label": "Malipo",
+          "hint": "M-Pesa, kadi, benki"
+        },
+        "data": {
+          "label": "Ripoti na uchanganuzi",
+          "hint": "Dashibodi na maarifa"
+        },
+        "hosting": {
+          "label": "Upangishaji na usambazaji",
+          "hint": "Seva, vikoa, SSL"
+        },
+        "support": {
+          "label": "Mafunzo na msaada",
+          "hint": "Fundisha timu yako jinsi ya kutumia"
+        }
+      }
+    },
+    "platform": {
+      "title": "Jukwaa",
+      "question": {
+        "beginner": "Watu wataitumia wapi?",
+        "some": "Inapaswa kufanya kazi wapi?",
+        "confident": "Majukwaa lengwa?"
+      },
+      "hint": {
+        "beginner": "Miradi mingi huanza na tovuti — ni ya bei nafuu na ya haraka kuzindua.",
+        "some": "Chagua zote zinazohusika.",
+        "confident": "Chagua majukwaa yote lengwa."
+      },
+      "options": {
+        "web": {
+          "label": "Tovuti",
+          "hint": "Inafanya kazi kwenye kivinjari chochote"
+        },
+        "android": {
+          "label": "Programu ya Android",
+          "hint": "Play Store"
+        },
+        "ios": {
+          "label": "Programu ya iPhone",
+          "hint": "App Store"
+        },
+        "ussd": {
+          "label": "USSD / SMS",
+          "hint": "Inafanya kazi kwenye simu yoyote"
+        },
+        "whatsapp": {
+          "label": "Bot ya WhatsApp",
+          "hint": "Zungumza na wateja"
+        },
+        "offline": {
+          "label": "Inafanya kazi bila intaneti",
+          "hint": "Vijijini, data ndogo"
+        }
+      }
+    },
+    "budget": {
+      "title": "Bajeti",
+      "question": {
+        "beginner": "Unafikiria kutumia kiasi gani?",
+        "some": "Kiwango cha bajeti yako ni kipi?",
+        "confident": "Kundi la bajeti?"
+      },
+      "hint": {
+        "beginner": "Ni sawa kusema huna uhakika — tutakusaidia kukadiria.",
+        "some": "Kadirio la jumla linatosha.",
+        "confident": "Bajeti ya jumla ya kazi."
+      },
+      "options": {
+        "lt-50k": { "label": "Chini ya KES 50,000", "hint": "" },
+        "50-200k": { "label": "KES 50,000 – 200,000", "hint": "" },
+        "200-500k": { "label": "KES 200,000 – 500,000", "hint": "" },
+        "gt-500k": { "label": "Zaidi ya KES 500,000", "hint": "" },
+        "unsure": { "label": "Sina uhakika bado", "hint": "" }
+      }
+    },
+    "timeline": {
+      "title": "Ratiba",
+      "question": {
+        "beginner": "Unaihitaji lini iwe tayari?",
+        "some": "Unaihitaji lini?",
+        "confident": "Dirisha lengwa la uwasilishaji?"
+      },
+      "hint": {
+        "beginner": "",
+        "some": "",
+        "confident": ""
+      },
+      "options": {
+        "asap": { "label": "Haraka iwezekanavyo", "hint": "" },
+        "1-3mo": { "label": "Baada ya miezi 1–3", "hint": "" },
+        "3-6mo": { "label": "Baada ya miezi 3–6", "hint": "" },
+        "flex": { "label": "Inanyumbulika", "hint": "" }
+      }
+    },
+    "website": {
+      "title": "Tovuti iliyopo",
+      "question": {
+        "beginner": "Je, tayari una tovuti?",
+        "some": "Una tovuti iliyopo?",
+        "confident": "URL ya tovuti iliyopo?"
+      },
+      "hint": {
+        "beginner": "Usipo uhakika, acha wazi — tutakusaidia kuangalia.",
+        "some": "Hiari. Jumuisha kiungo kamili (https://…).",
+        "confident": "Hiari. URL kamili ikiwa na itifaki."
+      }
+    },
+    "contact": {
+      "title": "Mawasiliano",
+      "question": {
+        "beginner": "Tunaweza kukufikia vipi?",
+        "some": "Tunaweza kukufikia wapi?",
+        "confident": "Maelezo ya mawasiliano?"
+      },
+      "hint": {
+        "beginner": "",
+        "some": "",
+        "confident": ""
+      },
+      "fields": {
+        "name": "Jina",
+        "email": "Barua pepe",
+        "phone": "Simu (hiari)"
+      }
+    }
+  }
+},
+"Outsource": {
+  "hero": {
+    "headline": ["Tule", "na", "kazi,", "hata", "iliyo", "nusu", "kwenye", "mkono."],
+    "body": "Shirikiana nasi kama timu, wakala au taasisi: tukiwa ndani ya sprint yako, kwenye mradi wenye wigo maalum, au kwa kuokoa bidhaa iliyokwama. Lipa kwa M-Pesa au kadi, bila kujali hali ya bidhaa.",
+    "ctaSubmit": "Wasilisha mradi",
+    "ctaPay": "Lipa ankara"
+  },
+  "audience": "Tunafanya kazi na mawakala, startups, NGOs, taasisi za umma, timu za uhandisi za ndani na studio huru, Kenya na nje ya nchi.",
+  "models": {
+    "title": "Njia nne za kufanya kazi nasi",
+    "intro": "Chagua muundo unaofaa timu yako. Tunaweza kuubadilisha kazi inavyobadilika.",
+    "items": [
+      {
+        "title": "Timu iliyojumuishwa",
+        "summary": "Watu wetu wanafanya kazi ndani ya timu yako, kwenye bodi yako, kwenye mikutano yako ya kila siku.",
+        "body": "Wabunifu na wahandisi wanajiunga na mzunguko wako wa sprint kwa muda maalum. Wewe unaweka vipaumbele, sisi tunatekeleza. Nzuri kwa mawakala wasio na uwezo wa kutosha na timu za bidhaa zenye pengo la kuajiri."
+      },
+      {
+        "title": "Uhamisho wa mradi",
+        "summary": "Maelezo ni yako. Ujenzi ni wetu.",
+        "body": "Kubaliana wigo, hatua na bei. Tunawasilisha kila hatua kwa ukaguzi, na unalipa tu kile kilichowasilishwa. Inafaa taasisi, NGOs na startups zisizo na timu ya ndani."
+      },
+      {
+        "title": "Kuokoa na kurekebisha",
+        "summary": "Bidhaa iliyokwama, iliyovunjika, au ambayo haikutolewa.",
+        "body": "Tunakagua kilichopo, tunakuambia wazi kilichoweza kuokolewa, na tunakirekebisha kwa hatua. Ujenzi ulioshindwa au wa sehemu ni mahali pa kuanzia hapa, si kizuizi."
+      },
+      {
+        "title": "Mkataba wa muda",
+        "summary": "Idadi maalum ya saa kila mwezi, iliyotengwa kwa ajili yako.",
+        "body": "Kwa matengenezo, vipengele vidogo na marekebisho ya haraka. Saa zisizotumika zinaripotiwa wazi, na makubaliano yanaweza kusitishwa au kumalizika kwa taarifa."
+      }
+    ]
+  },
+  "steps": {
+    "title": "Jinsi kazi inavyoendeshwa",
+    "intro": "Hatua nne, kila moja ikikubaliwa kwa maandishi kabla ya inayofuata kuanza.",
+    "items": [
+      {
+        "title": "Wasilisha mradi wako",
+        "body": "Jaza fomu na upate namba yako ya ankara mara moja. Bidhaa zilizoshindwa au za nusu zinakaribishwa."
+      },
+      {
+        "title": "Tunaelezea wigo kwa maandishi",
+        "body": "Tunatuma barua pepe ya wigo, hatua na bei kwa KES au USD, ikinukuu namba yako ya ankara, kabla ya kazi yoyote kuanza."
+      },
+      {
+        "title": "Saini na uanze",
+        "body": "Makubaliano yanasainiwa kwa njia ya kielektroniki. Tunaanza kwenye hatua ya kwanza."
+      },
+      {
+        "title": "Kagua na ulipe kwa hatua",
+        "body": "Kila uwasilishaji unakaguliwa nawe. Ankara zinafuata kazi iliyowasilishwa, zinalipwa hapa chini."
+      }
+    ]
+  },
+  "terms": {
+    "title": "Masharti, kwa lugha rahisi",
+    "intro": "Yamejengwa kwa sheria ya Kenya na kwa washirika wa mahali pengine. Makubaliano yako yaliyosainiwa ndiyo neno la mwisho.",
+    "items": [
+      {
+        "title": "Malipo yanahusiana na kazi, si uzinduzi",
+        "body": "Unalipa kwa hatua tulizowasilisha. Haijalishi kama bidhaa iko hewani, kwenye ujenzi, au imeshindwa kwa sehemu au kabisa kwa sababu nje ya wigo tulioWasilisha. Hutashtakiwa kamwe kwa hatua tusiyowasilisha, na kasoro katika kazi iliyowasilishwa hurekebishwa ndani ya kipindi cha dhamana kilichotajwa kwenye makubaliano yako."
+      },
+      {
+        "title": "Makubaliano ya maandishi",
+        "body": "Kila kazi inaanza na makubaliano ya huduma na hati ya wigo, pamoja na makubaliano ya usiri inapohitajika. Yanasainiwa kwa njia ya kielektroniki na kutaja wahusika, ada, hatua na jinsi migogoro inavyoshughulikiwa."
+      },
+      {
+        "title": "Umiliki wa kazi",
+        "body": "Mali miliki katika kazi iliyowasilishwa inahamia kwako mara ada za wigo huo zinalipwa. Zana zetu za awali na vipengele vya open-source vinabaki na leseni zake, tunazokuorodheshea."
+      },
+      {
+        "title": "Ulinzi wa data",
+        "body": "Tunashughulikia data binafsi kwa mujibu wa Sheria ya Ulinzi wa Data ya Kenya, 2019, na tunasaini masharti ya usindikaji wa data nawe. Kwa washirika wa EU au Uingereza tunafuata pia mahitaji ya GDPR."
+      },
+      {
+        "title": "Kufanya kazi kuvuka mipaka",
+        "body": "Sheria ya Kenya inatawala kwa chaguo-msingi. Washirika wa kimataifa wanaweza kukubaliana sheria tofauti au usuluhishi. Ada zinanukuliwa kwa KES au USD, na kodi zinazohusika zinaonyeshwa kwenye kila ankara. Tunachunguza washirika kwa hatari za vikwazo na utakatishaji fedha."
+      }
+    ]
+  },
+  "submitSection": {
+    "title": "Wasilisha mradi wako",
+    "intro": "Tuambie ulicho nacho. Unapata namba ya ankara mara moja, na tunajibu kwa nukuu yenye wigo inayoinukuu."
+  },
+  "paySection": {
+    "title": "Lipa ankara",
+    "intro": "Tumia namba ya ankara kutoka kwenye uwasilishaji wako. Chagua M-Pesa au kadi na ukamilishe kwenye ukurasa salama wa Pesapal."
+  },
+  "closing": {
+    "title": "Unahitaji kitu kilichojengwa kutoka mwanzo badala yake?",
+    "cards": [
+      {
+        "href": "start",
+        "title": "Anzisha mradi mpya",
+        "body": "Jibu maswali machache na upate mpango wenye wigo."
+      },
+      {
+        "href": "contact",
+        "title": "Zungumza nasi kwanza",
+        "body": "Huna uhakika unahitaji nini? Tutumie ujumbe."
+      }
+    ]
+  },
+  "pay": {
+    "title": "Lipa ankara",
+    "intro": "Malipo salama na Pesapal. Hatuoni na hatuhifadhi taarifa za kadi yako.",
+    "methodLabel": "Njia ya malipo",
+    "mpesa": "M-Pesa",
+    "card": "Kadi",
+    "fields": {
+      "name": "Jina kamili",
+      "email": "Barua pepe",
+      "reference": "Namba ya ankara",
+      "referencePlaceholder": "KS-2026-XXXXXX",
+      "phone": "Namba ya simu ya M-Pesa",
+      "phonePlaceholder": "07XX XXX XXX",
+      "amount": "Kiasi",
+      "currency": "Sarafu"
+    },
+    "submit": "Lipa kwa {method}",
+    "submitting": "Inafungua Pesapal…",
+    "errors": {
+      "amount": "Weka kiasi kutoka kwenye ankara yako.",
+      "payment": "Hatukuweza kufungua ukurasa wa malipo. Jaribu tena.",
+      "generic": "Kitu kimeenda kombo. Jaribu tena."
+    }
+  },
+  "submit": {
+    "fields": {
+      "name": "Jina kamili",
+      "email": "Barua pepe",
+      "organisation": "Taasisi (hiari)",
+      "phone": "Simu (hiari)",
+      "title": "Jina la mradi",
+      "state": "Mradi uko wapi leo?",
+      "engagement": "Ungependa kufanya kazi nasi vipi?",
+      "description": "Nini kinahitajika kufanywa?",
+      "descriptionPlaceholder": "Bidhaa ni nini, nini kinafanya kazi, nini hakifanyi kazi, na unataka nini kutoka kwetu.",
+      "link": "Hifadhi au tovuti (hiari)",
+      "budget": "Bajeti (hiari)",
+      "currency": "Sarafu",
+      "deadline": "Tarehe lengwa (hiari)",
+      "chooseOne": "Chagua moja"
+    },
+    "states": [
+      "Haijaanza bado",
+      "Inaendelezwa",
+      "Iko hewani",
+      "Imeshindwa kwa sehemu",
+      "Imeshindwa kabisa au imeachwa"
+    ],
+    "engagements": [
+      "Timu iliyojumuishwa",
+      "Uhamisho wa mradi",
+      "Kuokoa na kurekebisha",
+      "Mkataba wa muda",
+      "Sina uhakika bado"
+    ],
+    "consent": "Ninakubali masharti hapo juu na kwamba Khalai Studio ichakate taarifa hizi ili kuweka wigo wa mradi wangu, kwa mujibu wa Sheria ya Ulinzi wa Data ya Kenya, 2019.",
+    "errors": {
+      "consent": "Tafadhali kubali masharti ili kuendelea.",
+      "submit": "Hatukuweza kuwasilisha mradi wako. Jaribu tena.",
+      "generic": "Kitu kimeenda kombo. Jaribu tena."
+    },
+    "submit": "Wasilisha mradi na upate namba yangu ya ankara",
+    "submitting": "Inawasilisha…",
+    "done": {
+      "received": "Mradi umepokelewa. Namba yako ya ankara ni",
+      "keep": "Hifadhi namba hii. Tutatuma nukuu yenye wigo kwa anwani uliyotoa, ikinukuu. Ukishapata kiasi, lipa kwa namba hii hapa chini.",
+      "continueToPayment": "Endelea na malipo",
+      "copy": "Nakili namba",
+      "copied": "Imenakiliwa",
+      "reset": "Wasilisha mradi mwingine"
+    }
+  }
+},
+  "Story": {
+    "a11y": { "logo": "Khalai Studio" },
+    "reveal": {
+      "index": "01",
+      "title": "Mistari kwanza.",
+      "body": "Kabla ya kitu chochote kupambwa, ninaweka miongozo. Mahali maudhui yanakaa, mahali nafasi tupu inakaa. Muundo unapangwa karatasini.",
+      "meta": "Muundo · Nafasi tupu · Nia",
+      "subtitle": "Ubunifu na msimbo, kutoka kwa mtu mmoja, jijini Nairobi."
+    },
+    "rotate": {
+      "index": "02",
+      "title": "Gridi ya kuushikilia.",
+      "body": "Safu, mapengo, upana wa chombo. Gridi ndiyo sababu tovuti inahisi tulivu kwenye ukubwa wowote wa skrini.",
+      "meta": "Mdundo wa 8pt · Chombo kinachobadilika"
+    },
+    "draw": {
+      "index": "03",
+      "title": "Aina ya herufi, iliyochaguliwa kwa kazi.",
+      "body": "Herufi moja, labda mbili. Ukubwa na mikato ya mistari hurekebishwa mstari kwa mstari. Typografia ni sauti ya usemi.",
+      "meta": "Inter · Mdundo uliorekebishwa"
+    },
+    "type": {
+      "index": "04",
+      "title": "Rangi moja inayostahili nafasi yake.",
+      "body": "Karatasi, wino, msisitizo mmoja. Kwa Khalai, terakota iliyokopwa kutoka machweo ya Kenya. Inaonekana mara chache na ina maana kila mara.",
+      "meta": "Karatasi · Wino · Terakota #C8531C",
+      "sentence": "Tunajenga kwa mkono, kwa muda mrefu.",
+      "swatch": "Wino · Karatasi · Terakota"
+    },
+    "driftA": {
+      "index": "05",
+      "title": "Msimbo ulioandikwa kwa mkono.",
+      "body": "Ninachochora, ninakijenga. Hakuna vijenzi vya kurasa, hakuna rundo la programu jalizi. Msimbo unaosomeka ambao utakusanywa baada ya miaka mitano bila kuhitaji kuboreshwa.",
+      "meta": "Next.js · TypeScript · CSS",
+      "filename": "editorial.tsx"
+    },
+    "driftB": {
+      "index": "06",
+      "title": "Tovuti ndiyo kazi yenyewe.",
+      "body": "Kila mradi ni kito chake — tamko dogo la uaminifu kuhusu tovuti inaweza kuwa nini ikitengenezwa kwa mkono.",
+      "meta": "Khalai Studio · Nairobi",
+      "wordmarkSuffix": " Studio",
+      "location": "Nairobi · Kenya",
+      "madeByHand": "Imetengenezwa kwa mkono"
+    }
+  },
   "Pricing": {
     "kicker": "Bei",
     "title": "Njia mbili. Kiwango kimoja cha kazi.",

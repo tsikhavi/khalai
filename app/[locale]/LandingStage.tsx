@@ -4,10 +4,9 @@ import {useEffect, useRef, useState} from 'react';
 import {
   motion,
   useScroll,
-  //useTransform,
-  //useMotionValueEvent,
   useInView,
 } from 'motion/react';
+import type {StoryDict} from '@/types/story';
 import {
   RevealBlock,
   RotateBlock,
@@ -16,6 +15,7 @@ import {
   DriftBlockA,
   DriftBlockB,
 } from './creativity/animations';
+import { audiowide } from '@/fonts';
 
 const COLORS = {
   block1: '#059f00',
@@ -49,7 +49,7 @@ function StageBlock({id, label, color, children}: BlockProps) {
       className="relative h-[150vh] scroll-mt-32"
       aria-label={label}>
       <div
-        className="sticky top-20 flex h-screen items-center justify-center overflow-hidden px-6 md:px-0"
+        className={`${audiowide.className} sticky top-20 flex h-screen items-center justify-center overflow-hidden px-6 md:px-0`}
         style={{
           background: `radial-gradient(60% 50% at 50% 50%, ${color}10, transparent 70%)`,
         }}>
@@ -87,11 +87,6 @@ function GlitchHeading({children}: {children: React.ReactNode}) {
   );
 }
 
-/**
- * Closing paragraph — types itself as the user scrolls near the end.
- * Key words are coloured from the palette.
- */
-
 function TypedClosing() {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, {amount: 0.3, once: false});
@@ -116,19 +111,14 @@ function TypedClosing() {
     let cancelled = false;
     let intervalId: ReturnType<typeof setInterval> | null = null;
 
-    // Defer all setState calls out of the effect body.
-    // The zero-delay timer ensures React has finished the current
-    // render cycle before we start updating state.
     const start = setTimeout(() => {
       if (cancelled) return;
 
       if (!inView) {
-        // Reset when the paragraph leaves the viewport
         setVisible(0);
         return;
       }
 
-      // Start typing from the beginning on entry
       setVisible(0);
       let i = 0;
 
@@ -152,32 +142,25 @@ function TypedClosing() {
 
   let cursor = 0;
   return (
-    <div
-      ref={ref}
-      className="mx-auto max-w-5xl px-6 py-16 md:px-16">
+    <div ref={ref} className="mx-auto max-w-5xl px-6 py-16 md:px-16">
       <p className="max-w-xl text-base leading-relaxed text-foreground/70 md:text-lg">
         {segments.map((seg, i) => {
           const start = cursor;
           const end = cursor + seg.text.length;
           cursor = end;
 
-          // Skip segments entirely beyond the visible count
           if (start >= visible) return null;
 
-          // Partial reveal for the segment we're currently typing
           const visibleChars = Math.min(seg.text.length, visible - start);
           const visibleText = seg.text.slice(0, visibleChars);
 
           return (
-            <span
-              key={i}
-              style={seg.color ? {color: seg.color} : undefined}>
+            <span key={i} style={seg.color ? {color: seg.color} : undefined}>
               {visibleText}
             </span>
           );
         })}
 
-        {/* Blinking cursor — pulses while typing, dims when done */}
         <span
           className={`inline-block w-[0.55ch] align-baseline ${
             done ? 'bg-foreground/30' : 'animate-pulse bg-foreground'
@@ -193,7 +176,7 @@ function TypedClosing() {
   );
 }
 
-export function LandingStage() {
+export function LandingStage({dict}: {dict: StoryDict}) {
   return (
     <div className="relative bg-inherit">
       <div className="mx-auto max-w-5xl px-6 py-16 md:px-8">
@@ -215,6 +198,7 @@ export function LandingStage() {
           <RevealBlock
             progress={progress}
             color={COLORS.block1}
+            dict={dict}
           />
         )}
       </StageBlock>
@@ -228,6 +212,7 @@ export function LandingStage() {
           <RotateBlock
             progress={progress}
             color={COLORS.block2}
+            dict={dict}
           />
         )}
       </StageBlock>
@@ -241,6 +226,7 @@ export function LandingStage() {
           <DrawBlock
             progress={progress}
             color={COLORS.block3}
+            dict={dict}
           />
         )}
       </StageBlock>
@@ -254,6 +240,7 @@ export function LandingStage() {
           <TypeBlock
             progress={progress}
             color={COLORS.block4}
+            dict={dict}
           />
         )}
       </StageBlock>
@@ -267,6 +254,7 @@ export function LandingStage() {
           <DriftBlockA
             progress={progress}
             color={COLORS.block5}
+            dict={dict}
           />
         )}
       </StageBlock>
@@ -280,6 +268,7 @@ export function LandingStage() {
           <DriftBlockB
             progress={progress}
             color={COLORS.block6}
+            dict={dict}
           />
         )}
       </StageBlock>

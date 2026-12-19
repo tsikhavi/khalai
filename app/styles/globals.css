@@ -70,6 +70,7 @@ html,
 body {
   height: 100%;
 }
+html[data-splash-seen] .splash-overlay { display: none; }
 
 body {
   background: var(--background);

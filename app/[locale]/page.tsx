@@ -28,6 +28,57 @@ export default async function StudioLandingPage({params}: Props) {
   const {locale} = await params;
   setRequestLocale(locale);
 
+  const t = await getTranslations('Story');
+
+  const dict = {
+    a11y: {
+      logo: t('a11y.logo'),
+    },
+    reveal: {
+      index: t('reveal.index'),
+      title: t('reveal.title'),
+      body: t('reveal.body'),
+      meta: t('reveal.meta'),
+      subtitle: t('reveal.subtitle'),
+    },
+    rotate: {
+      index: t('rotate.index'),
+      title: t('rotate.title'),
+      body: t('rotate.body'),
+      meta: t('rotate.meta'),
+    },
+    draw: {
+      index: t('draw.index'),
+      title: t('draw.title'),
+      body: t('draw.body'),
+      meta: t('draw.meta'),
+    },
+    type: {
+      index: t('type.index'),
+      title: t('type.title'),
+      body: t('type.body'),
+      meta: t('type.meta'),
+      sentence: t('type.sentence'),
+      swatch: t('type.swatch'),
+    },
+    driftA: {
+      index: t('driftA.index'),
+      title: t('driftA.title'),
+      body: t('driftA.body'),
+      meta: t('driftA.meta'),
+      filename: t('driftA.filename'),
+    },
+    driftB: {
+      index: t('driftB.index'),
+      title: t('driftB.title'),
+      body: t('driftB.body'),
+      meta: t('driftB.meta'),
+      wordmarkSuffix: t('driftB.wordmarkSuffix'),
+      location: t('driftB.location'),
+      madeByHand: t('driftB.madeByHand'),
+    },
+  } as const;
+
   return (
     <>
       <Hero />
@@ -55,7 +106,7 @@ export default async function StudioLandingPage({params}: Props) {
       <ManifestoSection />
 
       {/* Scroll-reveal sequence — no fixed chrome, no fullscreen pinning */}
-      <LandingStage />
+      <LandingStage dict={dict} />
 
       <StackCloud
         groups={[

@@ -2,6 +2,7 @@
 
 import {useState, type FormEvent, type ReactNode} from 'react';
 import {AnimatePresence, motion} from 'motion/react';
+import {useTranslations} from 'next-intl';
 
 type Currency = 'KES' | 'USD';
 
@@ -14,21 +15,6 @@ const focus =
 const onPrimary = 'text-neutral-950';
 const input =
   'w-full rounded-lg border border-foreground/20 bg-background px-4 py-3 text-sm text-foreground placeholder:text-foreground/40 outline-none transition focus:border-primary focus:ring-4 focus:ring-primary/20';
-
-const states = [
-  'Not started yet',
-  'In development',
-  'Live in production',
-  'Partly failed',
-  'Fully failed or abandoned',
-];
-const engagements = [
-  'Embedded team',
-  'Project handover',
-  'Rescue and repair',
-  'Retainer',
-  'Not sure yet',
-];
 
 function Field({
   label,
@@ -52,6 +38,10 @@ export default function SubmitProject({
 }: {
   onPay: (invoiceNumber: string, currency: Currency) => void;
 }) {
+  const t = useTranslations('Outsource.submit');
+  const states = t.raw('states') as string[];
+  const engagements = t.raw('engagements') as string[];
+
   const [status, setStatus] = useState<'idle' | 'loading' | 'done'>('idle');
   const [invoice, setInvoice] = useState('');
   const [currency, setCurrency] = useState<Currency>('KES');
@@ -62,7 +52,7 @@ export default function SubmitProject({
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!consent) {
-      setError('Please accept the terms to continue.');
+      setError(t('errors.consent'));
       return;
     }
     setError(null);
@@ -76,17 +66,13 @@ export default function SubmitProject({
       });
       const data = await res.json().catch(() => null);
       if (!res.ok || !data?.invoiceNumber) {
-        throw new Error(
-          data?.error ?? 'We could not submit your project. Try again.'
-        );
+        throw new Error(data?.error ?? t('errors.submit'));
       }
       setCurrency(body.currency === 'USD' ? 'USD' : 'KES');
       setInvoice(data.invoiceNumber);
       setStatus('done');
     } catch (err) {
-      setError(
-        err instanceof Error ? err.message : 'Something went wrong. Try again.'
-      );
+      setError(err instanceof Error ? err.message : t('errors.generic'));
       setStatus('idle');
     }
   }
@@ -108,9 +94,7 @@ export default function SubmitProject({
   }
 
   return (
-    <AnimatePresence
-      mode="wait"
-      initial={false}>
+    <AnimatePresence mode="wait" initial={false}>
       {status !== 'done' ? (
         <motion.form
           key="form"
@@ -121,15 +105,10 @@ export default function SubmitProject({
           exit={{opacity: 0, y: -8}}
           transition={{duration: 0.25}}
           className="grid gap-4 sm:grid-cols-2">
-          <Field label="Full name">
-            <input
-              className={input}
-              name="name"
-              required
-              autoComplete="name"
-            />
+          <Field label={t('fields.name')}>
+            <input className={input} name="name" required autoComplete="name" />
           </Field>
-          <Field label="Email">
+          <Field label={t('fields.email')}>
             <input
               className={input}
               name="email"
@@ -138,14 +117,14 @@ export default function SubmitProject({
               autoComplete="email"
             />
           </Field>
-          <Field label="Organisation (optional)">
+          <Field label={t('fields.organisation')}>
             <input
               className={input}
               name="organisation"
               autoComplete="organization"
             />
           </Field>
-          <Field label="Phone (optional)">
+          <Field label={t('fields.phone')}>
             <input
               className={input}
               name="phone"
@@ -155,62 +134,39 @@ export default function SubmitProject({
             />
           </Field>
 
-          <Field
-            label="Project title"
-            className="sm:col-span-2">
-            <input
-              className={input}
-              name="title"
-              required
-              maxLength={160}
-            />
+          <Field label={t('fields.title')} className="sm:col-span-2">
+            <input className={input} name="title" required maxLength={160} />
           </Field>
-          <Field label="Where is the project today?">
-            <select
-              className={input}
-              name="state"
-              required
-              defaultValue="">
-              <option
-                value=""
-                disabled>
-                Choose one
+          <Field label={t('fields.state')}>
+            <select className={input} name="state" required defaultValue="">
+              <option value="" disabled>
+                {t('fields.chooseOne')}
               </option>
               {states.map((s) => (
                 <option key={s}>{s}</option>
               ))}
             </select>
           </Field>
-          <Field label="How would you like to work with us?">
-            <select
-              className={input}
-              name="engagement"
-              required
-              defaultValue="">
-              <option
-                value=""
-                disabled>
-                Choose one
+          <Field label={t('fields.engagement')}>
+            <select className={input} name="engagement" required defaultValue="">
+              <option value="" disabled>
+                {t('fields.chooseOne')}
               </option>
               {engagements.map((s) => (
                 <option key={s}>{s}</option>
               ))}
             </select>
           </Field>
-          <Field
-            label="What needs doing?"
-            className="sm:col-span-2">
+          <Field label={t('fields.description')} className="sm:col-span-2">
             <textarea
               className={`${input} min-h-36 resize-y`}
               name="description"
               required
               maxLength={4000}
-              placeholder="What the product is, what works, what does not, and what you want from us."
+              placeholder={t('fields.descriptionPlaceholder')}
             />
           </Field>
-          <Field
-            label="Repository or website (optional)"
-            className="sm:col-span-2">
+          <Field label={t('fields.link')} className="sm:col-span-2">
             <input
               className={input}
               name="link"
@@ -218,7 +174,7 @@ export default function SubmitProject({
               placeholder="https://"
             />
           </Field>
-          <Field label="Budget (optional)">
+          <Field label={t('fields.budget')}>
             <input
               className={input}
               name="budget"
@@ -228,24 +184,16 @@ export default function SubmitProject({
               step="any"
             />
           </Field>
-          <Field label="Currency">
-            <select
-              className={input}
-              name="currency"
-              defaultValue="KES">
+          <Field label={t('fields.currency')}>
+            <select className={input} name="currency" defaultValue="KES">
               <option value="KES">KES</option>
               <option value="USD">USD</option>
             </select>
           </Field>
-          <Field label="Target date (optional)">
-            <input
-              className={input}
-              name="deadline"
-              type="date"
-            />
+          <Field label={t('fields.deadline')}>
+            <input className={input} name="deadline" type="date" />
           </Field>
 
-          {/* Honeypot: real people never see or fill this */}
           <input
             type="text"
             name="website_url"
@@ -262,11 +210,7 @@ export default function SubmitProject({
               onChange={(e) => setConsent(e.target.checked)}
               className="mt-0.5 h-4 w-4 accent-primary"
             />
-            <span className={muted}>
-              I agree to the terms above and to Khalai Studio processing this
-              information to scope my project, in line with Kenya’s Data
-              Protection Act, 2019.
-            </span>
+            <span className={muted}>{t('consent')}</span>
           </label>
 
           <AnimatePresence>
@@ -287,9 +231,7 @@ export default function SubmitProject({
             disabled={status === 'loading'}
             whileTap={{scale: 0.98}}
             className={`rounded-lg bg-primary px-6 py-3.5 text-sm font-semibold transition-colors hover:bg-accent disabled:opacity-60 sm:col-span-2 ${onPrimary} ${focus}`}>
-            {status === 'loading'
-              ? 'Submitting…'
-              : 'Submit project and get my invoice number'}
+            {status === 'loading' ? t('submitting') : t('submit')}
           </motion.button>
         </motion.form>
       ) : (
@@ -300,7 +242,7 @@ export default function SubmitProject({
           exit={{opacity: 0}}
           transition={{duration: 0.4, ease}}
           className="rounded-2xl border border-foreground/10 bg-paper p-6 sm:p-8">
-          <p className={muted}>Project received. Your invoice number is</p>
+          <p className={muted}>{t('done.received')}</p>
           <p
             aria-label={invoice}
             className="mt-3 break-all font-mono text-3xl font-semibold tracking-tight sm:text-5xl">
@@ -317,28 +259,26 @@ export default function SubmitProject({
             ))}
           </p>
           <p className={`mt-5 max-w-lg text-[15px] leading-relaxed ${muted}`}>
-            Keep this number. We will email a scoped quote to the address you
-            gave, quoting it. Once you have the amount, pay with this number
-            below.
+            {t('done.keep')}
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <button
               type="button"
               onClick={() => onPay(invoice, currency)}
               className={`rounded-lg bg-primary px-6 py-3 text-sm font-semibold transition-colors hover:bg-accent ${onPrimary} ${focus}`}>
-              Continue to payment
+              {t('done.continueToPayment')}
             </button>
             <button
               type="button"
               onClick={copy}
               className={`rounded-lg border border-foreground/15 px-6 py-3 text-sm font-semibold transition-colors hover:border-primary ${focus}`}>
-              {copied ? 'Copied' : 'Copy number'}
+              {copied ? t('done.copied') : t('done.copy')}
             </button>
             <button
               type="button"
               onClick={reset}
               className={`px-3 py-3 text-sm ${muted} underline ${focus}`}>
-              Submit another project
+              {t('done.reset')}
             </button>
           </div>
         </motion.div>

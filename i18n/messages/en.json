@@ -1,8 +1,674 @@
 {
   "Meta": {
-    "title": "Khalai",
-    "description": "Created by sautis app"
+  "title": "Khalai | Web Design & Development Studio in Nairobi, Kenya",
+  "description": "Khalai is a Nairobi design and development studio building fast, modern websites and brands for Kenyan businesses. Get a free quote today."
+},
+"Chat": {
+  "header": {
+    "title": "Khalai Support",
+    "subtitle": "Typically replies in minutes"
   },
+  "messages": {
+    "greeting": "Hi 👋 I'm Khalai Assistant.",
+    "intro": "Are you looking to start a project or get support?",
+    "afterUserMessage": "Thanks! I'll pass this to the team. If you'd like a reply, drop your email below — otherwise reach us instantly on WhatsApp.",
+    "afterQuickReply": "Got it. Leave your email and message below and we'll reply within 24h."
+  },
+  "quickReplies": {
+    "startProject": "I'd like to start a project",
+    "support": "I need support",
+    "pricing": "Pricing question",
+    "somethingElse": "Something else"
+  },
+  "form": {
+    "emailPlaceholder": "Your email *",
+    "namePlaceholder": "Your name",
+    "messagePlaceholder": "Message *",
+    "defaultSubject": "Chat widget enquiry",
+    "consent": "I agree to the <terms>Terms</terms> and <privacy>Privacy Policy</privacy>",
+    "send": "Send message",
+    "sending": "Sending…",
+    "yourEmail": "your email",
+    "success": "Thanks! Your message is on its way. We'll reply to <email/> shortly.",
+    "errors": {
+      "generic": "Something went wrong"
+    }
+  },
+  "input": {
+    "placeholder": "Type a message…"
+  },
+  "whatsapp": {
+    "button": "Chat on WhatsApp",
+    "message": "Hi! I'd like to chat about a project."
+  },
+  "aria": {
+    "open": "Open chat",
+    "close": "Close chat",
+    "send": "Send",
+    "dialogLabel": "Chat with us"
+  }
+},
+  "Start": {
+  "meta": {
+    "title": "Start a project"
+  },
+  "header": {
+    "title": "Start a project",
+    "subtitle": "Six quick questions. About two minutes."
+  },
+  "nav": {
+    "back": "Back",
+    "continue": "Continue",
+    "submit": "Submit project",
+    "sending": "Sending…",
+    "progress": "{current} / {total}"
+  },
+  "review": {
+    "title": "Review",
+    "question": "Ready to send?",
+    "hint": "Check the details below.",
+    "contact": "Contact",
+    "empty": "—"
+  },
+  "audienceValues": {
+    "beginner": "New to tech",
+    "some": "Some basics",
+    "confident": "Tech-savvy"
+  },
+  "errors": {
+    "submissionFailed": "Submission failed",
+    "required": "This field is required.",
+    "invalidEmail": "Enter a valid email address.",
+    "invalidUrl": "Enter a valid URL, or leave it blank.",
+    "invalidPhone": "Enter a valid phone number."
+  },
+  "url": {
+    "placeholder": "example.co.ke",
+    "hint": "Leave blank if you don't have one yet."
+  },
+  "steps": {
+    "audience": {
+      "title": "About you",
+      "question": {
+        "beginner": "How comfortable are you with technology?",
+        "some": "How comfortable are you with technology?",
+        "confident": "How comfortable are you with technology?"
+      },
+      "hint": {
+        "beginner": "There's no wrong answer — this just helps us explain things the right way.",
+        "some": "There's no wrong answer — this just helps us explain things the right way.",
+        "confident": "There's no wrong answer — this just helps us explain things the right way."
+      },
+      "options": {
+        "beginner": {
+          "label": "I'm new to this",
+          "hint": "Plain language, no jargon, step-by-step guidance"
+        },
+        "some": {
+          "label": "I know some basics",
+          "hint": "I use apps and websites daily but not technical"
+        },
+        "confident": {
+          "label": "I'm tech-savvy",
+          "hint": "Comfortable with technical terms and details"
+        }
+      }
+    },
+    "projectType": {
+      "title": "Project",
+      "question": {
+        "beginner": "What do you want to build?",
+        "some": "What kind of project is this?",
+        "confident": "What type of solution are you building?"
+      },
+      "hint": {
+        "beginner": "Pick whatever sounds closest. You can describe it in your own words next.",
+        "some": "Pick the closest match. Add more detail in the next step.",
+        "confident": "Choose the primary category. You can add nuance later."
+      },
+      "groups": {
+        "business": "Business & commerce",
+        "money": "Money & payments",
+        "education": "Education",
+        "farming": "Farming & environment",
+        "community": "Community & services",
+        "other": "Something else"
+      },
+      "options": {
+        "local-shop": {
+          "label": "Online shop for my business",
+          "hint": "Sell products online, take orders, M-Pesa payment"
+        },
+        "booking": {
+          "label": "Bookings & appointments",
+          "hint": "Let customers book time with you"
+        },
+        "invoicing": {
+          "label": "Invoices & receipts",
+          "hint": "Send bills and track who has paid"
+        },
+        "loyalty": {
+          "label": "Customer loyalty program",
+          "hint": "Reward repeat customers"
+        },
+        "fintech": {
+          "label": "Fintech solution",
+          "hint": "Payments, wallets, loans, savings groups (chama)"
+        },
+        "mpesa": {
+          "label": "M-Pesa or mobile money",
+          "hint": "Accept or send money via phone"
+        },
+        "sacco": {
+          "label": "SACCO or chama management",
+          "hint": "Track member contributions and loans"
+        },
+        "payroll": {
+          "label": "Payroll & staff payments",
+          "hint": "Pay employees on time, calculate deductions"
+        },
+        "school-portal": {
+          "label": "School portal",
+          "hint": "For students, parents, and teachers"
+        },
+        "lms": {
+          "label": "Online learning platform",
+          "hint": "Courses, videos, quizzes, certificates"
+        },
+        "school-fees": {
+          "label": "School fees tracking",
+          "hint": "Record payments per student, send reminders"
+        },
+        "exam-bank": {
+          "label": "Exam question bank",
+          "hint": "Store and reuse past exams"
+        },
+        "agritech": {
+          "label": "Agritech solution",
+          "hint": "Help farmers track crops, weather, or market prices"
+        },
+        "farm-market": {
+          "label": "Farm-to-market platform",
+          "hint": "Connect farmers directly with buyers"
+        },
+        "livestock": {
+          "label": "Livestock management",
+          "hint": "Track animals, breeding, health records"
+        },
+        "solar": {
+          "label": "Solar energy solution",
+          "hint": "Solar sales, installation tracking, monitoring"
+        },
+        "water": {
+          "label": "Water & irrigation",
+          "hint": "Monitor tanks, irrigation schedules"
+        },
+        "health": {
+          "label": "Clinic or pharmacy system",
+          "hint": "Patient records, prescriptions, stock"
+        },
+        "transport": {
+          "label": "Transport & logistics",
+          "hint": "Track vehicles, deliveries, drivers"
+        },
+        "property": {
+          "label": "Property & rentals",
+          "hint": "List houses, collect rent, track tenants"
+        },
+        "events": {
+          "label": "Events & ticketing",
+          "hint": "Sell tickets, check in guests"
+        },
+        "ngo": {
+          "label": "NGO or community project",
+          "hint": "Track beneficiaries, donations, reports"
+        },
+        "other": {
+          "label": "Other — I will describe it",
+          "hint": "We will ask for a short description"
+        }
+      }
+    },
+    "projectTypeOther": {
+      "title": "Describe it",
+      "question": {
+        "beginner": "Tell us in your own words what you want",
+        "some": "Describe your project",
+        "confident": "Describe the solution in a sentence or two"
+      },
+      "hint": {
+        "beginner": "Example: \"I want a website where my customers can order and pay using M-Pesa.\"",
+        "some": "A short description is fine.",
+        "confident": "Include the core value proposition if you can."
+      },
+      "placeholder": "Describe it in your own words…"
+    },
+    "goal": {
+      "title": "Goal",
+      "question": {
+        "beginner": "What do you want this to do for you?",
+        "some": "What is the main goal?",
+        "confident": "Primary objective?"
+      },
+      "hint": {
+        "beginner": "Think about the problem you want solved, not the features.",
+        "some": "What outcome matters most?",
+        "confident": "Primary success metric or outcome."
+      },
+      "options": {
+        "new-product": {
+          "label": "Start something new",
+          "hint": "Launch a product or service"
+        },
+        "grow": {
+          "label": "Grow my current business",
+          "hint": "More customers, more sales"
+        },
+        "save-time": {
+          "label": "Save time on manual work",
+          "hint": "Replace paper, spreadsheets, WhatsApp"
+        },
+        "reach": {
+          "label": "Reach more people",
+          "hint": "Go beyond my current location"
+        },
+        "organize": {
+          "label": "Organize my records",
+          "hint": "Stop losing data in notebooks"
+        },
+        "other-goal": {
+          "label": "Something else",
+          "hint": ""
+        }
+      }
+    },
+    "scope": {
+      "title": "Scope",
+      "question": {
+        "beginner": "What parts do you need help with?",
+        "some": "Which parts do you need?",
+        "confident": "Required capabilities?"
+      },
+      "hint": {
+        "beginner": "Pick as many as you think you need — we'll help you decide.",
+        "some": "Pick as many as apply.",
+        "confident": "Select all that apply."
+      },
+      "options": {
+        "design": {
+          "label": "Design",
+          "hint": "How it looks and feels"
+        },
+        "frontend": {
+          "label": "Customer-facing app",
+          "hint": "What your users see and use"
+        },
+        "backend": {
+          "label": "Backend system",
+          "hint": "Data, accounts, business logic"
+        },
+        "mobile": {
+          "label": "Mobile app",
+          "hint": "Android and/or iOS"
+        },
+        "payments": {
+          "label": "Payments",
+          "hint": "M-Pesa, card, bank"
+        },
+        "data": {
+          "label": "Reports & analytics",
+          "hint": "Dashboards and insights"
+        },
+        "hosting": {
+          "label": "Hosting & deployment",
+          "hint": "Servers, domains, SSL"
+        },
+        "support": {
+          "label": "Training & support",
+          "hint": "Teach your team how to use it"
+        }
+      }
+    },
+    "platform": {
+      "title": "Platform",
+      "question": {
+        "beginner": "Where will people use it?",
+        "some": "Where should it work?",
+        "confident": "Target platforms?"
+      },
+      "hint": {
+        "beginner": "Most projects start with a website — it's the cheapest and quickest to launch.",
+        "some": "Pick all that apply.",
+        "confident": "Select all target platforms."
+      },
+      "options": {
+        "web": {
+          "label": "Website",
+          "hint": "Works in any browser"
+        },
+        "android": {
+          "label": "Android app",
+          "hint": "Play Store"
+        },
+        "ios": {
+          "label": "iPhone app",
+          "hint": "App Store"
+        },
+        "ussd": {
+          "label": "USSD / SMS",
+          "hint": "Works on any phone"
+        },
+        "whatsapp": {
+          "label": "WhatsApp bot",
+          "hint": "Chat with customers"
+        },
+        "offline": {
+          "label": "Works without internet",
+          "hint": "Rural areas, low data"
+        }
+      }
+    },
+    "budget": {
+      "title": "Budget",
+      "question": {
+        "beginner": "How much are you thinking of spending?",
+        "some": "What is your budget range?",
+        "confident": "Budget bracket?"
+      },
+      "hint": {
+        "beginner": "It's okay to say you're not sure — we'll help you figure it out.",
+        "some": "Rough estimate is fine.",
+        "confident": "Total engagement budget."
+      },
+      "options": {
+        "lt-50k": { "label": "Under KES 50,000", "hint": "" },
+        "50-200k": { "label": "KES 50,000 – 200,000", "hint": "" },
+        "200-500k": { "label": "KES 200,000 – 500,000", "hint": "" },
+        "gt-500k": { "label": "Over KES 500,000", "hint": "" },
+        "unsure": { "label": "I'm not sure yet", "hint": "" }
+      }
+    },
+    "timeline": {
+      "title": "Timeline",
+      "question": {
+        "beginner": "When do you need it ready?",
+        "some": "When do you need it?",
+        "confident": "Target delivery window?"
+      },
+      "hint": {
+        "beginner": "",
+        "some": "",
+        "confident": ""
+      },
+      "options": {
+        "asap": { "label": "As soon as possible", "hint": "" },
+        "1-3mo": { "label": "In 1–3 months", "hint": "" },
+        "3-6mo": { "label": "In 3–6 months", "hint": "" },
+        "flex": { "label": "Flexible", "hint": "" }
+      }
+    },
+    "website": {
+      "title": "Existing site",
+      "question": {
+        "beginner": "Do you already have a website?",
+        "some": "Do you have an existing website?",
+        "confident": "Existing website URL?"
+      },
+      "hint": {
+        "beginner": "If you're not sure, just leave it blank — we'll help you check.",
+        "some": "Optional. Include the full link (https://…).",
+        "confident": "Optional. Full URL including protocol."
+      }
+    },
+    "contact": {
+      "title": "Contact",
+      "question": {
+        "beginner": "How can we reach you?",
+        "some": "Where can we reach you?",
+        "confident": "Contact details?"
+      },
+      "hint": {
+        "beginner": "",
+        "some": "",
+        "confident": ""
+      },
+      "fields": {
+        "name": "Name",
+        "email": "Email",
+        "phone": "Phone (optional)"
+      }
+    }
+  }
+}
+,
+
+  "Outsource": {
+    "hero": {
+      "headline": ["Hand", "us", "the", "work,", "even", "the", "half-built", "kind."],
+      "body": "Collaborate with us as a team, agency or organisation: embedded in your sprint, on a fixed-scope project, or to rescue a product that stalled. Pay by M-Pesa or card, whatever state the product is in.",
+      "ctaSubmit": "Submit a project",
+      "ctaPay": "Pay an invoice"
+    },
+    "audience": "We work with agencies, startups, NGOs, public bodies, in-house engineering teams and independent studios, in Kenya and abroad.",
+    "models": {
+      "title": "Four ways to work with us",
+      "intro": "Pick the shape that fits your team. We can change it as the work changes.",
+      "items": [
+        {
+          "title": "Embedded team",
+          "summary": "Our people work inside your team, on your board, in your standups.",
+          "body": "Designers and engineers join your sprint cycle for a fixed period. You set priorities, we deliver against them. Good for agencies short on capacity and product teams with a hiring gap."
+        },
+        {
+          "title": "Project handover",
+          "summary": "You own the brief. We own the build.",
+          "body": "Agree a scope, milestones and a price. We deliver each milestone for review, and you only pay for what has been delivered. Works for organisations, NGOs and startups without an in-house team."
+        },
+        {
+          "title": "Rescue and repair",
+          "summary": "A product that stalled, broke, or never launched.",
+          "body": "We audit what exists, tell you plainly what is salvageable, and fix it in stages. A failed or partial build is a starting point here, not a disqualifier."
+        },
+        {
+          "title": "Retainer",
+          "summary": "A set number of hours each month, reserved for you.",
+          "body": "For maintenance, small features and fast fixes. Unused hours are reported openly, and the arrangement can be paused or ended with notice."
+        }
+      ]
+    },
+    "steps": {
+      "title": "How an engagement runs",
+      "intro": "Four steps, each one agreed in writing before the next begins.",
+      "items": [
+        {
+          "title": "Submit your project",
+          "body": "Fill in the form and get your invoice number straight away. Failed or half-built products are welcome."
+        },
+        {
+          "title": "We scope it in writing",
+          "body": "We email a scope, milestones and a price in KES or USD, quoting your invoice number, before any work starts."
+        },
+        {
+          "title": "Sign and start",
+          "body": "Agreements are signed electronically. We begin on the first milestone."
+        },
+        {
+          "title": "Review and pay per milestone",
+          "body": "Each delivery is reviewed by you. Invoices follow the work delivered, paid below."
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms, in plain language",
+      "intro": "Built for Kenyan law and for partners elsewhere. Your signed agreement is the final word.",
+      "items": [
+        {
+          "title": "Payment is tied to work, not to launch",
+          "body": "You pay for milestones we have delivered. It does not matter whether the product is live, in staging, or has partly or fully failed for reasons outside our delivered scope. You are never billed for a milestone we have not delivered, and defects in delivered work are fixed within the warranty window stated in your agreement."
+        },
+        {
+          "title": "Written agreements",
+          "body": "Every engagement starts with a services agreement and a scope document, plus a confidentiality agreement where needed. They are signed electronically and name the parties, fees, milestones and how disputes are handled."
+        },
+        {
+          "title": "Ownership of the work",
+          "body": "Intellectual property in delivered work transfers to you once the fees for that scope are paid. Our pre-existing tools and open-source components keep their own licences, which we list for you."
+        },
+        {
+          "title": "Data protection",
+          "body": "We handle personal data in line with Kenya’s Data Protection Act, 2019, and sign data processing terms with you. For partners in the EU or UK we also work to GDPR requirements."
+        },
+        {
+          "title": "Working across borders",
+          "body": "Kenyan law governs by default. International partners can agree a different governing law or arbitration. Fees are quoted in KES or USD, with applicable taxes shown on each invoice. We screen partners for sanctions and money-laundering risk."
+        }
+      ]
+    },
+    "submitSection": {
+      "title": "Submit your project",
+      "intro": "Tell us what you have. You get an invoice number straight away, and we reply with a scoped quote that quotes it."
+    },
+    "paySection": {
+      "title": "Pay an invoice",
+      "intro": "Use the invoice number from your submission. Choose M-Pesa or card and finish on Pesapal’s secure page."
+    },
+    "closing": {
+      "title": "Need something built from scratch instead?",
+      "cards": [
+        {
+          "href": "start",
+          "title": "Start a new project",
+          "body": "Answer a few questions and get a scoped plan."
+        },
+        {
+          "href": "contact",
+          "title": "Talk to us first",
+          "body": "Not sure what you need? Send us a message."
+        }
+      ]
+    },
+    "pay": {
+      "title": "Pay an invoice",
+      "intro": "Secure checkout by Pesapal. We never see or store your card details.",
+      "methodLabel": "Payment method",
+      "mpesa": "M-Pesa",
+      "card": "Card",
+      "fields": {
+        "name": "Full name",
+        "email": "Email",
+        "reference": "Invoice number",
+        "referencePlaceholder": "KS-2026-XXXXXX",
+        "phone": "M-Pesa phone number",
+        "phonePlaceholder": "07XX XXX XXX",
+        "amount": "Amount",
+        "currency": "Currency"
+      },
+      "submit": "Pay with {method}",
+      "submitting": "Opening Pesapal…",
+      "errors": {
+        "amount": "Enter the amount from your invoice.",
+        "payment": "We could not open the payment page. Try again.",
+        "generic": "Something went wrong. Try again."
+      }
+    },
+    "submit": {
+      "fields": {
+        "name": "Full name",
+        "email": "Email",
+        "organisation": "Organisation (optional)",
+        "phone": "Phone (optional)",
+        "title": "Project title",
+        "state": "Where is the project today?",
+        "engagement": "How would you like to work with us?",
+        "description": "What needs doing?",
+        "descriptionPlaceholder": "What the product is, what works, what does not, and what you want from us.",
+        "link": "Repository or website (optional)",
+        "budget": "Budget (optional)",
+        "currency": "Currency",
+        "deadline": "Target date (optional)",
+        "chooseOne": "Choose one"
+      },
+      "states": [
+        "Not started yet",
+        "In development",
+        "Live in production",
+        "Partly failed",
+        "Fully failed or abandoned"
+      ],
+      "engagements": [
+        "Embedded team",
+        "Project handover",
+        "Rescue and repair",
+        "Retainer",
+        "Not sure yet"
+      ],
+      "consent": "I agree to the terms above and to Khalai Studio processing this information to scope my project, in line with Kenya’s Data Protection Act, 2019.",
+      "errors": {
+        "consent": "Please accept the terms to continue.",
+        "submit": "We could not submit your project. Try again.",
+        "generic": "Something went wrong. Try again."
+      },
+      "submit": "Submit project and get my invoice number",
+      "submitting": "Submitting…",
+      "done": {
+        "received": "Project received. Your invoice number is",
+        "keep": "Keep this number. We will email a scoped quote to the address you gave, quoting it. Once you have the amount, pay with this number below.",
+        "continueToPayment": "Continue to payment",
+        "copy": "Copy number",
+        "copied": "Copied",
+        "reset": "Submit another project"
+      }
+    }
+  }
+,
+
+  "Story": {
+    "a11y": { "logo": "Khalai Studio" },
+    "reveal": {
+      "index": "01",
+      "title": "Lines first.",
+      "body": "Before anything is styled, I lay out the guides. Where content sits, where whitespace sits. The skeleton is decided on paper.",
+      "meta": "Structure · Whitespace · Intent",
+      "subtitle": "Design and code, from one person, in Nairobi."
+    },
+    "rotate": {
+      "index": "02",
+      "title": "A grid to hold it.",
+      "body": "Columns, gaps, a container width. The grid is the reason the site feels calm at every screen size.",
+      "meta": "8pt rhythm · Fluid container"
+    },
+    "draw": {
+      "index": "03",
+      "title": "Type, chosen for the job.",
+      "body": "One typeface, maybe two. Sizes and line breaks tuned line-by-line. Type is the tone of voice.",
+      "meta": "Inter · Tuned rhythm"
+    },
+    "type": {
+      "index": "04",
+      "title": "One colour that earns its place.",
+      "body": "Paper, ink, one accent. In Khalai's case, a terracotta borrowed from Kenyan sunsets. It appears rarely and means something each time.",
+      "meta": "Paper · Ink · Terracotta #C8531C",
+      "sentence": "We build by hand, for the long run.",
+      "swatch": "Ink · Paper · Terracotta"
+    },
+    "driftA": {
+      "index": "05",
+      "title": "Hand-written code.",
+      "body": "What I draw, I build. No page builders, no plugin stacks. Readable code that compiles in five years and does not need an upgrade.",
+      "meta": "Next.js · TypeScript · CSS",
+      "filename": "editorial.tsx"
+    },
+    "driftB": {
+      "index": "06",
+      "title": "The site is the work.",
+      "body": "Every project is its own artefact — a small, honest statement about what a website can be when it is made by hand.",
+      "meta": "Khalai Studio · Nairobi",
+      "wordmarkSuffix": " Studio",
+      "location": "Nairobi · Kenya",
+      "madeByHand": "Made by hand"
+    }
+  }
+,
   "NotFound": {
     "eyebrow": "404 · Lost",
     "title": "This page wandered off.",
@@ -2422,9 +3088,9 @@
     "title": "Let's talk.",
     "subtitle": "Whether you are a business in Nairobi, a founder in Lagos, or a company in Berlin looking for a hand-built alternative to a page builder — we should talk. No pitch, no pressure. Just a short conversation and an honest answer.",
     "locationLine": "Nairobi, Kenya · Remote worldwide · GMT+3",
-    "contactEmail": "hello@khalai.studio",
-    "contactWhatsapp": "254700000000",
-    "contactPhone": "+254700000000",
+    "contactEmail": "hello@khalai.co.ke",
+    "contactWhatsapp": "254711511592",
+    "contactPhone": "+254711511592",
 
     "trust": {
       "item1": "Replies within 1 business day",
@@ -2443,7 +3109,7 @@
       "sending": "Sending…",
       "success": "Message received.",
       "successBody": "Thank you. We will reply to your email within one business day.",
-      "errorGeneric": "Something went wrong. Please try again, or email hello@khalai.studio.",
+      "errorGeneric": "Something went wrong. Please try again, or email hello@khalai.co.ke.",
       "optional": "optional",
       "namePlaceholder": "Jane Doe",
       "emailPlaceholder": "jane@example.com",

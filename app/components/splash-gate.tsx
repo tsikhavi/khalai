@@ -1,16 +1,12 @@
 'use client';
 
 import {useEffect, useState} from 'react';
+import {AnimatePresence, motion} from 'framer-motion';
 import Loading from '@/[locale]/loading';
 
-/**
- * Reusable splash overlay. Renders the branded loading screen in a
- * full-viewport portal-like wrapper.
- *
- * Used in two places:
- *   1. `<SplashGate>` — first-visit session splash
- *   2. Navbar — plays while the locale is switching
- */
+const KEY = 'khalai-splash-seen';
+
+/** Reusable overlay (still used by the navbar for locale switching). */
 export function SplashOverlay() {
   return (
     <div className="fixed inset-0 z-100">
@@ -20,22 +16,39 @@ export function SplashOverlay() {
 }
 
 export function SplashGate({children}: {children: React.ReactNode}) {
-  const [ready, setReady] = useState(false);
+  // Start visible so first-time visitors never see a flash of the page.
+  const [show, setShow] = useState(true);
 
   useEffect(() => {
-    const seen = sessionStorage.getItem('khalai-splash-seen');
-
-    if (seen) {
-      const t = setTimeout(() => setReady(true), 0);
-      return () => clearTimeout(t);
+    let seen = false;
+    try {
+      seen = !!sessionStorage.getItem(KEY);
+      sessionStorage.setItem(KEY, '1');
+    } catch {
+      /* storage blocked: treat as first visit */
     }
 
-    sessionStorage.setItem('khalai-splash-seen', '1');
-
-    const t = setTimeout(() => setReady(true), 2400);
+    const t = setTimeout(() => setShow(false), seen ? 0 : 2400);
     return () => clearTimeout(t);
   }, []);
 
-  if (!ready) return <SplashOverlay />;
-  return <>{children}</>;
+  return (
+    <>
+      {/* Real content is ALWAYS in the server HTML */}
+      {children}
+
+      <AnimatePresence>
+        {show && (
+          <motion.div
+            key="splash"
+            className="splash-overlay fixed inset-0 z-100"
+            initial={{opacity: 1}}
+            exit={{opacity: 0}}
+            transition={{duration: 0.4}}>
+            <Loading />
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
 }

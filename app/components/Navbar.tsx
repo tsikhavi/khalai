@@ -775,7 +775,7 @@ const Navbar: React.FC = () => {
                     duration: 0.8,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="font-serif text-3xl font-semibold tracking-tight md:text-4xl">
+                  className={`${audiowide.className} font-serif text-3xl font-semibold tracking-tight md:text-4xl`}>
                   {t('mega.studioMarkPrimary')}
                   <span className="text-foreground/40">
                     {' '}
