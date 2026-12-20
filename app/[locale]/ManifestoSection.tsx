@@ -26,7 +26,57 @@ const STAGE_ANCHORS = [
 
 export function ManifestoSection() {
   const t = useTranslations('Studio.manifesto');
+  const ts = useTranslations('Story');
   const [stageOpen, setStageOpen] = useState(false);
+
+  const dict = {
+    a11y: {
+      logo: ts('a11y.logo'),
+    },
+    reveal: {
+      index: ts('reveal.index'),
+      title: ts('reveal.title'),
+      body: ts('reveal.body'),
+      meta: ts('reveal.meta'),
+      subtitle: ts('reveal.subtitle'),
+    },
+    rotate: {
+      index: ts('rotate.index'),
+      title: ts('rotate.title'),
+      body: ts('rotate.body'),
+      meta: ts('rotate.meta'),
+    },
+    draw: {
+      index: ts('draw.index'),
+      title: ts('draw.title'),
+      body: ts('draw.body'),
+      meta: ts('draw.meta'),
+    },
+    type: {
+      index: ts('type.index'),
+      title: ts('type.title'),
+      body: ts('type.body'),
+      meta: ts('type.meta'),
+      sentence: ts('type.sentence'),
+      swatch: ts('type.swatch'),
+    },
+    driftA: {
+      index: ts('driftA.index'),
+      title: ts('driftA.title'),
+      body: ts('driftA.body'),
+      meta: ts('driftA.meta'),
+      filename: ts('driftA.filename'),
+    },
+    driftB: {
+      index: ts('driftB.index'),
+      title: ts('driftB.title'),
+      body: ts('driftB.body'),
+      meta: ts('driftB.meta'),
+      wordmarkSuffix: ts('driftB.wordmarkSuffix'),
+      location: ts('driftB.location'),
+      madeByHand: ts('driftB.madeByHand'),
+    },
+  } as const;
 
   return (
     <RevealSection
@@ -64,7 +114,6 @@ export function ManifestoSection() {
                       if (!stageOpen) {
                         e.preventDefault();
                         setStageOpen(true);
-                        // Let the stage mount, then scroll
                         requestAnimationFrame(() => {
                           requestAnimationFrame(() => {
                             document
@@ -89,7 +138,6 @@ export function ManifestoSection() {
           ))}
         </div>
 
-        {/* Fold button */}
         <div className="mt-14 flex flex-col items-center gap-4 border-t border-neutral-200 pt-10 dark:border-neutral-800">
           <p className="max-w-md text-center text-sm leading-relaxed text-neutral-500 dark:text-neutral-400">
             {t('stageHint')}
@@ -119,7 +167,6 @@ export function ManifestoSection() {
         </div>
       </div>
 
-      {/* Foldable stage */}
       <AnimatePresence initial={false}>
         {stageOpen && (
           <motion.div
@@ -134,7 +181,7 @@ export function ManifestoSection() {
             }}
             className="overflow-hidden">
             <div className="border-t border-neutral-200 dark:border-neutral-800">
-              <LandingStage />
+              <LandingStage dict={dict} />
             </div>
           </motion.div>
         )}

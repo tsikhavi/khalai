@@ -1,7 +1,7 @@
 'use client';
 
 import {useRef, type ReactNode} from 'react';
-import {motion, useScroll, type MotionValue} from 'motion/react';
+import {useScroll, type MotionValue} from 'motion/react';
 
 type Props = {
   id?: string;

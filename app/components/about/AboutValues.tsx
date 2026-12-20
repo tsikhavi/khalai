@@ -2,8 +2,8 @@
 
 import {motion, useTransform, type MotionValue} from 'motion/react';
 import {ScrollBookSection} from './ScrollBookSection';
-import { ValuesIllustration } from './illustrations/ValuesIllustration';
-import { SectionIllustration } from './SectionIllustration';
+import {ValuesIllustration} from './illustrations/ValuesIllustration';
+import {SectionIllustration} from './SectionIllustration';
 
 function ValueCard({
   index,
@@ -37,6 +37,49 @@ function ValueCard({
   );
 }
 
+function ValuesInner({
+  progress,
+  heading,
+  items,
+}: {
+  progress: MotionValue<number>;
+  heading: string;
+  items: {key: string; title: string; body: string}[];
+}) {
+  const headingOpacity = useTransform(progress, [0.02, 0.15], [0, 1]);
+  const headingY = useTransform(progress, [0.02, 0.15], [24, 0]);
+
+  return (
+    <>
+      <SectionIllustration progress={progress} position="background">
+        <div className="flex h-full items-center justify-center text-neutral-200 dark:text-neutral-800">
+          <ValuesIllustration />
+        </div>
+      </SectionIllustration>
+
+      <div className="relative z-10 mx-auto flex h-full max-w-5xl flex-col justify-center px-6">
+        <motion.h2
+          style={{opacity: headingOpacity, y: headingY}}
+          className="mb-10 text-3xl font-semibold tracking-tight md:text-4xl">
+          {heading}
+        </motion.h2>
+
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {items.map((item, i) => (
+            <ValueCard
+              key={item.key}
+              index={i}
+              title={item.title}
+              body={item.body}
+              progress={progress}
+            />
+          ))}
+        </div>
+      </div>
+    </>
+  );
+}
+
 export function AboutValues({
   heading,
   items,
@@ -46,38 +89,9 @@ export function AboutValues({
 }) {
   return (
     <ScrollBookSection length={2.5}>
-      {(progress) => {
-        const headingOpacity = useTransform(progress, [0.02, 0.15], [0, 1]);
-        const headingY = useTransform(progress, [0.02, 0.15], [24, 0]);
-
-        return (
-          <div className="mx-auto flex h-full max-w-5xl flex-col justify-center px-6">
-            <motion.h2
-              style={{opacity: headingOpacity, y: headingY}}
-              className="mb-10 text-3xl font-semibold tracking-tight md:text-4xl">
-              {heading}
-            </motion.h2>
-
-            <SectionIllustration progress={progress} position="background">
-  <div className="flex h-full items-center justify-center text-neutral-200 dark:text-neutral-800">
-    <ValuesIllustration />
-  </div>
-</SectionIllustration>
-
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {items.map((item, i) => (
-                <ValueCard
-                  key={item.key}
-                  index={i}
-                  title={item.title}
-                  body={item.body}
-                  progress={progress}
-                />
-              ))}
-            </div>
-          </div>
-        );
-      }}
+      {(progress) => (
+        <ValuesInner progress={progress} heading={heading} items={items} />
+      )}
     </ScrollBookSection>
   );
 }

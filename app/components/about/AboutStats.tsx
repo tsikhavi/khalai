@@ -2,8 +2,8 @@
 
 import {motion, useTransform, type MotionValue} from 'motion/react';
 import {ScrollBookSection} from './ScrollBookSection';
-import { StatsIllustration } from './illustrations/StatsIllustration';
-import { SectionIllustration } from './SectionIllustration';
+import {StatsIllustration} from './illustrations/StatsIllustration';
+import {SectionIllustration} from './SectionIllustration';
 
 function StatItem({
   index,
@@ -33,6 +33,45 @@ function StatItem({
   );
 }
 
+function StatsInner({
+  progress,
+  stats,
+}: {
+  progress: MotionValue<number>;
+  stats: {key: string; value: string; label: string}[];
+}) {
+  const headingOpacity = useTransform(progress, [0.05, 0.2], [0, 1]);
+
+  return (
+    <>
+      <SectionIllustration progress={progress} position="background">
+        <div className="flex h-full items-center justify-center text-neutral-200/60 dark:text-neutral-800/60">
+          <StatsIllustration />
+        </div>
+      </SectionIllustration>
+
+      <div className="relative z-10 mx-auto flex h-full max-w-5xl flex-col justify-center px-6">
+        <motion.p
+          style={{opacity: headingOpacity}}
+          className="mb-10 text-sm tracking-widest text-neutral-500 uppercase">
+          By the numbers
+        </motion.p>
+        <div className="grid grid-cols-2 gap-6 sm:grid-cols-4">
+          {stats.map(({key, value, label}, i) => (
+            <StatItem
+              key={key}
+              index={i}
+              value={value}
+              label={label}
+              progress={progress}
+            />
+          ))}
+        </div>
+      </div>
+    </>
+  );
+}
+
 export function AboutStats({
   stats,
 }: {
@@ -40,36 +79,7 @@ export function AboutStats({
 }) {
   return (
     <ScrollBookSection length={1.5}>
-      {(progress) => {
-        const headingOpacity = useTransform(progress, [0.05, 0.2], [0, 1]);
-
-        return (
-          <>
-          <SectionIllustration progress={progress} position="background">
-  <div className="flex h-full items-center justify-center text-neutral-200/60 dark:text-neutral-800/60">
-    <StatsIllustration />
-  </div>
-</SectionIllustration>
-          <div className="mx-auto flex h-full max-w-5xl flex-col justify-center px-6">
-            <motion.p
-              style={{opacity: headingOpacity}}
-              className="mb-10 text-sm tracking-widest text-neutral-500 uppercase">
-              By the numbers
-            </motion.p>
-            <div className="grid grid-cols-2 gap-6 sm:grid-cols-4">
-              {stats.map(({key, value, label}, i) => (
-                <StatItem
-                  key={key}
-                  index={i}
-                  value={value}
-                  label={label}
-                  progress={progress}
-                />
-              ))}
-            </div>
-          </div></>
-        );
-      }}
+      {(progress) => <StatsInner progress={progress} stats={stats} />}
     </ScrollBookSection>
   );
 }

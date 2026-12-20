@@ -1,6 +1,7 @@
 'use client';
 
 import {useRef} from 'react';
+import {useTranslations} from 'next-intl';
 import {useScroll} from 'motion/react';
 import {
   RevealBlock,
@@ -53,32 +54,48 @@ function StageBlock({id, label, color, children}: BlockProps) {
   );
 }
 
-export function LandingStage() {
+export function LandingStage({
+  dict,
+}: {
+  dict: {
+    a11y: {logo: string};
+    reveal: {index: string; title: string; body: string; meta: string; subtitle: string};
+    rotate: {index: string; title: string; body: string; meta: string};
+    draw: {index: string; title: string; body: string; meta: string};
+    type: {index: string; title: string; body: string; meta: string; sentence: string; swatch: string};
+    driftA: {index: string; title: string; body: string; meta: string; filename: string};
+    driftB: {index: string; title: string; body: string; meta: string; wordmarkSuffix: string; location: string; madeByHand: string};
+  };
+}) {
+  const t = useTranslations('Studio.manifesto.stage');
+
+  const chapterLabel = (number: string, title: string) =>
+    t('chapter', {number, title});
+
   return (
     <div className="relative">
       <div className="mx-auto max-w-5xl px-6 py-16 md:px-16">
         <p className="text-xs uppercase tracking-[0.3em] text-laurel-700 dark:text-laurel-300">
-          From a line to a button
+          {t('eyebrow')}
         </p>
         <h2 className="mt-4 max-w-2xl font-serif text-4xl leading-[1.05] md:text-5xl">
-          Six steps, in this order, every time.
+          {t('title')}
         </h2>
         <p className="mt-4 max-w-xl text-base leading-relaxed text-foreground/70">
-          Scroll through the sequence — each chapter is the argument for the
-          next one. Guides first, then grid, layout, type, colour, and finally
-          code. Nothing skipped, nothing invented.
+          {t('body')}
         </p>
       </div>
 
       {/* 01 · Reveal */}
       <StageBlock
         id="stage-reveal"
-        label="Chapter 01 — Lines first"
+        label={chapterLabel(dict.reveal.index, dict.reveal.title)}
         color={COLORS.block1}>
         {(progress) => (
           <RevealBlock
             progress={progress}
             color={COLORS.block1}
+            dict={dict}
           />
         )}
       </StageBlock>
@@ -86,12 +103,13 @@ export function LandingStage() {
       {/* 02 · Rotate */}
       <StageBlock
         id="stage-rotate"
-        label="Chapter 02 — A grid to hold it"
+        label={chapterLabel(dict.rotate.index, dict.rotate.title)}
         color={COLORS.block2}>
         {(progress) => (
           <RotateBlock
             progress={progress}
             color={COLORS.block2}
+            dict={dict}
           />
         )}
       </StageBlock>
@@ -99,12 +117,13 @@ export function LandingStage() {
       {/* 03 · Draw */}
       <StageBlock
         id="stage-draw"
-        label="Chapter 03 — A layout"
+        label={chapterLabel(dict.draw.index, dict.draw.title)}
         color={COLORS.block3}>
         {(progress) => (
           <DrawBlock
             progress={progress}
             color={COLORS.block3}
+            dict={dict}
           />
         )}
       </StageBlock>
@@ -112,12 +131,13 @@ export function LandingStage() {
       {/* 04 · Type */}
       <StageBlock
         id="stage-type"
-        label="Chapter 04 — Type, chosen for the job"
+        label={chapterLabel(dict.type.index, dict.type.title)}
         color={COLORS.block4}>
         {(progress) => (
           <TypeBlock
             progress={progress}
             color={COLORS.block4}
+            dict={dict}
           />
         )}
       </StageBlock>
@@ -125,12 +145,13 @@ export function LandingStage() {
       {/* 05 · Drift A */}
       <StageBlock
         id="stage-drift-a"
-        label="Chapter 05 — One colour that earns its place"
+        label={chapterLabel(dict.driftA.index, dict.driftA.title)}
         color={COLORS.block5}>
         {(progress) => (
           <DriftBlockA
             progress={progress}
             color={COLORS.block5}
+            dict={dict}
           />
         )}
       </StageBlock>
@@ -138,20 +159,20 @@ export function LandingStage() {
       {/* 06 · Drift B */}
       <StageBlock
         id="stage-drift-b"
-        label="Chapter 06 — Hand-written code"
+        label={chapterLabel(dict.driftB.index, dict.driftB.title)}
         color={COLORS.block6}>
         {(progress) => (
           <DriftBlockB
             progress={progress}
             color={COLORS.block6}
+            dict={dict}
           />
         )}
       </StageBlock>
 
       <div className="mx-auto max-w-5xl px-6 py-16 md:px-16">
         <p className="max-w-xl text-base leading-relaxed text-foreground/70">
-          The method is the same on every project. What changes is the content,
-          the constraints, and the length of the scroll.
+          {t('closing')}
         </p>
       </div>
     </div>

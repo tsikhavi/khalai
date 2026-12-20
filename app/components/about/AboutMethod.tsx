@@ -2,8 +2,8 @@
 
 import {motion, useTransform, type MotionValue} from 'motion/react';
 import {ScrollBookSection} from './ScrollBookSection';
-import { MethodIllustration } from './illustrations/MethodIllustration';
-import { SectionIllustration } from './SectionIllustration';
+import {MethodIllustration} from './illustrations/MethodIllustration';
+import {SectionIllustration} from './SectionIllustration';
 
 function MethodStep({
   index,
@@ -50,6 +50,55 @@ function MethodStep({
   );
 }
 
+function MethodInner({
+  progress,
+  heading,
+  body,
+  steps,
+}: {
+  progress: MotionValue<number>;
+  heading: string;
+  body: string;
+  steps: {key: string; title: string; body: string}[];
+}) {
+  const headerOpacity = useTransform(progress, [0, 0.12, 0.2], [1, 1, 0]);
+  const stepsProgress = useTransform(progress, [0.2, 1], [0, 1]);
+
+  return (
+    <>
+      <SectionIllustration progress={progress} position="right">
+        <div className="flex h-full items-center justify-center text-neutral-300 dark:text-neutral-700">
+          <MethodIllustration />
+        </div>
+      </SectionIllustration>
+
+      <div className="relative z-10 mx-auto flex h-full max-w-5xl flex-col justify-center px-6">
+        <motion.div style={{opacity: headerOpacity}} className="mb-14 max-w-2xl">
+          <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">
+            {heading}
+          </h2>
+          <p className="mt-4 text-neutral-600 dark:text-neutral-400">{body}</p>
+        </motion.div>
+
+        <div className="relative h-64">
+          <ol className="absolute inset-0">
+            {steps.map((step, i) => (
+              <MethodStep
+                key={step.key}
+                index={i}
+                total={steps.length}
+                title={step.title}
+                body={step.body}
+                progress={stepsProgress}
+              />
+            ))}
+          </ol>
+        </div>
+      </div>
+    </>
+  );
+}
+
 export function AboutMethod({
   heading,
   body,
@@ -63,47 +112,14 @@ export function AboutMethod({
     <ScrollBookSection
       length={3}
       className="border-y border-neutral-200 bg-(--paper)/40 dark:border-neutral-800 dark:bg-neutral-950/40">
-      {(progress) => {
-        const headerOpacity = useTransform(progress, [0, 0.12, 0.2], [1, 1, 0]);
-        const stepsProgress = useTransform(progress, [0.2, 1], [0, 1]);
-
-        return (
-          <>
-          <SectionIllustration progress={progress} position="right">
-  <div className="flex h-full items-center justify-center text-neutral-300 dark:text-neutral-700">
-    <MethodIllustration />
-  </div>
-</SectionIllustration>
-
-          <div className="mx-auto flex h-full max-w-5xl flex-col justify-center px-6">
-            <motion.div
-              style={{opacity: headerOpacity}}
-              className="mb-14 max-w-2xl">
-              <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">
-                {heading}
-              </h2>
-              <p className="mt-4 text-neutral-600 dark:text-neutral-400">
-                {body}
-              </p>
-            </motion.div>
-
-            <div className="relative h-64">
-              <ol className="absolute inset-0">
-                {steps.map((step, i) => (
-                  <MethodStep
-                    key={step.key}
-                    index={i}
-                    total={steps.length}
-                    title={step.title}
-                    body={step.body}
-                    progress={stepsProgress}
-                  />
-                ))}
-              </ol>
-            </div>
-          </div></>
-        );
-      }}
+      {(progress) => (
+        <MethodInner
+          progress={progress}
+          heading={heading}
+          body={body}
+          steps={steps}
+        />
+      )}
     </ScrollBookSection>
   );
 }
