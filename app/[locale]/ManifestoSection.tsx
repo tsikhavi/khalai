@@ -30,6 +30,13 @@ export function ManifestoSection() {
   const [stageOpen, setStageOpen] = useState(false);
 
   const dict = {
+    stage: {
+    eyebrow: ts('stage.eyebrow'),
+    title: ts('stage.title'),
+    body: ts('stage.body'),
+    closing: ts('stage.closing'),
+    chapter: ts('stage.chapter'),
+  },
     a11y: {
       logo: ts('a11y.logo'),
     },

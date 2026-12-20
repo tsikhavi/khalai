@@ -11,6 +11,8 @@ import {
   DriftBlockA,
   DriftBlockB,
 } from '../../[locale]/creativity/animations';
+import type {StoryDict} from '@/types/story';
+
 
 const COLORS = {
   block1: '#059f00',
@@ -54,19 +56,7 @@ function StageBlock({id, label, color, children}: BlockProps) {
   );
 }
 
-export function LandingStage({
-  dict,
-}: {
-  dict: {
-    a11y: {logo: string};
-    reveal: {index: string; title: string; body: string; meta: string; subtitle: string};
-    rotate: {index: string; title: string; body: string; meta: string};
-    draw: {index: string; title: string; body: string; meta: string};
-    type: {index: string; title: string; body: string; meta: string; sentence: string; swatch: string};
-    driftA: {index: string; title: string; body: string; meta: string; filename: string};
-    driftB: {index: string; title: string; body: string; meta: string; wordmarkSuffix: string; location: string; madeByHand: string};
-  };
-}) {
+export function LandingStage({dict}: {dict: StoryDict}) {
   const t = useTranslations('Studio.manifesto.stage');
 
   const chapterLabel = (number: string, title: string) =>

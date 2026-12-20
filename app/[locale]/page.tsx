@@ -23,8 +23,6 @@ export async function generateMetadata({params}: Props) {
 }
 
 export default async function StudioLandingPage({params}: Props) {
-  await new Promise((r) => setTimeout(r, 2000));
-
   const {locale} = await params;
   setRequestLocale(locale);
 
@@ -105,7 +103,6 @@ export default async function StudioLandingPage({params}: Props) {
 
       <ManifestoSection />
 
-      {/* Scroll-reveal sequence — no fixed chrome, no fullscreen pinning */}
       <LandingStage dict={dict} />
 
       <StackCloud

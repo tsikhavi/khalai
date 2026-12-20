@@ -623,51 +623,68 @@
 ,
 
   "Story": {
-    "a11y": { "logo": "Khalai Studio" },
-    "reveal": {
-      "index": "01",
-      "title": "Lines first.",
-      "body": "Before anything is styled, I lay out the guides. Where content sits, where whitespace sits. The skeleton is decided on paper.",
-      "meta": "Structure · Whitespace · Intent",
-      "subtitle": "Design and code, from one person, in Nairobi."
-    },
-    "rotate": {
-      "index": "02",
-      "title": "A grid to hold it.",
-      "body": "Columns, gaps, a container width. The grid is the reason the site feels calm at every screen size.",
-      "meta": "8pt rhythm · Fluid container"
-    },
-    "draw": {
-      "index": "03",
-      "title": "Type, chosen for the job.",
-      "body": "One typeface, maybe two. Sizes and line breaks tuned line-by-line. Type is the tone of voice.",
-      "meta": "Inter · Tuned rhythm"
-    },
-    "type": {
-      "index": "04",
-      "title": "One colour that earns its place.",
-      "body": "Paper, ink, one accent. In Khalai's case, a terracotta borrowed from Kenyan sunsets. It appears rarely and means something each time.",
-      "meta": "Paper · Ink · Terracotta #C8531C",
-      "sentence": "We build by hand, for the long run.",
-      "swatch": "Ink · Paper · Terracotta"
-    },
-    "driftA": {
-      "index": "05",
-      "title": "Hand-written code.",
-      "body": "What I draw, I build. No page builders, no plugin stacks. Readable code that compiles in five years and does not need an upgrade.",
-      "meta": "Next.js · TypeScript · CSS",
-      "filename": "editorial.tsx"
-    },
-    "driftB": {
-      "index": "06",
-      "title": "The site is the work.",
-      "body": "Every project is its own artefact — a small, honest statement about what a website can be when it is made by hand.",
-      "meta": "Khalai Studio · Nairobi",
-      "wordmarkSuffix": " Studio",
-      "location": "Nairobi · Kenya",
-      "madeByHand": "Made by hand"
+  "stage": {
+    "eyebrow": "From a line to a button",
+    "title": "Six steps, in this order, every time.",
+    "body": "Scroll through the sequence — each chapter is the argument for the next one. Guides first, then grid, layout, type, colour, and finally code. Nothing skipped, nothing invented.",
+    "closing": "The method is the same on every project. What changes is the content, the constraints, and the length of the scroll.",
+    "chapter": "Chapter {number} — {title}",
+    "chapterLabels": {
+      "reveal": "Reveal",
+      "rotate": "Rotate",
+      "draw": "Draw",
+      "type": "Type",
+      "drift": "Drift",
+      "return": "Return"
     }
+  },
+  "a11y": {
+    "logo": "Khalai Studio"
+  },
+  "reveal": {
+    "index": "01",
+    "title": "Lines first.",
+    "body": "Before anything is styled, I lay out the guides. Where content sits, where whitespace sits. The skeleton is decided on paper.",
+    "meta": "Structure · Whitespace · Intent",
+    "subtitle": "Design and code, from one person, in Nairobi."
+  },
+  "rotate": {
+    "index": "02",
+    "title": "A grid to hold it.",
+    "body": "Columns, gaps, a container width. The grid is the reason the site feels calm at every screen size.",
+    "meta": "8pt rhythm · Fluid container"
+  },
+  "draw": {
+    "index": "03",
+    "title": "Type, chosen for the job.",
+    "body": "One typeface, maybe two. Sizes and line breaks tuned line-by-line. Type is the tone of voice.",
+    "meta": "Inter · Tuned rhythm"
+  },
+  "type": {
+    "index": "04",
+    "title": "One colour that earns its place.",
+    "body": "Paper, ink, one accent. In Khalai's case, a terracotta borrowed from Kenyan sunsets. It appears rarely and means something each time.",
+    "meta": "Paper · Ink · Terracotta #C8531C",
+    "sentence": "We build by hand, for the long run.",
+    "swatch": "Ink · Paper · Terracotta"
+  },
+  "driftA": {
+    "index": "05",
+    "title": "Hand-written code.",
+    "body": "What I draw, I build. No page builders, no plugin stacks. Readable code that compiles in five years and does not need an upgrade.",
+    "meta": "Next.js · TypeScript · CSS",
+    "filename": "editorial.tsx"
+  },
+  "driftB": {
+    "index": "06",
+    "title": "The site is the work.",
+    "body": "Every project is its own artefact — a small, honest statement about what a website can be when it is made by hand.",
+    "meta": "Khalai Studio · Nairobi",
+    "wordmarkSuffix": " Studio",
+    "location": "Nairobi · Kenya",
+    "madeByHand": "Made by hand"
   }
+}
 ,
   "NotFound": {
     "eyebrow": "404 · Lost",
